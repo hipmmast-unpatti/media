@@ -221,18 +221,22 @@ def check_output_dir(out_dir: pathlib.Path, base_url: str) -> list[str]:
         robots_text = robots.read_text(encoding="utf-8", errors="replace")
         if "/admin/" not in robots_text:
             errors.append("robots.txt harus menyertakan Disallow: /admin/")
+        if "/tulis/" not in robots_text:
+            errors.append("robots.txt harus menyertakan Disallow: /tulis/")
 
     sitemap = out_dir / "sitemap.xml"
     if sitemap.is_file():
         sitemap_text = sitemap.read_text(encoding="utf-8", errors="replace")
         if "/admin/" in sitemap_text:
             errors.append("sitemap.xml tidak boleh menyertakan /admin/")
+        if "/tulis/" in sitemap_text:
+            errors.append("sitemap.xml tidak boleh menyertakan /tulis/")
 
     for path in sorted(out_dir.rglob("*")):
         if not path.is_file():
             continue
         rel = path.relative_to(out_dir)
-        if rel.parts and rel.parts[0] == "admin":
+        if rel.parts and rel.parts[0] in {"admin", "tulis"}:
             continue
 
         suffix = path.suffix.lower()
