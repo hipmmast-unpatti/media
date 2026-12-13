@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <!--
+    Content Security Policy (CSP) untuk Sveltia CMS (self-hosted di /admin/):
+    - default-src 'self'      : Membatasi asal default hanya ke domain situs sendiri.
+    - script-src 'self' https://unpkg.com :
+        'self' memuat ./sveltia-cms.js dan ./chunks/* secara lokal.
+        https://unpkg.com hanya diperlukan jika bundel dist memuat dependensi sekunder on-demand (emoji/shiki).
+    - style-src 'self' 'unsafe-inline' :
+        Sveltia CMS menyuntikkan style komponen saat runtime.
+    - font-src 'self' https://cdn.jsdelivr.net :
+        Distribusi Sveltia CMS memuat font UI Fontsource dari jsDelivr.
+    - img-src 'self' blob: data: https://*.githubusercontent.com :
+        Avatar pengguna GitHub berasal dari *.githubusercontent.com; blob:/data: untuk pratinjau unggahan & wrapper SVG aman.
+    - media-src/frame-src/worker-src/manifest-src 'self' blob: :
+        Diperlukan oleh sandbox pratinjau, konversi WebP WASM, dan File System Access API.
+    - connect-src 'self' blob: data: https://api.github.com https://www.githubstatus.com https://unpkg.com :
+        api.github.com (REST & GraphQL backend GitHub); www.githubstatus.com (status layanan GitHub);
+        unpkg.com (file terjemahan UI bahasa Indonesia 'id' pada dist single-file).
+    Catatan: CSP dan login langsung wajib diuji oleh manusia di browser nyata (lihat docs/SETUP-MANUAL.md).
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' blob: data: https://*.githubusercontent.com; media-src 'self' blob:; frame-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self' blob:; connect-src 'self' blob: data: https://api.github.com https://www.githubstatus.com https://unpkg.com;">
+  <title>Editor — HIPMMAST Media</title>
+  <link href="./config.yml" type="text/yaml" rel="cms-config-url">
+</head>
+<body>
+  <script src="./sveltia-cms.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+base_url = "http://127.0.0.1:1111"
+title = "HIPMMAST Media"
+description = "Media mahasiswa dan informasi organisasi HIPMMAST Cab. Unpatti Ambon."
+default_language = "id"
+compile_sass = false
+minify_html = false
+generate_feeds = true
+feed_filenames = ["atom.xml"]
+generate_sitemap = true
+generate_robots_txt = true
+build_search_index = false
+exclude_paginated_pages_in_sitemap = "all"
+
+taxonomies = [
+  { name = "kategori", paginate_by = 9, feed = true },
+]
+
+[markdown]
+render_emoji = false
+smart_punctuation = false
+external_links_target_blank = true
+external_links_no_follow = false
+external_links_no_referrer = true
+
+[extra]
+site_name = "HIPMMAST Media"
+site_tagline = "Cab. Unpatti Ambon"
+github_owner = "[GITHUB_OWNER]"
+github_repo = "hipmmast-media"
+branch = "main"
+paginate_by = 9
+admin_logins = []
+
+# Info kontak organisasi (from design, admin must confirm)
+instagram = "hipmmast.unpatti" # from design, admin must confirm
+tiktok = "hipmmast.unpatti" # from design, admin must confirm
+facebook_name = "HIPMMAST Cab. Unpatti Ambon" # from design, admin must confirm
+facebook_url = "" # from design, admin must confirm
+sekretariat = "Sekretariat HIPMMAST, Ambon" # from design, admin must confirm
+
+[[extra.kategori]]
+slug = "berita"
+nama = "Berita"
+
+[[extra.kategori]]
+slug = "kampus"
+nama = "Kampus"
+
+[[extra.kategori]]
+slug = "budaya"
+nama = "Budaya"
+
+[[extra.kategori]]
+slug = "beasiswa"
+nama = "Beasiswa"
+
+[[extra.kategori]]
+slug = "opini"
+nama = "Opini"
