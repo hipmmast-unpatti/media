@@ -4,7 +4,7 @@ description = "Profil organisasi HIPMMAST Cab. Unpatti Ambon."
 template = "tentang.html"
 
 [extra]
-placeholder = true
+placeholder = false
 +++
 
 Halaman ini sedang disiapkan oleh admin.
