@@ -10,7 +10,7 @@
 | B5 Docs & Setup Script | DONE | Commit `b369f13`; seluruh panduan di `docs/`, `DECISIONS.md`, `scripts/setup_github.sh` |
 | B6 Fixtures | DONE | `scripts/make_fixtures.py` menghasilkan profil `empty`, `one`, `full`; seluruh profil lulus `scripts/validate.py --root` dan `check_no_prototype.py` |
 | F1 Tokens & Assets | DONE | `tailwind.config.js`, `static/css/input.css`, `static/css/app.css` terkompilasi, 4 font WOFF2 self-hosted di `static/fonts/`, 39 ikon inline SVG di `templates/macros/icons.html` |
-| F2 Base Layout & Macros | NOT STARTED | Belum dikerjakan |
+| F2 Base Layout & Macros | DONE | `templates/base.html` (meta SEO/OG/Twitter, preload font, header switch Umum/Organisasi, footer, bottom nav organisasi, snackbar) dan `templates/macros/ui.html` (tanggal Indonesia, chip kategori, kartu hero/feed/compact, paginasi, empty state, indeks JSON) |
 | F3 Page Templates | NOT STARTED | Belum dikerjakan |
 | F4 Client-Side JS | NOT STARTED | Belum dikerjakan |
 | F5 Integration & Checks | NOT STARTED | Belum dikerjakan |

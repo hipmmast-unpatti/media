@@ -1,0 +1,197 @@
+{% import "macros/icons.html" as icons %}
+{% import "macros/ui.html" as ui %}
+{%- set is_org_mode = false -%}
+{%- if current_path is defined and current_path is starting_with("/organisasi") -%}
+  {%- set is_org_mode = true -%}
+{%- endif -%}
+{%- set page_title = config.title -%}
+{%- set page_desc = config.description -%}
+{%- set page_url = config.base_url -%}
+{%- set og_type = "website" -%}
+{%- set og_image = "" -%}
+{%- if page is defined -%}
+  {%- set page_title = page.title ~ " — " ~ config.extra.site_name -%}
+  {%- if page.description is defined and page.description != "" -%}
+    {%- set page_desc = page.description -%}
+  {%- endif -%}
+  {%- set page_url = page.permalink -%}
+  {%- if page.extra.cover is defined and page.extra.cover != "" -%}
+    {%- set og_type = "article" -%}
+    {%- set og_image = get_url(path=page.path ~ page.extra.cover) -%}
+  {%- endif -%}
+{%- elif section is defined -%}
+  {%- if section.path != "/" -%}
+    {%- set page_title = section.title ~ " — " ~ config.extra.site_name -%}
+  {%- else -%}
+    {%- set page_title = config.extra.site_name ~ " — Beranda" -%}
+  {%- endif -%}
+  {%- if section.description is defined and section.description != "" -%}
+    {%- set page_desc = section.description -%}
+  {%- endif -%}
+  {%- set page_url = section.permalink -%}
+{%- elif term is defined -%}
+  {%- set kat_nama = ui::category_label(slug=term.name, kategori_list=config.extra.kategori) -%}
+  {%- set page_title = kat_nama ~ " — " ~ config.extra.site_name -%}
+  {%- set page_desc = "Kumpulan tulisan kategori " ~ kat_nama ~ " di " ~ config.extra.site_name ~ "." -%}
+  {%- set page_url = term.permalink -%}
+{%- elif taxonomy is defined -%}
+  {%- set page_title = "Kategori — " ~ config.extra.site_name -%}
+  {%- set page_desc = "Daftar kategori tulisan di " ~ config.extra.site_name ~ "." -%}
+  {%- set page_url = current_url | default(value=config.base_url) -%}
+{%- elif current_url is defined -%}
+  {%- set page_url = current_url -%}
+{%- endif -%}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ page_title }}{% endblock title %}</title>
+  <meta name="description" content="{% block description %}{{ page_desc }}{% endblock description %}">
+  <link rel="canonical" href="{% block canonical %}{{ page_url }}{% endblock canonical %}">
+  <meta name="theme-color" content="#2A1570">
+
+  <meta property="og:type" content="{% block og_type %}{{ og_type }}{% endblock og_type %}">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="{{ config.extra.site_name }}">
+  <meta property="og:title" content="{% block og_title %}{{ page_title }}{% endblock og_title %}">
+  <meta property="og:description" content="{% block og_description %}{{ page_desc }}{% endblock og_description %}">
+  <meta property="og:url" content="{{ page_url }}">
+  {% if og_image != "" %}
+  <meta property="og:image" content="{{ og_image }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ og_image }}">
+  {% else %}
+  <meta name="twitter:card" content="summary">
+  {% endif %}
+  <meta name="twitter:title" content="{{ page_title }}">
+  <meta name="twitter:description" content="{{ page_desc }}">
+
+  <link rel="alternate" type="application/atom+xml" title="{{ config.extra.site_name }}" href="{{ get_url(path='atom.xml') }}">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ get_url(path='sitemap.xml') }}">
+
+  <link rel="preload" href="{{ get_url(path='fonts/bricolage-grotesque-700-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ get_url(path='fonts/plus-jakarta-sans-latin.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ get_url(path='css/app.css') }}">
+  {% block head_extra %}{% endblock head_extra %}
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-primary focus:text-on-primary focus:font-label focus:text-label-lg">
+    Lewati ke konten utama
+  </a>
+
+  <div class="relative w-full max-w-[390px] mx-auto bg-surface min-h-screen flex flex-col">
+    {% block header %}
+    <header class="sticky top-0 z-30 h-16 bg-surface border-b border-outline px-page-margin flex items-center justify-between gap-gutter-sm">
+      <a href="{{ get_url(path='/') }}" class="flex items-center gap-gutter-sm shrink-0">
+        <div class="w-9 h-9 rounded-full bg-deep-indigo border-2 border-deep-indigo text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          {{ icons::brand_logo(class="w-5 h-5") }}
+        </div>
+        <div class="flex flex-col">
+          <span class="font-title text-title-brand text-deep-indigo leading-none">HIPMMAST</span>
+          <span class="font-body text-body-brand text-on-surface-muted mt-0.5">{{ config.extra.site_tagline }}</span>
+        </div>
+      </a>
+
+      <nav aria-label="Mode tampilan" class="inline-flex items-center rounded-full bg-lavender-surface border border-outline p-0.5 shrink-0">
+        <a href="{{ get_url(path='/') }}"{% if not is_org_mode %} aria-current="page"{% endif %} class="inline-flex items-center justify-center min-h-[36px] px-2.5 rounded-full font-label text-label-md transition-colors duration-state-change {% if not is_org_mode %}bg-primary text-on-primary font-semibold{% else %}text-on-surface-muted hover:text-on-surface{% endif %}">
+          Umum
+        </a>
+        <a href="{{ get_url(path='organisasi/') }}"{% if is_org_mode %} aria-current="page"{% endif %} class="inline-flex items-center justify-center min-h-[36px] px-2.5 rounded-full font-label text-label-md transition-colors duration-state-change {% if is_org_mode %}bg-[#9A6100] text-on-primary font-semibold{% else %}text-on-surface-muted hover:text-on-surface{% endif %}">
+          Organisasi
+        </a>
+      </nav>
+
+      <div class="flex items-center shrink-0">
+        <a href="{{ get_url(path='tersimpan/') }}" aria-label="Artikel tersimpan" title="Artikel tersimpan" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change">
+          {{ icons::icon(name="person", class="w-5 h-5") }}
+        </a>
+      </div>
+    </header>
+    {% endblock header %}
+
+    {% block top_progress %}{% endblock top_progress %}
+
+    <main id="main-content" tabindex="-1" class="{% block main_class %}flex-1 flex flex-col gap-section py-gutter-lg{% endblock main_class %}">
+      {% block content %}{% endblock content %}
+    </main>
+
+    {% block footer %}
+    <footer class="bg-lavender-surface py-gutter-xl px-page-margin flex flex-col items-center justify-center gap-gutter-base text-center">
+      <div class="flex flex-col items-center gap-gutter-sm">
+        <div class="w-11 h-11 rounded-full bg-deep-indigo border-2 border-deep-indigo text-on-primary flex items-center justify-center" aria-hidden="true">
+          {{ icons::brand_logo(class="w-6 h-6") }}
+        </div>
+        <div class="flex flex-col items-center">
+          <span class="font-title text-title-brand text-deep-indigo">HIPMMAST</span>
+          <span class="font-body text-body-brand text-on-surface-muted">{{ config.extra.site_tagline }}</span>
+        </div>
+      </div>
+
+      <nav aria-label="Tautan penulis" class="flex items-center justify-center gap-gutter-sm">
+        <a href="{{ get_url(path='untuk-penulis/') }}" class="inline-flex items-center min-h-[44px] px-gutter-xs font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change rounded-sm">Untuk penulis</a>
+        <span class="text-on-surface-muted/60 select-none" aria-hidden="true">·</span>
+        <a href="{{ get_url(path='panduan-penulis/') }}" class="inline-flex items-center min-h-[44px] px-gutter-xs font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change rounded-sm">Panduan penulis</a>
+      </nav>
+
+      <div class="flex items-center justify-center gap-gutter-md">
+        {%- set fb_href = get_url(path='organisasi/') -%}
+        {%- if config.extra.facebook_url is defined and config.extra.facebook_url != "" -%}
+          {%- set fb_href = config.extra.facebook_url -%}
+        {%- endif -%}
+        <a href="{{ fb_href }}"{% if config.extra.facebook_url is defined and config.extra.facebook_url != "" %} target="_blank" rel="noopener noreferrer"{% endif %} aria-label="Facebook HIPMMAST" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-deep-indigo hover:bg-indigo-tint transition-colors duration-state-change">
+          {{ icons::social_icon(name="facebook", class="w-5 h-5") }}
+        </a>
+        {%- if config.extra.tiktok is defined and config.extra.tiktok != "" -%}
+        <a href="https://www.tiktok.com/@{{ config.extra.tiktok }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok HIPMMAST" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-deep-indigo hover:bg-indigo-tint transition-colors duration-state-change">
+          {{ icons::social_icon(name="tiktok", class="w-5 h-5") }}
+        </a>
+        {%- endif -%}
+        {%- if config.extra.instagram is defined and config.extra.instagram != "" -%}
+        <a href="https://instagram.com/{{ config.extra.instagram }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram HIPMMAST" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-deep-indigo hover:bg-indigo-tint transition-colors duration-state-change">
+          {{ icons::social_icon(name="instagram", class="w-5 h-5") }}
+        </a>
+        {%- endif -%}
+      </div>
+    </footer>
+    {% endblock footer %}
+
+    {% block bottom_nav %}
+    {%- if is_org_mode -%}
+      {%- set org_tab = "tentang" -%}
+      {%- if current_path is starting_with("/organisasi/agenda") -%}
+        {%- set org_tab = "agenda" -%}
+      {%- elif current_path is starting_with("/organisasi/pengumuman") -%}
+        {%- set org_tab = "pengumuman" -%}
+      {%- endif -%}
+    <nav aria-label="Navigasi organisasi" class="sticky bottom-0 z-30 w-full h-16 bg-surface border-t border-outline grid grid-cols-3 items-center px-gutter-sm">
+      <a href="{{ get_url(path='organisasi/agenda/') }}"{% if org_tab == "agenda" %} aria-current="page"{% endif %} class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md transition-colors duration-state-change {% if org_tab == 'agenda' %}text-primary{% else %}text-on-surface-muted hover:text-on-surface{% endif %}">
+        <span class="inline-flex items-center justify-center px-gutter-base py-gutter-xs rounded-full {% if org_tab == 'agenda' %}bg-indigo-tint text-primary{% endif %}">
+          {{ icons::icon(name="calendar_month", class="w-5 h-5", fill=(org_tab == "agenda")) }}
+        </span>
+        <span class="font-label text-label-md {% if org_tab == 'agenda' %}font-semibold{% endif %}">Agenda</span>
+      </a>
+      <a href="{{ get_url(path='organisasi/') }}"{% if org_tab == "tentang" %} aria-current="page"{% endif %} class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md transition-colors duration-state-change {% if org_tab == 'tentang' %}text-primary{% else %}text-on-surface-muted hover:text-on-surface{% endif %}">
+        <span class="inline-flex items-center justify-center px-gutter-base py-gutter-xs rounded-full {% if org_tab == 'tentang' %}bg-indigo-tint text-primary{% endif %}">
+          {{ icons::icon(name="info", class="w-5 h-5", fill=(org_tab == "tentang")) }}
+        </span>
+        <span class="font-label text-label-md {% if org_tab == 'tentang' %}font-semibold{% endif %}">Tentang</span>
+      </a>
+      <a href="{{ get_url(path='organisasi/pengumuman/') }}"{% if org_tab == "pengumuman" %} aria-current="page"{% endif %} class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md transition-colors duration-state-change {% if org_tab == 'pengumuman' %}text-primary{% else %}text-on-surface-muted hover:text-on-surface{% endif %}">
+        <span class="inline-flex items-center justify-center px-gutter-base py-gutter-xs rounded-full {% if org_tab == 'pengumuman' %}bg-indigo-tint text-primary{% endif %}">
+          {{ icons::icon(name="campaign", class="w-5 h-5", fill=(org_tab == "pengumuman")) }}
+        </span>
+        <span class="font-label text-label-md {% if org_tab == 'pengumuman' %}font-semibold{% endif %}">Pengumuman</span>
+      </a>
+    </nav>
+    {%- endif -%}
+    {% endblock bottom_nav %}
+  </div>
+
+  <div id="hm-snackbar" role="status" aria-live="polite" hidden class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 max-w-[358px] w-max px-gutter-base py-gutter-md rounded-full bg-on-surface text-on-primary font-label text-label-md shadow-lg"></div>
+
+  <script type="module" src="{{ get_url(path='js/bookmarks.js') }}"></script>
+  <script type="module" src="{{ get_url(path='js/share.js') }}"></script>
+  {% block scripts %}{% endblock scripts %}
+</body>
+</html>
