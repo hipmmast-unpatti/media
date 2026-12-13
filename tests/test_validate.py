@@ -35,6 +35,14 @@ EXPECTED_INVALID_FIELDS = {
     "author-bad-role": ("extra.role", "salah satu dari"),
     "author-bio-too-long": ("extra.bio", "160 karakter"),
     "author-handle-with-at": ("extra.instagram", "username polos"),
+    "author-missing-github-login": ("extra.github_login", "wajib diisi"),
+    "author-invalid-github-login": ("extra.github_login", "username GitHub valid"),
+    "author-duplicate-github-login": ("extra.github_login", "duplikat"),
+    "article-editor-pick": ("extra.editor_pick", "tidak dikenal"),
+    "sorotan-unknown-slug": ("slugs", "tidak ditemukan"),
+    "sorotan-duplicate-slug": ("slugs", "duplikat"),
+    "sorotan-draft": ("slugs", "berstatus draf"),
+    "sorotan-too-many": ("slugs", "melebihi batas maksimal"),
     "agenda-missing-location": ("extra.location", "wajib diisi"),
     "pengumuman-bad-pinned": ("extra.pinned", "boolean"),
     "content-file-over-1mb": ("ukuran_file", "1 MB"),
@@ -105,7 +113,10 @@ class ValidateTestCase(unittest.TestCase):
 
             # Fixture flag rejected in release mode
             art_file.write_text(
-                orig_art.replace("editor_pick = false", "editor_pick = false\nfixture = true"),
+                orig_art.replace(
+                    'cover_alt = "Gambar uji berwarna indigo."',
+                    'cover_alt = "Gambar uji berwarna indigo."\nfixture = true',
+                ),
                 encoding="utf-8",
             )
             self.assertEqual(validate.validate_repo(tmp_root, release=False), [])

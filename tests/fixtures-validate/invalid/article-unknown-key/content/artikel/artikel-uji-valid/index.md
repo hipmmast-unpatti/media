@@ -12,7 +12,6 @@ kategori = ["kampus"]
 author_id = "a-0001"
 cover = "cover.png"
 cover_alt = "Gambar uji berwarna indigo."
-editor_pick = false
 kunci_asing = "tidak boleh"
 +++
 

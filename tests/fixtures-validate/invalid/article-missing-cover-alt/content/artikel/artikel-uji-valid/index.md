@@ -12,7 +12,6 @@ kategori = ["kampus"]
 author_id = "a-0001"
 cover = "cover.png"
 cover_alt = ""
-editor_pick = false
 +++
 
 Ini paragraf uji untuk memeriksa validasi konten.

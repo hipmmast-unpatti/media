@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 KEBAB_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 AUTHOR_ID_RE = re.compile(r"^(redaksi|a-[0-9]{4})$")
+GITHUB_LOGIN_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$")
 BARE_HANDLE_RE = re.compile(r"^[A-Za-z0-9._]*$")
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 PHONE_RE = re.compile(
@@ -180,7 +181,7 @@ def validate_repo(root: Path, release: bool = False) -> list[ValidationError]:
                 )
 
     # 2. Secret scan across repo (excluding design/, _input/, .tools/, .git/, public/, Sveltia dist)
-    scan_roots = ["content", "config.toml", "templates", "static", "scripts", "docs", ".github"]
+    scan_roots = ["content", "data", "config.toml", "templates", "static", "scripts", "docs", ".github"]
     for sr in scan_roots:
         sp = root / sr
         if not sp.exists():
@@ -210,6 +211,7 @@ def validate_repo(root: Path, release: bool = False) -> list[ValidationError]:
     # 3. Validate authors (content/penulis/*.md)
     authors_dir = content_dir / "penulis"
     known_authors: set[str] = set()
+    seen_github_logins: dict[str, str] = {}
     if authors_dir.exists():
         for p in sorted(authors_dir.iterdir()):
             if p.name == "_index.md":
@@ -251,7 +253,18 @@ def validate_repo(root: Path, release: bool = False) -> list[ValidationError]:
                 continue
             check_unknown_keys(
                 ext,
-                {"author_id", "divisi", "angkatan", "role", "bio", "instagram", "tiktok", "anggota_id", "fixture"},
+                {
+                    "author_id",
+                    "divisi",
+                    "angkatan",
+                    "role",
+                    "github_login",
+                    "bio",
+                    "instagram",
+                    "tiktok",
+                    "anggota_id",
+                    "fixture",
+                },
                 rel,
                 "extra",
                 errors,
@@ -305,6 +318,51 @@ def validate_repo(root: Path, release: bool = False) -> list[ValidationError]:
                     )
                 )
 
+            github_login = ext.get("github_login", "")
+            if not isinstance(github_login, str):
+                errors.append(
+                    ValidationError(rel, "extra.github_login", "Field extra.github_login harus berupa teks.")
+                )
+            else:
+                login_clean = github_login.strip()
+                if login_clean != github_login:
+                    errors.append(
+                        ValidationError(
+                            rel,
+                            "extra.github_login",
+                            "Field extra.github_login tidak boleh mengandung spasi di awal atau akhir.",
+                        )
+                    )
+                elif role in {"author", "admin"} and not login_clean:
+                    errors.append(
+                        ValidationError(
+                            rel,
+                            "extra.github_login",
+                            "Field extra.github_login wajib diisi untuk peran 'author' atau 'admin'.",
+                        )
+                    )
+                elif login_clean:
+                    if not GITHUB_LOGIN_RE.match(login_clean):
+                        errors.append(
+                            ValidationError(
+                                rel,
+                                "extra.github_login",
+                                "Format extra.github_login harus username GitHub valid (alfanumerik atau tanda hubung tunggal, maks 39 karakter).",
+                            )
+                        )
+                    else:
+                        login_lower = login_clean.lower()
+                        if login_lower in seen_github_logins:
+                            errors.append(
+                                ValidationError(
+                                    rel,
+                                    "extra.github_login",
+                                    f"extra.github_login '{login_clean}' duplikat (sama dengan {seen_github_logins[login_lower]}).",
+                                )
+                            )
+                        else:
+                            seen_github_logins[login_lower] = rel
+
             bio = ext.get("bio", "")
             if not isinstance(bio, str):
                 errors.append(ValidationError(rel, "extra.bio", "Field extra.bio harus berupa teks."))
@@ -344,6 +402,7 @@ def validate_repo(root: Path, release: bool = False) -> list[ValidationError]:
     # 4. Validate articles (content/artikel/<slug>/index.md)
     articles_dir = content_dir / "artikel"
     seen_slugs: set[str] = set()
+    published_slugs: set[str] = set()
     if articles_dir.exists():
         for entry in sorted(articles_dir.iterdir()):
             if entry.name == "_index.md":
@@ -439,6 +498,8 @@ def validate_repo(root: Path, release: bool = False) -> list[ValidationError]:
                 errors.append(
                     ValidationError(rel, "draft", "Field draft wajib ada dan berupa boolean (true/false).")
                 )
+            elif data.get("draft") is not True and is_nonempty_str(slug):
+                published_slugs.add(slug)
 
             tax = data.get("taxonomies")
             if not isinstance(tax, dict):
@@ -469,7 +530,7 @@ def validate_repo(root: Path, release: bool = False) -> list[ValidationError]:
                 continue
             check_unknown_keys(
                 ext,
-                {"author_id", "cover", "cover_alt", "editor_pick", "fixture"},
+                {"author_id", "cover", "cover_alt", "fixture"},
                 rel,
                 "extra",
                 errors,
@@ -549,15 +610,6 @@ def validate_repo(root: Path, release: bool = False) -> list[ValidationError]:
                     )
                 )
 
-            if not isinstance(ext.get("editor_pick"), bool):
-                errors.append(
-                    ValidationError(
-                        rel,
-                        "extra.editor_pick",
-                        "Field extra.editor_pick wajib ada dan berupa boolean (true/false).",
-                    )
-                )
-
             if "fixture" in ext and not isinstance(ext["fixture"], bool):
                 errors.append(ValidationError(rel, "extra.fixture", "Field extra.fixture harus berupa boolean."))
             if release and ext.get("fixture") is True:
@@ -569,7 +621,95 @@ def validate_repo(root: Path, release: bool = False) -> list[ValidationError]:
                     )
                 )
 
-    # 5. Validate agenda (content/agenda/*.md)
+    # 5. Validate data/sorotan.toml
+    sorotan_path = root / "data" / "sorotan.toml"
+    sorotan_max = extra_cfg.get("sorotan_max", 5)
+    if isinstance(sorotan_max, bool) or not isinstance(sorotan_max, int) or sorotan_max < 1:
+        errors.append(
+            ValidationError(
+                "config.toml",
+                "extra.sorotan_max",
+                "Field extra.sorotan_max harus berupa bilangan bulat >= 1.",
+            )
+        )
+        sorotan_max_val = 5
+    else:
+        sorotan_max_val = sorotan_max
+
+    if not sorotan_path.exists():
+        errors.append(
+            ValidationError(
+                "data/sorotan.toml",
+                "data/sorotan.toml",
+                "File data/sorotan.toml tidak ditemukan.",
+            )
+        )
+    else:
+        try:
+            sorotan_data = tomllib.loads(sorotan_path.read_text(encoding="utf-8"))
+        except tomllib.TOMLDecodeError as exc:
+            errors.append(
+                ValidationError("data/sorotan.toml", "data/sorotan.toml", f"TOML tidak valid: {exc}")
+            )
+        else:
+            check_unknown_keys(sorotan_data, {"slugs"}, "data/sorotan.toml", "", errors)
+            slugs_val = sorotan_data.get("slugs")
+            if not isinstance(slugs_val, list) or not all(isinstance(s, str) for s in slugs_val):
+                errors.append(
+                    ValidationError(
+                        "data/sorotan.toml",
+                        "slugs",
+                        "Field slugs pada data/sorotan.toml harus berupa daftar string.",
+                    )
+                )
+            else:
+                seen_sorotan: set[str] = set()
+                for s in slugs_val:
+                    if not s.strip() or s != s.strip():
+                        errors.append(
+                            ValidationError(
+                                "data/sorotan.toml",
+                                "slugs",
+                                "Entri slug pada data/sorotan.toml tidak boleh kosong atau mengandung spasi.",
+                            )
+                        )
+                        continue
+                    if s in seen_sorotan:
+                        errors.append(
+                            ValidationError(
+                                "data/sorotan.toml",
+                                "slugs",
+                                f"Slug '{s}' duplikat pada data/sorotan.toml.",
+                            )
+                        )
+                        continue
+                    seen_sorotan.add(s)
+                    if s not in seen_slugs:
+                        errors.append(
+                            ValidationError(
+                                "data/sorotan.toml",
+                                "slugs",
+                                f"Slug '{s}' pada data/sorotan.toml tidak ditemukan di content/artikel/.",
+                            )
+                        )
+                    elif s not in published_slugs:
+                        errors.append(
+                            ValidationError(
+                                "data/sorotan.toml",
+                                "slugs",
+                                f"Artikel '{s}' pada data/sorotan.toml berstatus draf (draft = true) dan tidak boleh disorot.",
+                            )
+                        )
+                if len(slugs_val) > sorotan_max_val:
+                    errors.append(
+                        ValidationError(
+                            "data/sorotan.toml",
+                            "slugs",
+                            f"Jumlah sorotan ({len(slugs_val)}) melebihi batas maksimal extra.sorotan_max ({sorotan_max_val}).",
+                        )
+                    )
+
+    # 5b. Validate agenda (content/agenda/*.md)
     agenda_dir = content_dir / "agenda"
     if agenda_dir.exists():
         for p in sorted(agenda_dir.iterdir()):

@@ -71,6 +71,7 @@ def write_author(
     divisi: str,
     angkatan: int,
     role: str = "author",
+    github_login: str = "",
     bio: str = "",
     instagram: str = "",
     tiktok: str = "",
@@ -84,6 +85,7 @@ author_id = "{author_id}"
 divisi = "{divisi}"
 angkatan = {angkatan}
 role = "{role}"
+github_login = "{github_login}"
 bio = "{bio}"
 instagram = "{instagram}"
 tiktok = "{tiktok}"
@@ -92,6 +94,13 @@ fixture = true
 +++
 """
     (dest_content / "penulis" / f"{author_id}.md").write_text(text, encoding="utf-8")
+
+
+def write_sorotan(dest_root: Path, slugs: list[str]) -> None:
+    data_dir = dest_root / "data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    items = ", ".join(f'"{s}"' for s in slugs)
+    (data_dir / "sorotan.toml").write_text(f"slugs = [{items}]\n", encoding="utf-8")
 
 
 def write_article(
@@ -103,7 +112,6 @@ def write_article(
     date_str: str,
     kategori: str,
     author_id: str,
-    editor_pick: bool,
     rgb: tuple[int, int, int],
     long_body: bool = True,
 ) -> None:
@@ -141,7 +149,6 @@ kategori = ["{kategori}"]
 author_id = "{author_id}"
 cover = "cover.png"
 cover_alt = "Gambar warna datar uji untuk {slug}."
-editor_pick = {str(editor_pick).lower()}
 fixture = true
 +++
 
@@ -201,7 +208,7 @@ Isi pengumuman uji untuk verifikasi tata letak kartu pengumuman.
 
 def build_empty(dest_content: Path) -> None:
     # Only redaksi.md remains, with no articles, agenda, or pengumuman.
-    pass
+    write_sorotan(dest_content.parent, [])
 
 
 def build_one(dest_content: Path) -> None:
@@ -211,6 +218,7 @@ def build_one(dest_content: Path) -> None:
         title="Penulis Uji 1",
         divisi="Divisi Uji Satu",
         angkatan=2023,
+        github_login="uji-satu",
         bio="Profil penulis uji satu untuk verifikasi keadaan satu artikel.",
         instagram="uji_satu",
         tiktok="uji_satu",
@@ -223,10 +231,10 @@ def build_one(dest_content: Path) -> None:
         date_str="2026-12-10",
         kategori="kampus",
         author_id="a-0001",
-        editor_pick=True,
         rgb=PALETTE[1],
         long_body=False,
     )
+    write_sorotan(dest_content.parent, ["artikel-uji-01"])
 
 
 def build_full(dest_content: Path) -> None:
@@ -237,6 +245,7 @@ def build_full(dest_content: Path) -> None:
         title="Penulis Uji 1",
         divisi="Divisi Uji Satu",
         angkatan=2022,
+        github_login="uji-satu",
         bio="Profil penulis uji lengkap dengan bio dan dua tautan media sosial.",
         instagram="uji_satu",
         tiktok="uji_satu",
@@ -247,6 +256,7 @@ def build_full(dest_content: Path) -> None:
         title="Penulis Uji 2",
         divisi="Divisi Uji Dua",
         angkatan=2023,
+        github_login="uji-dua",
         bio="Profil penulis uji dengan satu kontak sosial dan tepat satu artikel.",
         instagram="uji_dua",
         tiktok="",
@@ -257,6 +267,7 @@ def build_full(dest_content: Path) -> None:
         title="Penulis Uji 3",
         divisi="Divisi Uji Tiga",
         angkatan=2024,
+        github_login="uji-tiga",
         bio="",
         instagram="",
         tiktok="",
@@ -267,6 +278,7 @@ def build_full(dest_content: Path) -> None:
         title="Penulis Uji 4",
         divisi="Divisi Uji Empat",
         angkatan=2025,
+        github_login="uji-empat",
         bio="Profil penulis uji yang belum memiliki artikel terbit.",
         instagram="uji_empat",
         tiktok="",
@@ -289,23 +301,18 @@ def build_full(dest_content: Path) -> None:
 
         if idx == 1:
             aid = "a-0001"
-            pick = True
             long_body = False
         elif idx == 2:
             aid = "a-0002"
-            pick = False
             long_body = True
         elif idx in (3, 4):
             aid = "a-0003"
-            pick = idx == 3
             long_body = True
         elif idx in (5, 6):
             aid = "redaksi"
-            pick = idx == 5
             long_body = True
         else:
             aid = "a-0001"
-            pick = idx in (7, 8, 20, 22)
             long_body = True
 
         write_article(
@@ -316,10 +323,14 @@ def build_full(dest_content: Path) -> None:
             date_str=date_str,
             kategori=kat,
             author_id=aid,
-            editor_pick=pick,
             rgb=PALETTE[idx % len(PALETTE)],
             long_body=long_body,
         )
+
+    write_sorotan(
+        dest_content.parent,
+        ["artikel-uji-01", "artikel-uji-03", "artikel-uji-05", "artikel-uji-07", "artikel-uji-20"],
+    )
 
     # Agenda items relative to today (2 upcoming, 2 past) in WIT context
     today_wit = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).date()
