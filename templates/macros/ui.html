@@ -1,6 +1,4 @@
-{% import "macros/icons.html" as icons %}
-
-{% macro format_tanggal(date_val) %}
+{% component format_tanggal(date_val) %}
 {%- set s = date_val | date(format="%Y-%m-%d") -%}
 {%- set parts = s | split(pat="-") -%}
 {%- set y = parts | nth(n=0) -%}
@@ -20,15 +18,15 @@
 {%- elif m == "12" %}{% set bulan = "Des" %}
 {%- endif -%}
 {{ d }} {{ bulan }} {{ y }}
-{%- endmacro format_tanggal %}
+{%- endcomponent format_tanggal %}
 
-{% macro menit_baca(minutes) %}
+{% component menit_baca(minutes=1) %}
 {%- set m = minutes | default(value=1) | int -%}
 {%- if m < 1 %}{% set m = 1 %}{% endif -%}
 {{ m }} menit baca
-{%- endmacro menit_baca %}
+{%- endcomponent menit_baca %}
 
-{% macro author_initials(name) %}
+{% component author_initials(name) %}
 {%- set words = name | trim | split(pat=" ") -%}
 {%- set_global out = "" -%}
 {%- for w in words -%}
@@ -38,9 +36,9 @@
 {%- endfor -%}
 {%- if out == "" %}{% set out = "HM" %}{% endif -%}
 {{ out }}
-{%- endmacro author_initials %}
+{%- endcomponent author_initials %}
 
-{% macro find_author_name(author_id, penulis_pages) %}
+{% component find_author_name(author_id, penulis_pages) %}
 {%- set_global found = author_id -%}
 {%- for p in penulis_pages -%}
   {%- if p.extra.author_id is defined and p.extra.author_id == author_id -%}
@@ -48,9 +46,9 @@
   {%- endif -%}
 {%- endfor -%}
 {{ found }}
-{%- endmacro find_author_name %}
+{%- endcomponent find_author_name %}
 
-{% macro find_author_url(author_id, penulis_pages) %}
+{% component find_author_url(author_id, penulis_pages) %}
 {%- set_global url = "" -%}
 {%- for p in penulis_pages -%}
   {%- if p.extra.author_id is defined and p.extra.author_id == author_id -%}
@@ -61,9 +59,9 @@
   {%- set_global url = get_url(path="penulis/" ~ author_id ~ "/") -%}
 {%- endif -%}
 {{ url }}
-{%- endmacro find_author_url %}
+{%- endcomponent find_author_url %}
 
-{% macro category_label(slug, kategori_list) %}
+{% component category_label(slug, kategori_list) %}
 {%- set_global nama = slug | capitalize -%}
 {%- for k in kategori_list -%}
   {%- if k.slug == slug -%}
@@ -71,9 +69,9 @@
   {%- endif -%}
 {%- endfor -%}
 {{ nama }}
-{%- endmacro category_label %}
+{%- endcomponent category_label %}
 
-{% macro category_tone_classes(slug) %}
+{% component category_tone_classes(slug) %}
 {%- if slug == "berita" -%}bg-cat-berita text-on-cat-berita
 {%- elif slug == "kampus" -%}bg-cat-kampus text-on-cat-kampus
 {%- elif slug == "budaya" -%}bg-cat-budaya text-on-cat-budaya
@@ -81,14 +79,14 @@
 {%- elif slug == "opini" -%}bg-cat-opini text-on-cat-opini
 {%- else -%}bg-indigo-tint text-on-indigo-tint
 {%- endif -%}
-{%- endmacro category_tone_classes %}
+{%- endcomponent category_tone_classes %}
 
-{% macro category_chip(slug, kategori_list, as_link=false, active=false, size="sm") %}
-{%- set label = self::category_label(slug=slug, kategori_list=kategori_list) -%}
+{% component category_chip(slug, kategori_list, as_link=false, active=false, size="sm") %}
+{%- set label = <category_label slug={slug} kategori_list={kategori_list} /> -%}
 {%- if active -%}
   {%- set tone = "bg-primary text-on-primary" -%}
 {%- else -%}
-  {%- set tone = self::category_tone_classes(slug=slug) -%}
+  {%- set tone = <category_tone_classes slug={slug} /> -%}
 {%- endif -%}
 {%- if size == "lg" -%}
   {%- set pad = "h-9 px-gutter-base text-label-lg" -%}
@@ -100,84 +98,96 @@
 {%- else -%}
 <span class="inline-flex items-center rounded-full font-label whitespace-nowrap shrink-0 {{ pad }} {{ tone }}">{{ label }}</span>
 {%- endif -%}
-{% endmacro category_chip %}
+{% endcomponent category_chip %}
 
-{% macro category_nav(kategori_list, active_slug="") %}
+{% component category_nav(kategori_list, active_slug="") %}
+{%- set tax = get_taxonomy(kind="kategori", required=false) -%}
+{%- set_global active_terms = [] -%}
+{%- if tax -%}
+  {%- for item in tax.items -%}
+    {%- set_global active_terms = [...active_terms, item.name] -%}
+  {%- endfor -%}
+{%- endif -%}
 <section aria-label="Kategori artikel" class="relative">
   <nav id="category-row" aria-label="Tautan kategori" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pl-page-margin pr-14 py-1 scroll-smooth">
     <a href="{{ get_url(path='/') }}"{% if active_slug == "" %} aria-current="page"{% endif %} class="inline-flex items-center justify-center h-9 px-gutter-base rounded-full font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change {% if active_slug == '' %}bg-primary text-on-primary hover:opacity-90{% else %}bg-surface border border-outline text-on-surface hover:bg-lavender-surface{% endif %}">Semua</a>
     {%- for kat in kategori_list -%}
-    {{ self::category_chip(slug=kat.slug, kategori_list=kategori_list, as_link=true, active=(active_slug == kat.slug), size="lg") }}
+      {%- if kat.slug in active_terms -%}
+        {{ <category_chip slug={kat.slug} kategori_list={kategori_list} as_link={true} active={active_slug == kat.slug} size="lg" /> }}
+      {%- else -%}
+        {%- set tone = <category_tone_classes slug={kat.slug} /> -%}
+        <a href="{{ get_url(path='kategori/') }}#kat-{{ kat.slug }}" class="inline-flex items-center justify-center h-9 px-gutter-base rounded-full font-label text-label-lg whitespace-nowrap shrink-0 transition-opacity duration-state-change ease-state-change hover:opacity-90 {{ tone }}">{{ kat.nama }}</a>
+      {%- endif -%}
     {%- endfor -%}
   </nav>
   <div class="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-surface via-surface/85 to-transparent flex items-center justify-end pr-page-margin">
     <button id="scroll-categories-btn" type="button" aria-label="Geser kategori ke kanan" hidden class="pointer-events-auto inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change ease-state-change">
-      {{ icons::icon(name="chevron_right", class="w-[18px] h-[18px]") }}
+      {{ <icon name="chevron_right" class="w-[18px] h-[18px]" /> }}
     </button>
   </div>
 </section>
-{% endmacro category_nav %}
+{% endcomponent category_nav %}
 
-{% macro editor_pick_badge() %}
+{% component editor_pick_badge() %}
 <span class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full bg-warm-gold text-on-surface font-label text-label-md font-semibold">
-  {{ icons::icon(name="star", class="w-[14px] h-[14px]", fill=true) }}
+  {{ <icon name="star" class="w-[14px] h-[14px]" fill={true} /> }}
   <span>Pilihan editor</span>
 </span>
-{% endmacro editor_pick_badge %}
+{% endcomponent editor_pick_badge %}
 
-{% macro cover_media(page, class="w-full h-full object-cover", loading="lazy") %}
+{% component cover_media(page, class="w-full h-full object-cover", loading="lazy") %}
 {%- if page.extra.cover is defined and page.extra.cover != "" -%}
 <img src="{{ get_url(path=page.path ~ page.extra.cover) }}" alt="{{ page.extra.cover_alt | default(value=page.title) }}" width="1200" height="675" loading="{{ loading }}" decoding="async" class="{{ class }}">
 {%- else -%}
 <div class="cover-fallback w-full h-full flex items-center justify-center text-on-primary/30" aria-hidden="true">
-  {{ icons::brand_logo(class="w-12 h-12") }}
+  {{ <brand_logo class="w-12 h-12" /> }}
 </div>
 {%- endif -%}
-{% endmacro cover_media %}
+{% endcomponent cover_media %}
 
-{% macro bookmark_button(slug, title, variant="card") %}
+{% component bookmark_button(slug, title, variant="card") %}
 {%- if variant == "hero" -%}
 <button type="button" hidden data-requires-storage data-bookmark-slug="{{ slug }}" data-bookmark-title="{{ title }}" aria-label="Simpan artikel: {{ title }}" aria-pressed="false" class="bookmark-toggle inline-flex items-center justify-center w-11 h-11 rounded-full bg-on-surface/45 text-on-primary hover:bg-on-surface/65 transition-colors duration-state-change ease-state-change shrink-0">
-  {{ icons::bookmark_icon(class="w-[22px] h-[22px]") }}
+  {{ <bookmark_icon class="w-[22px] h-[22px]" /> }}
 </button>
 {%- elif variant == "pill" -%}
 <button type="button" hidden data-requires-storage data-bookmark-slug="{{ slug }}" data-bookmark-title="{{ title }}" aria-label="Simpan artikel: {{ title }}" aria-pressed="false" class="bookmark-toggle inline-flex items-center justify-center gap-gutter-xs min-w-[44px] min-h-[44px] text-on-surface hover:text-primary font-label text-label-lg transition-colors duration-state-change">
-  {{ icons::bookmark_icon(class="w-5 h-5") }}
+  {{ <bookmark_icon class="w-5 h-5" /> }}
   <span class="bookmark-label">Simpan</span>
 </button>
 {%- else -%}
 <button type="button" hidden data-requires-storage data-bookmark-slug="{{ slug }}" data-bookmark-title="{{ title }}" data-card-bookmark="true" aria-label="Simpan artikel: {{ title }}" aria-pressed="false" class="bookmark-toggle inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change ease-state-change shrink-0">
-  {{ icons::bookmark_icon(class="w-5 h-5") }}
+  {{ <bookmark_icon class="w-5 h-5" /> }}
 </button>
 {%- endif -%}
-{% endmacro bookmark_button %}
+{% endcomponent bookmark_button %}
 
-{% macro share_button(title, url, variant="icon") %}
+{% component share_button(title, url, variant="icon") %}
 {%- if variant == "pill" -%}
 <button type="button" hidden data-requires-js="share" data-share-title="{{ title }}" data-share-url="{{ url }}" aria-label="Bagikan artikel: {{ title }}" class="share-btn inline-flex items-center justify-center gap-gutter-xs min-w-[44px] min-h-[44px] text-on-surface hover:text-primary font-label text-label-lg transition-colors duration-state-change">
-  {{ icons::icon(name="share", class="w-5 h-5") }}
+  {{ <icon name="share" class="w-5 h-5" /> }}
   <span>Bagikan</span>
 </button>
 {%- else -%}
 <button type="button" hidden data-requires-js="share" data-share-title="{{ title }}" data-share-url="{{ url }}" aria-label="Bagikan artikel: {{ title }}" class="share-btn inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change ease-state-change shrink-0">
-  {{ icons::icon(name="share", class="w-5 h-5") }}
+  {{ <icon name="share" class="w-5 h-5" /> }}
 </button>
 {%- endif -%}
-{% endmacro share_button %}
+{% endcomponent share_button %}
 
-{% macro hero_card(page, penulis_pages, kategori_list, single=false, show_pick_badge=false, loading="lazy") %}
+{% component hero_card(page, penulis_pages, kategori_list, single=false, show_pick_badge=false, loading="lazy") %}
 {%- set kat_slug = page.taxonomies.kategori | first | default(value="berita") -%}
 {%- set auth_id = page.extra.author_id | default(value="redaksi") -%}
-{%- set auth_name = self::find_author_name(author_id=auth_id, penulis_pages=penulis_pages) -%}
+{%- set auth_name = <find_author_name author_id={auth_id} penulis_pages={penulis_pages} /> -%}
 <article class="relative {% if single %}w-full{% else %}w-[320px] shrink-0 snap-start{% endif %} h-[400px] rounded-xl overflow-hidden border border-outline bg-deep-indigo">
   <a href="{{ page.permalink }}" class="block w-full h-full">
-    {{ self::cover_media(page=page, class="absolute inset-0 w-full h-full object-cover", loading=loading) }}
+    {{ <cover_media page={page} class="absolute inset-0 w-full h-full object-cover" loading={loading} /> }}
     <div class="absolute inset-0 bg-gradient-to-t from-on-surface/90 via-on-surface/35 to-transparent" aria-hidden="true"></div>
     <div class="relative z-10 h-full p-gutter-base flex flex-col justify-between">
       <div class="flex items-center gap-gutter-sm flex-wrap pr-12">
-        {{ self::category_chip(slug=kat_slug, kategori_list=kategori_list) }}
+        {{ <category_chip slug={kat_slug} kategori_list={kategori_list} /> }}
         {%- if show_pick_badge and page.extra.editor_pick is defined and page.extra.editor_pick -%}
-          {{ self::editor_pick_badge() }}
+          {{ <editor_pick_badge /> }}
         {%- endif -%}
       </div>
       <div class="flex flex-col gap-gutter-sm">
@@ -186,25 +196,25 @@
           <span>{{ auth_name }}</span>
           <span aria-hidden="true">·</span>
           <span class="inline-flex items-center gap-gutter-xs">
-            {{ icons::icon(name="schedule", class="w-4 h-4") }}
-            <span>{{ self::menit_baca(minutes=page.reading_time) }}</span>
+            {{ <icon name="schedule" class="w-4 h-4" /> }}
+            <span>{{ <menit_baca minutes={page.reading_time} /> }}</span>
           </span>
         </div>
       </div>
     </div>
   </a>
   <div class="absolute top-gutter-base right-gutter-base z-20">
-    {{ self::bookmark_button(slug=page.slug, title=page.title, variant="hero") }}
+    {{ <bookmark_button slug={page.slug} title={page.title} variant="hero" /> }}
   </div>
 </article>
-{% endmacro hero_card %}
+{% endcomponent hero_card %}
 
-{% macro feed_card(page, penulis_pages, kategori_list, show_pick_badge=true) %}
+{% component feed_card(page, penulis_pages, kategori_list, show_pick_badge=true) %}
 {%- set kat_slug = page.taxonomies.kategori | first | default(value="berita") -%}
 {%- set auth_id = page.extra.author_id | default(value="redaksi") -%}
-{%- set auth_name = self::find_author_name(author_id=auth_id, penulis_pages=penulis_pages) -%}
-{%- set auth_url = self::find_author_url(author_id=auth_id, penulis_pages=penulis_pages) -%}
-{%- set initials = self::author_initials(name=auth_name) -%}
+{%- set auth_name = <find_author_name author_id={auth_id} penulis_pages={penulis_pages} /> -%}
+{%- set auth_url = <find_author_url author_id={auth_id} penulis_pages={penulis_pages} /> -%}
+{%- set initials = <author_initials name={auth_name} /> -%}
 <article class="w-full bg-surface border border-outline rounded-lg p-gutter-base flex flex-col gap-gutter-md">
   <div class="flex items-center justify-between gap-gutter-sm">
     <a href="{{ auth_url }}" class="flex items-center gap-gutter-sm min-w-0 group">
@@ -213,19 +223,19 @@
       </div>
       <div class="flex flex-col min-w-0">
         <span class="font-label text-label-lg text-on-surface group-hover:text-primary transition-colors duration-state-change truncate">{{ auth_name }}</span>
-        <span class="font-body text-body-sm text-on-surface-muted tabular-nums">{{ self::format_tanggal(date_val=page.date) }}</span>
+        <span class="font-body text-body-sm text-on-surface-muted tabular-nums">{{ <format_tanggal date_val={page.date} /> }}</span>
       </div>
     </a>
     {%- if show_pick_badge and page.extra.editor_pick is defined and page.extra.editor_pick -%}
-      {{ self::editor_pick_badge() }}
+      {{ <editor_pick_badge /> }}
     {%- endif -%}
   </div>
 
   <a href="{{ page.permalink }}" class="block group">
     <div class="relative w-full aspect-video rounded-lg overflow-hidden bg-lavender-surface">
-      {{ self::cover_media(page=page, class="w-full h-full object-cover", loading="lazy") }}
+      {{ <cover_media page={page} class="w-full h-full object-cover" loading="lazy" /> }}
       <div class="absolute top-gutter-sm left-gutter-sm">
-        {{ self::category_chip(slug=kat_slug, kategori_list=kategori_list) }}
+        {{ <category_chip slug={kat_slug} kategori_list={kategori_list} /> }}
       </div>
     </div>
 
@@ -237,37 +247,37 @@
 
   <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
     <div class="flex items-center gap-gutter-xs font-label text-label-md text-on-surface-muted tabular-nums">
-      {{ icons::icon(name="schedule", class="w-4 h-4") }}
-      <span>{{ self::menit_baca(minutes=page.reading_time) }}</span>
+      {{ <icon name="schedule" class="w-4 h-4" /> }}
+      <span>{{ <menit_baca minutes={page.reading_time} /> }}</span>
     </div>
     <div class="flex items-center gap-gutter-sm">
-      {{ self::share_button(title=page.title, url=page.permalink) }}
-      {{ self::bookmark_button(slug=page.slug, title=page.title, variant="card") }}
+      {{ <share_button title={page.title} url={page.permalink} /> }}
+      {{ <bookmark_button slug={page.slug} title={page.title} variant="card" /> }}
     </div>
   </div>
 </article>
-{% endmacro feed_card %}
+{% endcomponent feed_card %}
 
-{% macro compact_row(page, kategori_list) %}
+{% component compact_row(page, kategori_list) %}
 {%- set kat_slug = page.taxonomies.kategori | first | default(value="berita") -%}
 <div class="p-gutter-base flex items-start gap-gutter-md hover:bg-lavender-surface/40 transition-colors duration-state-change">
   <a href="{{ page.permalink }}" class="w-24 h-24 rounded-md overflow-hidden bg-lavender-surface shrink-0">
-    {{ self::cover_media(page=page, class="w-full h-full object-cover", loading="lazy") }}
+    {{ <cover_media page={page} class="w-full h-full object-cover" loading="lazy" /> }}
   </a>
   <div class="flex-1 min-w-0 flex flex-col justify-between min-h-[96px] gap-gutter-xs">
     <a href="{{ page.permalink }}" class="flex flex-col items-start gap-gutter-xs rounded-md group">
-      {{ self::category_chip(slug=kat_slug, kategori_list=kategori_list) }}
+      {{ <category_chip slug={kat_slug} kategori_list={kategori_list} /> }}
       <h3 class="font-headline text-title-brand text-on-surface group-hover:text-primary transition-colors duration-state-change line-clamp-2 text-balance">{{ page.title }}</h3>
     </a>
     <div class="flex items-center justify-between gap-gutter-xs">
-      <span class="font-body text-body-sm text-on-surface-muted tabular-nums">{{ self::format_tanggal(date_val=page.date) }} · {{ self::menit_baca(minutes=page.reading_time) }}</span>
-      {{ self::bookmark_button(slug=page.slug, title=page.title, variant="card") }}
+      <span class="font-body text-body-sm text-on-surface-muted tabular-nums">{{ <format_tanggal date_val={page.date} /> }} · {{ <menit_baca minutes={page.reading_time} /> }}</span>
+      {{ <bookmark_button slug={page.slug} title={page.title} variant="card" /> }}
     </div>
   </div>
 </div>
-{% endmacro compact_row %}
+{% endcomponent compact_row %}
 
-{% macro pagination(paginator) %}
+{% component pagination(paginator) %}
 {%- if paginator and paginator.number_pagers > 1 -%}
 <section aria-label="Navigasi halaman tulisan" class="flex flex-col gap-gutter-sm">
   <p class="font-label text-label-md text-on-surface-muted text-center tabular-nums">
@@ -303,17 +313,17 @@
   </nav>
 </section>
 {%- endif -%}
-{% endmacro pagination %}
+{% endcomponent pagination %}
 
-{% macro empty_state(title, body, icon_name="article", cta_text="", cta_url="") %}
+{% component empty_state(title, message, icon_name="article", cta_text="", cta_url="") %}
 <div class="w-full border border-outline rounded-lg bg-surface">
   <div class="flex flex-col items-center text-center px-gutter-lg py-gutter-xl gap-gutter-md">
     <div class="w-14 h-14 rounded-full bg-indigo-tint text-primary flex items-center justify-center">
-      {{ icons::icon(name=icon_name, class="w-7 h-7") }}
+      {{ <icon name={icon_name} class="w-7 h-7" /> }}
     </div>
     <div class="flex flex-col gap-gutter-xs">
       <h2 class="font-headline text-headline-md text-on-surface">{{ title }}</h2>
-      <p class="font-body text-body-md text-on-surface-muted text-balance">{{ body }}</p>
+      <p class="font-body text-body-md text-on-surface-muted text-balance">{{ message }}</p>
     </div>
     {%- if cta_text != "" and cta_url != "" -%}
     <a href="{{ cta_url }}" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-surface text-on-surface border border-outline font-label text-label-lg hover:bg-lavender-surface transition-colors duration-state-change">
@@ -322,18 +332,18 @@
     {%- endif -%}
   </div>
 </div>
-{% endmacro empty_state %}
+{% endcomponent empty_state %}
 
-{% macro emit_article_index(artikel_pages, penulis_pages, kategori_list) %}
+{% component emit_article_index(artikel_pages, penulis_pages, kategori_list) %}
 <script type="application/json" id="article-index">
 [
 {%- for p in artikel_pages -%}
   {%- set kat_slug = p.taxonomies.kategori | first | default(value="berita") -%}
-  {%- set kat_nama = self::category_label(slug=kat_slug, kategori_list=kategori_list) -%}
+  {%- set kat_nama = <category_label slug={kat_slug} kategori_list={kategori_list} /> -%}
   {%- set auth_id = p.extra.author_id | default(value="redaksi") -%}
-  {%- set auth_name = self::find_author_name(author_id=auth_id, penulis_pages=penulis_pages) -%}
+  {%- set auth_name = <find_author_name author_id={auth_id} penulis_pages={penulis_pages} /> -%}
   {%- set date_str = p.date | date(format="%Y-%m-%d") -%}
-  {%- set date_label = self::format_tanggal(date_val=p.date) -%}
+  {%- set date_label = <format_tanggal date_val={p.date} /> -%}
   {%- set minutes = p.reading_time | default(value=1) | int -%}
   {%- if minutes < 1 %}{% set minutes = 1 %}{% endif -%}
   {%- set pick = false -%}
@@ -361,4 +371,4 @@
 {%- endfor -%}
 ]
 </script>
-{% endmacro emit_article_index %}
+{% endcomponent emit_article_index %}

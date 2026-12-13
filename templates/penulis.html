@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+
+{% block main_class %}flex-1 flex flex-col gap-section pb-gutter-xl{% endblock main_class %}
+
+{% block content %}
+{%- set artikel_section = get_section(path="artikel/_index.md") -%}
+{%- set aid = page.extra.author_id | default(value=page.slug) -%}
+{%- set initials = <author_initials name={page.title} /> -%}
+
+{%- set_global author_articles = [] -%}
+{%- for art in artikel_section.pages -%}
+  {%- if art.extra.author_id is defined and art.extra.author_id == aid -%}
+    {%- set_global author_articles = [...author_articles, art] -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- set article_count = author_articles | length -%}
+
+{%- set_global author_cats = [] -%}
+{%- for kat in config.extra.kategori -%}
+  {%- set_global used = false -%}
+  {%- for art in author_articles -%}
+    {%- if art.taxonomies.kategori is defined and kat.slug in art.taxonomies.kategori -%}
+      {%- set_global used = true -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if used -%}
+    {%- set_global author_cats = [...author_cats, kat.slug] -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- set_global featured = [] -%}
+{%- for art in author_articles -%}
+  {%- if art.extra.editor_pick is defined and art.extra.editor_pick -%}
+    {%- set_global featured = [...featured, art] -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- set ig = page.extra.instagram | default(value="") -%}
+{%- set tt = page.extra.tiktok | default(value="") -%}
+{%- if aid == "redaksi" -%}
+  {%- if ig == "" and config.extra.instagram is defined -%}{%- set ig = config.extra.instagram -%}{%- endif -%}
+  {%- if tt == "" and config.extra.tiktok is defined -%}{%- set tt = config.extra.tiktok -%}{%- endif -%}
+{%- endif -%}
+
+<section aria-label="Profil penulis" class="flex flex-col">
+  <div class="relative w-full h-[136px] bg-gradient-to-br from-deep-indigo to-primary overflow-hidden">
+    <div class="absolute -top-10 -left-8 w-40 h-40 rounded-full bg-on-primary/5" aria-hidden="true"></div>
+    <div class="absolute -bottom-14 left-24 w-48 h-48 rounded-full bg-on-primary/5" aria-hidden="true"></div>
+    <div class="absolute -top-8 right-12 w-32 h-32 rounded-full bg-on-primary/5" aria-hidden="true"></div>
+
+    <div class="absolute top-4 left-4 z-10">
+      <a href="{{ get_url(path='penulis/') }}" aria-label="Kembali ke daftar penulis" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface/20 backdrop-blur-md text-on-primary hover:bg-surface/30 transition-colors duration-state-change">
+        {{ <icon name="arrow_back" class="w-5 h-5" /> }}
+      </a>
+    </div>
+
+    <div class="absolute top-4 right-4 z-10">
+      <button type="button" hidden data-requires-js="share" data-share-title="{{ page.title }}" data-share-url="{{ page.permalink }}" aria-label="Bagikan profil {{ page.title }}" class="share-btn inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface/20 backdrop-blur-md text-on-primary hover:bg-surface/30 transition-colors duration-state-change">
+        {{ <icon name="share" class="w-5 h-5" /> }}
+      </button>
+    </div>
+  </div>
+
+  <div class="px-page-margin flex flex-col gap-gutter-md">
+    <div aria-hidden="true" class="-mt-12 relative z-10 w-24 h-24 rounded-full bg-gradient-to-br from-deep-indigo to-primary ring-4 ring-surface flex items-center justify-center shrink-0">
+      <span class="font-headline font-bold text-on-primary tracking-tight" style="font-size: 28px; line-height: 32px;">{{ initials }}</span>
+    </div>
+
+    <div class="flex flex-col gap-gutter-sm">
+      <h1 class="font-headline text-headline-lg text-on-surface">{{ page.title }}</h1>
+
+      <div class="flex items-center gap-gutter-sm flex-wrap">
+        {%- if page.extra.divisi is defined and page.extra.divisi != "" -%}
+        <span class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-indigo-tint text-on-indigo-tint font-label text-label-md">
+          {{ <icon name="work" class="w-4 h-4" /> }}
+          <span>{{ page.extra.divisi }}</span>
+        </span>
+        {%- endif -%}
+        {%- if aid == "redaksi" -%}
+        <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline text-on-surface-muted font-label text-label-md">
+          {{ config.extra.site_tagline }}
+        </span>
+        {%- elif page.extra.angkatan is defined -%}
+        <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline text-on-surface-muted font-label text-label-md tabular-nums">
+          Angkatan {{ page.extra.angkatan }}
+        </span>
+        {%- endif -%}
+      </div>
+
+      {%- if page.extra.bio is defined and page.extra.bio != "" -%}
+      <p class="font-body text-body-lg text-on-surface text-pretty pt-gutter-xs">
+        {{ page.extra.bio }}
+      </p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<section aria-label="Statistik penulis" class="px-page-margin">
+  <div class="grid grid-cols-3 gap-gutter-sm items-stretch">
+    <div class="h-[80px] bg-lavender-surface rounded-lg p-gutter-md flex flex-col justify-between items-start">
+      <span class="font-headline font-bold text-on-surface tabular-nums whitespace-nowrap" style="font-size: 18px; line-height: 22px;">{{ article_count }}</span>
+      <span class="font-body text-body-sm text-on-surface-muted">Artikel</span>
+    </div>
+    <div class="h-[80px] bg-lavender-surface rounded-lg p-gutter-md flex flex-col justify-between items-start">
+      <span class="font-headline font-bold text-on-surface tabular-nums whitespace-nowrap" style="font-size: 18px; line-height: 22px;">{{ author_cats | length }}</span>
+      <span class="font-body text-body-sm text-on-surface-muted">Kategori</span>
+    </div>
+    <div class="h-[80px] bg-lavender-surface rounded-lg p-gutter-md flex flex-col justify-between items-start min-w-0">
+      {%- if article_count > 0 -%}
+      <span class="font-headline font-bold text-on-surface tabular-nums whitespace-nowrap" style="font-size: 16px; line-height: 22px; letter-spacing: -0.03em;">{{ <format_tanggal date_val={author_articles[0].date} /> }}</span>
+      {%- else -%}
+      <span class="font-headline font-bold text-on-surface-muted tabular-nums whitespace-nowrap" style="font-size: 18px; line-height: 22px;">—</span>
+      {%- endif -%}
+      <span class="font-body text-body-sm text-on-surface-muted tracking-tight">Terakhir menulis</span>
+    </div>
+  </div>
+</section>
+
+{%- if ig != "" or tt != "" -%}
+<section aria-labelledby="kontak-heading" class="px-page-margin flex flex-col gap-gutter-md">
+  <h2 id="kontak-heading" class="font-headline text-headline-md text-on-surface">Kontak</h2>
+
+  <div class="flex flex-col gap-gutter-sm">
+    {%- if ig != "" -%}
+    <a href="https://instagram.com/{{ ig }}" target="_blank" rel="noopener noreferrer" class="min-h-[56px] py-gutter-sm w-full bg-surface border border-outline rounded-lg px-gutter-base flex items-center justify-between gap-gutter-md hover:bg-lavender-surface transition-colors duration-state-change">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <div class="w-9 h-9 rounded-full bg-indigo-tint text-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          {{ <social_icon name="instagram" class="w-[18px] h-[18px]" /> }}
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-body text-body-sm text-on-surface-muted leading-tight">Instagram</span>
+          <span class="font-label text-label-lg text-on-surface truncate">@{{ ig }}</span>
+        </div>
+      </div>
+      <span class="inline-flex items-center gap-1 font-label text-label-lg text-primary shrink-0">
+        <span>Buka</span>
+        {{ <icon name="north_east" class="w-[18px] h-[18px]" /> }}
+      </span>
+    </a>
+    {%- endif -%}
+
+    {%- if tt != "" -%}
+    <a href="https://www.tiktok.com/@{{ tt }}" target="_blank" rel="noopener noreferrer" class="min-h-[56px] py-gutter-sm w-full bg-surface border border-outline rounded-lg px-gutter-base flex items-center justify-between gap-gutter-md hover:bg-lavender-surface transition-colors duration-state-change">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <div class="w-9 h-9 rounded-full bg-indigo-tint text-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          {{ <social_icon name="tiktok" class="w-[18px] h-[18px]" /> }}
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-body text-body-sm text-on-surface-muted leading-tight">TikTok</span>
+          <span class="font-label text-label-lg text-on-surface truncate">@{{ tt }}</span>
+        </div>
+      </div>
+      <span class="inline-flex items-center gap-1 font-label text-label-lg text-primary shrink-0">
+        <span>Buka</span>
+        {{ <icon name="north_east" class="w-[18px] h-[18px]" /> }}
+      </span>
+    </a>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{%- if author_cats | length > 0 -%}
+<section aria-labelledby="menulis-di-heading" class="px-page-margin flex flex-col gap-gutter-md">
+  <h2 id="menulis-di-heading" class="font-headline text-headline-md text-on-surface">Menulis di</h2>
+  <div class="flex items-center gap-gutter-sm flex-wrap">
+    {%- for kat_slug in author_cats -%}
+      {{ <category_chip slug={kat_slug} kategori_list={config.extra.kategori} as_link={true} size="lg" /> }}
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+
+{%- if featured | length > 0 -%}
+<section aria-labelledby="tulisan-unggulan-heading" class="flex flex-col gap-gutter-md">
+  <div class="px-page-margin">
+    <h2 id="tulisan-unggulan-heading" class="font-headline text-headline-md text-on-surface">Tulisan unggulan</h2>
+  </div>
+
+  <div class="flex gap-gutter-md overflow-x-auto snap-x snap-mandatory px-page-margin no-scrollbar" role="region" aria-label="Tulisan unggulan {{ page.title }}">
+    {%- for art in featured -%}
+      {{ <hero_card page={art} penulis_pages={[page]} kategori_list={config.extra.kategori} single={featured | length == 1} show_pick_badge={true} loading="lazy" /> }}
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+
+<section aria-labelledby="tulisan-penulis-heading" class="px-page-margin flex flex-col gap-gutter-md">
+  <h2 id="tulisan-penulis-heading" class="font-headline text-headline-md text-on-surface">Tulisan {{ page.title }}</h2>
+
+  {%- if article_count == 0 -%}
+    {{ <empty_state title="Belum ada tulisan" message={"Tulisan dari " ~ page.title ~ " akan muncul di sini."} icon_name="article" cta_text="Lihat semua artikel" cta_url={get_url(path="artikel/")} /> }}
+  {%- else -%}
+    <div class="w-full bg-surface border border-outline rounded-lg divide-y divide-outline overflow-hidden">
+      {%- for art in author_articles -%}
+        {{ <compact_row page={art} kategori_list={config.extra.kategori} /> }}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+{% endblock content %}

@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block main_class %}flex-1 flex flex-col gap-section px-page-margin pt-gutter-base pb-gutter-xl{% endblock main_class %}
+
+{% block content %}
+{%- set agenda_section = get_section(path="agenda/_index.md") -%}
+{%- set today_str = now() | date(format="%Y-%m-%d") -%}
+{%- set_global upcoming = [] -%}
+{%- set_global past = [] -%}
+
+{%- for item in agenda_section.pages -%}
+  {%- set ev_date = item.extra.event_date | date(format="%Y-%m-%d") -%}
+  {%- if ev_date >= today_str -%}
+    {%- set_global upcoming = [...upcoming, item] -%}
+  {%- else -%}
+    {%- set_global past = [...past, item] -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- if agenda_section.pages | length == 0 -%}
+<div class="flex-1 flex flex-col items-center justify-center py-gutter-xl text-center">
+  <div class="w-full max-w-[300px] flex flex-col items-center gap-gutter-md">
+    <div class="w-14 h-14 rounded-full bg-indigo-tint text-primary flex items-center justify-center" aria-hidden="true">
+      {{ <icon name="calendar_month" class="w-7 h-7" /> }}
+    </div>
+    <div class="flex flex-col gap-gutter-xs">
+      <h1 class="font-headline text-headline-md text-on-surface">Belum ada agenda</h1>
+      <p class="font-body text-body-md text-on-surface-muted text-pretty">
+        Agenda kegiatan akan muncul di sini.
+      </p>
+    </div>
+    <a href="{{ get_url(path='/') }}" class="mt-gutter-xs inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg hover:bg-lavender-surface transition-colors duration-state-change">
+      Baca artikel terbaru
+    </a>
+  </div>
+</div>
+{%- else -%}
+<section aria-labelledby="agenda-page-heading" class="flex flex-col gap-gutter-xs">
+  <h1 id="agenda-page-heading" class="font-headline text-headline-lg text-on-surface">Agenda organisasi</h1>
+  <p class="font-body text-body-md text-on-surface-muted">Jadwal kegiatan {{ config.extra.site_tagline }}.</p>
+</section>
+
+<section aria-labelledby="agenda-upcoming-heading" class="flex flex-col gap-gutter-md">
+  <h2 id="agenda-upcoming-heading" class="font-headline text-headline-md text-on-surface">Akan datang</h2>
+  {%- if upcoming | length == 0 -%}
+    {{ <empty_state title="Belum ada agenda mendatang" message="Jadwal kegiatan terbaru akan ditambahkan di sini." icon_name="calendar_month" /> }}
+  {%- else -%}
+    <div class="flex flex-col gap-gutter-md">
+      {%- for item in upcoming -%}
+      <article class="bg-surface border border-outline rounded-lg p-gutter-base flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-indigo-tint text-primary font-label text-label-md tabular-nums">
+            {{ <format_tanggal date_val={item.extra.event_date} /> }}
+          </span>
+          <span class="font-label text-label-md text-on-surface-muted tabular-nums">{{ item.extra.event_time }}</span>
+        </div>
+        <h3 class="font-headline text-headline-md text-on-surface text-balance">
+          <a href="{{ item.permalink }}" class="hover:text-primary transition-colors duration-state-change">{{ item.title }}</a>
+        </h3>
+        <p class="font-body text-body-md text-on-surface-muted text-pretty">{{ item.description }}</p>
+        <div class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface-muted pt-gutter-xs">
+          {{ <icon name="location_on" class="w-4 h-4 text-primary shrink-0" /> }}
+          <span>{{ item.extra.location }}</span>
+        </div>
+      </article>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{%- if past | length > 0 -%}
+<section aria-labelledby="agenda-past-heading" class="flex flex-col gap-gutter-md">
+  <h2 id="agenda-past-heading" class="font-headline text-headline-md text-on-surface-muted">Sudah lewat</h2>
+  <div class="flex flex-col gap-gutter-md">
+    {%- for item in past -%}
+    <article class="bg-lavender-surface/60 border border-outline rounded-lg p-gutter-base flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline text-on-surface-muted font-label text-label-md tabular-nums">
+          {{ <format_tanggal date_val={item.extra.event_date} /> }}
+        </span>
+        <span class="font-label text-label-md text-on-surface-muted tabular-nums">{{ item.extra.event_time }}</span>
+      </div>
+      <h3 class="font-headline text-title-brand text-on-surface text-balance">
+        <a href="{{ item.permalink }}" class="hover:text-primary transition-colors duration-state-change">{{ item.title }}</a>
+      </h3>
+      <p class="font-body text-body-sm text-on-surface-muted text-pretty">{{ item.description }}</p>
+      <div class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface-muted">
+        {{ <icon name="location_on" class="w-4 h-4 shrink-0" /> }}
+        <span>{{ item.extra.location }}</span>
+      </div>
+    </article>
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+{%- endif -%}
+{% endblock content %}

@@ -1,7 +1,5 @@
-{% import "macros/icons.html" as icons %}
-{% import "macros/ui.html" as ui %}
 {%- set is_org_mode = false -%}
-{%- if current_path is defined and current_path is starting_with("/organisasi") -%}
+{%- if current_path is defined and current_path is starting_with(pat="/organisasi") -%}
   {%- set is_org_mode = true -%}
 {%- endif -%}
 {%- set page_title = config.title -%}
@@ -30,7 +28,7 @@
   {%- endif -%}
   {%- set page_url = section.permalink -%}
 {%- elif term is defined -%}
-  {%- set kat_nama = ui::category_label(slug=term.name, kategori_list=config.extra.kategori) -%}
+  {%- set kat_nama = <category_label slug={term.name} kategori_list={config.extra.kategori} /> -%}
   {%- set page_title = kat_nama ~ " — " ~ config.extra.site_name -%}
   {%- set page_desc = "Kumpulan tulisan kategori " ~ kat_nama ~ " di " ~ config.extra.site_name ~ "." -%}
   {%- set page_url = term.permalink -%}
@@ -85,7 +83,7 @@
     <header class="sticky top-0 z-30 h-16 bg-surface border-b border-outline px-page-margin flex items-center justify-between gap-gutter-sm">
       <a href="{{ get_url(path='/') }}" class="flex items-center gap-gutter-sm shrink-0">
         <div class="w-9 h-9 rounded-full bg-deep-indigo border-2 border-deep-indigo text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
-          {{ icons::brand_logo(class="w-5 h-5") }}
+          {{ <brand_logo class="w-5 h-5" /> }}
         </div>
         <div class="flex flex-col">
           <span class="font-title text-title-brand text-deep-indigo leading-none">HIPMMAST</span>
@@ -104,7 +102,7 @@
 
       <div class="flex items-center shrink-0">
         <a href="{{ get_url(path='tersimpan/') }}" aria-label="Artikel tersimpan" title="Artikel tersimpan" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change">
-          {{ icons::icon(name="person", class="w-5 h-5") }}
+          {{ <icon name="person" class="w-5 h-5" /> }}
         </a>
       </div>
     </header>
@@ -120,7 +118,7 @@
     <footer class="bg-lavender-surface py-gutter-xl px-page-margin flex flex-col items-center justify-center gap-gutter-base text-center">
       <div class="flex flex-col items-center gap-gutter-sm">
         <div class="w-11 h-11 rounded-full bg-deep-indigo border-2 border-deep-indigo text-on-primary flex items-center justify-center" aria-hidden="true">
-          {{ icons::brand_logo(class="w-6 h-6") }}
+          {{ <brand_logo class="w-6 h-6" /> }}
         </div>
         <div class="flex flex-col items-center">
           <span class="font-title text-title-brand text-deep-indigo">HIPMMAST</span>
@@ -140,16 +138,16 @@
           {%- set fb_href = config.extra.facebook_url -%}
         {%- endif -%}
         <a href="{{ fb_href }}"{% if config.extra.facebook_url is defined and config.extra.facebook_url != "" %} target="_blank" rel="noopener noreferrer"{% endif %} aria-label="Facebook HIPMMAST" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-deep-indigo hover:bg-indigo-tint transition-colors duration-state-change">
-          {{ icons::social_icon(name="facebook", class="w-5 h-5") }}
+          {{ <social_icon name="facebook" class="w-5 h-5" /> }}
         </a>
         {%- if config.extra.tiktok is defined and config.extra.tiktok != "" -%}
         <a href="https://www.tiktok.com/@{{ config.extra.tiktok }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok HIPMMAST" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-deep-indigo hover:bg-indigo-tint transition-colors duration-state-change">
-          {{ icons::social_icon(name="tiktok", class="w-5 h-5") }}
+          {{ <social_icon name="tiktok" class="w-5 h-5" /> }}
         </a>
         {%- endif -%}
         {%- if config.extra.instagram is defined and config.extra.instagram != "" -%}
         <a href="https://instagram.com/{{ config.extra.instagram }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram HIPMMAST" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-deep-indigo hover:bg-indigo-tint transition-colors duration-state-change">
-          {{ icons::social_icon(name="instagram", class="w-5 h-5") }}
+          {{ <social_icon name="instagram" class="w-5 h-5" /> }}
         </a>
         {%- endif -%}
       </div>
@@ -159,27 +157,27 @@
     {% block bottom_nav %}
     {%- if is_org_mode -%}
       {%- set org_tab = "tentang" -%}
-      {%- if current_path is starting_with("/organisasi/agenda") -%}
+      {%- if current_path is starting_with(pat="/organisasi/agenda") -%}
         {%- set org_tab = "agenda" -%}
-      {%- elif current_path is starting_with("/organisasi/pengumuman") -%}
+      {%- elif current_path is starting_with(pat="/organisasi/pengumuman") -%}
         {%- set org_tab = "pengumuman" -%}
       {%- endif -%}
     <nav aria-label="Navigasi organisasi" class="sticky bottom-0 z-30 w-full h-16 bg-surface border-t border-outline grid grid-cols-3 items-center px-gutter-sm">
       <a href="{{ get_url(path='organisasi/agenda/') }}"{% if org_tab == "agenda" %} aria-current="page"{% endif %} class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md transition-colors duration-state-change {% if org_tab == 'agenda' %}text-primary{% else %}text-on-surface-muted hover:text-on-surface{% endif %}">
         <span class="inline-flex items-center justify-center px-gutter-base py-gutter-xs rounded-full {% if org_tab == 'agenda' %}bg-indigo-tint text-primary{% endif %}">
-          {{ icons::icon(name="calendar_month", class="w-5 h-5", fill=(org_tab == "agenda")) }}
+          {{ <icon name="calendar_month" class="w-5 h-5" fill={org_tab == "agenda"} /> }}
         </span>
         <span class="font-label text-label-md {% if org_tab == 'agenda' %}font-semibold{% endif %}">Agenda</span>
       </a>
       <a href="{{ get_url(path='organisasi/') }}"{% if org_tab == "tentang" %} aria-current="page"{% endif %} class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md transition-colors duration-state-change {% if org_tab == 'tentang' %}text-primary{% else %}text-on-surface-muted hover:text-on-surface{% endif %}">
         <span class="inline-flex items-center justify-center px-gutter-base py-gutter-xs rounded-full {% if org_tab == 'tentang' %}bg-indigo-tint text-primary{% endif %}">
-          {{ icons::icon(name="info", class="w-5 h-5", fill=(org_tab == "tentang")) }}
+          {{ <icon name="info" class="w-5 h-5" fill={org_tab == "tentang"} /> }}
         </span>
         <span class="font-label text-label-md {% if org_tab == 'tentang' %}font-semibold{% endif %}">Tentang</span>
       </a>
       <a href="{{ get_url(path='organisasi/pengumuman/') }}"{% if org_tab == "pengumuman" %} aria-current="page"{% endif %} class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md transition-colors duration-state-change {% if org_tab == 'pengumuman' %}text-primary{% else %}text-on-surface-muted hover:text-on-surface{% endif %}">
         <span class="inline-flex items-center justify-center px-gutter-base py-gutter-xs rounded-full {% if org_tab == 'pengumuman' %}bg-indigo-tint text-primary{% endif %}">
-          {{ icons::icon(name="campaign", class="w-5 h-5", fill=(org_tab == "pengumuman")) }}
+          {{ <icon name="campaign" class="w-5 h-5" fill={org_tab == "pengumuman"} /> }}
         </span>
         <span class="font-label text-label-md {% if org_tab == 'pengumuman' %}font-semibold{% endif %}">Pengumuman</span>
       </a>

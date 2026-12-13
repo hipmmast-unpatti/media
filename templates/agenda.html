@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block main_class %}flex-1 flex flex-col gap-gutter-lg px-page-margin pt-gutter-base pb-gutter-xl{% endblock main_class %}
+
+{% block content %}
+<div>
+  <a href="{{ get_url(path='organisasi/agenda/') }}" class="inline-flex items-center gap-gutter-xs min-h-[44px] pr-gutter-sm rounded-full font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+    {{ <icon name="arrow_back" class="w-5 h-5" /> }}
+    <span>Semua agenda</span>
+  </a>
+</div>
+
+<header class="flex flex-col gap-gutter-sm">
+  <span class="self-start inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-indigo-tint text-primary font-label text-label-md tabular-nums">
+    {{ <format_tanggal date_val={page.extra.event_date} /> }} · {{ page.extra.event_time }}
+  </span>
+  <h1 class="font-headline text-headline-lg text-on-surface text-balance">{{ page.title }}</h1>
+  <p class="font-body text-body-lg text-on-surface-muted text-pretty">{{ page.description }}</p>
+  <div class="flex items-center gap-gutter-xs font-body text-body-sm text-on-surface-muted">
+    {{ <icon name="location_on" class="w-4 h-4 text-primary shrink-0" /> }}
+    <span>{{ page.extra.location }}</span>
+  </div>
+</header>
+
+{%- if page.content -%}
+<article class="article-prose">
+  {{ page.content | safe }}
+</article>
+{%- endif -%}
+{% endblock content %}

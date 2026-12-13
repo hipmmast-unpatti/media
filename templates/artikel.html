@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block top_progress %}
+<div id="reading-progress-track" hidden class="sticky top-16 z-30 w-full bg-indigo-tint h-[3px]" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progres membaca">
+  <div id="reading-progress-bar" class="h-full bg-primary w-0"></div>
+</div>
+{% endblock top_progress %}
+
+{% block main_class %}flex-1 flex flex-col gap-gutter-lg pt-gutter-base pb-gutter-xl{% endblock main_class %}
+
+{% block content %}
+{%- set artikel_section = get_section(path="artikel/_index.md") -%}
+{%- set penulis_section = get_section(path="penulis/_index.md") -%}
+{%- set kat_slug = page.taxonomies.kategori | first | default(value="berita") -%}
+{%- set auth_id = page.extra.author_id | default(value="redaksi") -%}
+{%- set auth_name = <find_author_name author_id={auth_id} penulis_pages={penulis_section.pages} /> -%}
+{%- set auth_url = <find_author_url author_id={auth_id} penulis_pages={penulis_section.pages} /> -%}
+{%- set auth_initials = <author_initials name={auth_name} /> -%}
+
+{%- set_global auth_meta = "" -%}
+{%- for p in penulis_section.pages -%}
+  {%- if p.extra.author_id is defined and p.extra.author_id == auth_id -%}
+    {%- if auth_id == "redaksi" -%}
+      {%- set_global auth_meta = p.extra.divisi ~ " · " ~ config.extra.site_tagline -%}
+    {%- elif p.extra.angkatan is defined and p.extra.divisi is defined and p.extra.divisi != "" -%}
+      {%- set_global auth_meta = "Angkatan " ~ p.extra.angkatan ~ " · " ~ p.extra.divisi -%}
+    {%- elif p.extra.divisi is defined and p.extra.divisi != "" -%}
+      {%- set_global auth_meta = p.extra.divisi -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<div class="px-5 flex items-center justify-between gap-gutter-sm">
+  <a href="{{ get_url(path='/') }}" class="inline-flex items-center gap-gutter-xs min-h-[44px] pr-gutter-sm rounded-full font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change">
+    {{ <icon name="arrow_back" class="w-5 h-5" /> }}
+    <span>Beranda</span>
+  </a>
+
+  <div class="flex items-center gap-gutter-sm flex-wrap justify-end">
+    {{ <category_chip slug={kat_slug} kategori_list={config.extra.kategori} as_link={true} /> }}
+    {%- if page.extra.editor_pick is defined and page.extra.editor_pick -%}
+      {{ <editor_pick_badge /> }}
+    {%- endif -%}
+  </div>
+</div>
+
+<header class="px-5 flex flex-col gap-gutter-md">
+  <h1 class="font-headline font-bold text-on-surface text-balance" style="font-size: 28px; line-height: 1.15; letter-spacing: -0.3px;">
+    {{ page.title }}
+  </h1>
+
+  {%- if page.description is defined and page.description != "" -%}
+  <p class="font-body text-on-surface-muted text-pretty" style="font-size: 17px; line-height: 1.5;">
+    {{ page.description }}
+  </p>
+  {%- endif -%}
+
+  <div class="flex items-center gap-gutter-sm text-on-surface-muted font-body text-body-sm tabular-nums flex-wrap">
+    <a href="{{ auth_url }}" class="font-label text-label-md text-deep-indigo hover:text-primary hover:underline">{{ auth_name }}</a>
+    <span aria-hidden="true">·</span>
+    <span>{{ <format_tanggal date_val={page.date} /> }}</span>
+    <span aria-hidden="true">·</span>
+    <span>{{ <menit_baca minutes={page.reading_time} /> }}</span>
+  </div>
+
+  <figure class="w-full aspect-video rounded-lg overflow-hidden border border-outline bg-lavender-surface mt-1">
+    {{ <cover_media page={page} class="w-full h-full object-cover" loading="eager" /> }}
+  </figure>
+</header>
+
+<article id="article-body" class="px-5 article-prose">
+  {{ page.content | safe }}
+</article>
+
+<section aria-label="Penulis dan aksi artikel" class="px-5 flex flex-col gap-gutter-base pt-2">
+  <hr class="border-t border-outline">
+
+  <div class="flex flex-col gap-gutter-sm">
+    <span class="font-body text-body-sm text-on-surface-muted">Ditulis oleh</span>
+
+    <a href="{{ auth_url }}" class="w-full rounded-lg border border-outline bg-surface p-gutter-base flex items-center justify-between gap-gutter-md hover:bg-lavender-surface active:bg-indigo-tint transition-colors duration-state-change">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-deep-indigo to-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          <span class="font-headline font-bold text-title-brand tracking-tight">{{ auth_initials }}</span>
+        </div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label text-label-lg text-deep-indigo truncate">{{ auth_name }}</span>
+          {%- if auth_meta != "" -%}
+          <span class="font-body text-body-sm text-on-surface-muted truncate">{{ auth_meta }}</span>
+          {%- endif -%}
+        </div>
+      </div>
+      <span class="inline-flex items-center gap-0.5 text-primary font-label text-label-md shrink-0">
+        <span>Lihat profil</span>
+        {{ <icon name="chevron_right" class="w-[18px] h-[18px]" /> }}
+      </span>
+    </a>
+  </div>
+
+  <div role="toolbar" aria-label="Aksi artikel" class="mx-auto h-[52px] px-gutter-lg rounded-full bg-surface border border-outline shadow-md inline-flex items-center justify-center gap-gutter-lg">
+    {{ <share_button title={page.title} url={page.permalink} variant="pill" /> }}
+    <span class="h-5 w-px bg-outline" aria-hidden="true"></span>
+    {{ <bookmark_button slug={page.slug} title={page.title} variant="pill" /> }}
+  </div>
+</section>
+
+{%- set_global related = [] -%}
+{%- for p in artikel_section.pages -%}
+  {%- if p.slug != page.slug and (related | length) < 3 -%}
+    {%- set_global related = [...related, p] -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- if related | length > 0 -%}
+<section aria-labelledby="baca-selanjutnya-heading" class="pt-2 flex flex-col gap-gutter-md">
+  <div class="px-page-margin flex items-center justify-between gap-gutter-sm">
+    <h2 id="baca-selanjutnya-heading" class="font-headline text-headline-md text-on-surface">Baca selanjutnya</h2>
+    <a href="{{ get_url(path='artikel/') }}" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-primary hover:underline">Lihat semua</a>
+  </div>
+
+  <div class="flex gap-gutter-md overflow-x-auto snap-x snap-mandatory px-page-margin no-scrollbar" role="region" aria-label="Artikel selanjutnya">
+    {%- for p in related -%}
+      {{ <hero_card page={p} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} single={false} show_pick_badge={true} loading="lazy" /> }}
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+{% endblock content %}
+
+{% block scripts %}
+<script type="module" src="{{ get_url(path='js/progress.js') }}"></script>
+{% endblock scripts %}

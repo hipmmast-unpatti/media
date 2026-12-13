@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Halaman tidak ditemukan — {{ config.extra.site_name }}{% endblock title %}
+{% block description %}Halaman yang kamu cari tidak ditemukan di {{ config.extra.site_name }}.{% endblock description %}
+
+{% block main_class %}flex-1 flex flex-col items-center justify-center px-page-margin py-gutter-xl text-center{% endblock main_class %}
+
+{% block content %}
+<div class="w-full max-w-[300px] flex flex-col items-center gap-gutter-md">
+  <div class="w-14 h-14 rounded-full bg-indigo-tint text-primary flex items-center justify-center" aria-hidden="true">
+    {{ <icon name="article" class="w-7 h-7" /> }}
+  </div>
+  <div class="flex flex-col gap-gutter-xs">
+    <h1 class="font-headline text-headline-md text-on-surface">Halaman tidak ditemukan</h1>
+    <p class="font-body text-body-md text-on-surface-muted text-pretty">
+      Alamat yang kamu buka mungkin sudah dipindahkan atau belum tersedia.
+    </p>
+  </div>
+  <a href="{{ get_url(path='/') }}" class="mt-gutter-xs inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-deep-indigo transition-colors duration-state-change">
+    Kembali ke beranda
+  </a>
+</div>
+{% endblock content %}

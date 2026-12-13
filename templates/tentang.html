@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block main_class %}flex-1 flex flex-col gap-section px-page-margin pt-gutter-base pb-gutter-xl{% endblock main_class %}
+
+{% block content %}
+<section aria-labelledby="tentang-heading" class="flex flex-col gap-gutter-md">
+  <h1 id="tentang-heading" class="font-headline text-headline-lg text-on-surface">{{ page.title }}</h1>
+
+  {%- if page.extra.placeholder is defined and page.extra.placeholder -%}
+  <div class="bg-lavender-surface border border-outline rounded-lg p-gutter-base flex items-start gap-gutter-md">
+    <div class="w-10 h-10 rounded-full bg-surface border border-outline text-primary flex items-center justify-center shrink-0" aria-hidden="true">
+      {{ <icon name="info" class="w-5 h-5" /> }}
+    </div>
+    <div class="flex flex-col gap-gutter-xs">
+      <p class="font-body text-body-lg text-on-surface">Halaman ini sedang disiapkan oleh admin.</p>
+      <p class="font-body text-body-sm text-on-surface-muted">
+        Sementara itu, kunjungi halaman <a href="{{ get_url(path='organisasi/') }}" class="text-primary font-label hover:underline">Organisasi</a> untuk informasi kontak dan sekretariat.
+      </p>
+    </div>
+  </div>
+  {%- else -%}
+  <article class="article-prose">
+    {{ page.content | safe }}
+  </article>
+  {%- endif -%}
+</section>
+{% endblock content %}

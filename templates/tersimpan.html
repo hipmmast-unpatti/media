@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+{%- set artikel_section = get_section(path="artikel/_index.md") -%}
+{%- set penulis_section = get_section(path="penulis/_index.md") -%}
+
+<section aria-labelledby="tersimpan-heading" class="px-page-margin flex-1 flex flex-col gap-gutter-base">
+  <div class="flex flex-col gap-gutter-xs">
+    <h1 id="tersimpan-heading" class="font-headline text-headline-lg text-on-surface">Artikel tersimpan</h1>
+    <p class="font-body text-body-md text-on-surface-muted">Daftar bacaan yang kamu simpan di perangkat ini.</p>
+  </div>
+
+  <div id="saved-articles-list" hidden class="w-full bg-surface border border-outline rounded-lg divide-y divide-outline overflow-hidden"></div>
+
+  <div id="saved-empty-state">
+    {{ <empty_state title="Belum ada artikel tersimpan" message="Ketuk ikon simpan pada artikel yang ingin kamu baca nanti." icon_name="bookmark" cta_text="Jelajahi artikel" cta_url={get_url(path="/")} /> }}
+  </div>
+</section>
+
+{{ <emit_article_index artikel_pages={artikel_section.pages} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} /> }}
+{% endblock content %}
+
+{% block scripts %}
+<script type="module" src="{{ get_url(path='js/saved.js') }}"></script>
+{% endblock scripts %}

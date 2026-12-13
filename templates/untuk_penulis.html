@@ -1,0 +1,309 @@
+{% extends "base.html" %}
+
+{% block main_class %}flex-1 flex flex-col gap-section pb-gutter-xl{% endblock main_class %}
+
+{% block content %}
+{%- set admin_url = get_url(path="admin/") -%}
+{%- set issue_url = "https://github.com/" ~ config.extra.github_owner ~ "/" ~ config.extra.github_repo ~ "/issues/new?template=hapus-permanen.yml" -%}
+
+<section aria-label="Ajakan menulis" class="relative w-full bg-gradient-to-br from-deep-indigo to-primary rounded-b-xl overflow-hidden px-page-margin pt-gutter-lg pb-gutter-xl">
+  <div class="absolute -top-12 -right-10 w-44 h-44 rounded-full bg-on-primary/10 pointer-events-none" aria-hidden="true"></div>
+  <div class="absolute top-24 -left-14 w-36 h-36 rounded-full bg-on-primary/5 pointer-events-none" aria-hidden="true"></div>
+  <div class="absolute -bottom-16 right-8 w-52 h-52 rounded-full bg-on-primary/5 pointer-events-none" aria-hidden="true"></div>
+
+  <div class="relative z-10 flex flex-col items-start gap-gutter-base">
+    <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full text-on-primary font-label text-label-md bg-on-primary/15">
+      Untuk penulis
+    </span>
+
+    <div class="flex flex-col gap-gutter-sm">
+      <h1 class="font-headline font-bold text-on-primary text-balance" style="font-size: 28px; line-height: 34px; letter-spacing: -0.3px;">
+        Tulis untuk HIPMMAST Media
+      </h1>
+      <p class="font-body text-body-lg text-on-primary/90 text-pretty">
+        Bagikan cerita, opini, dan kabar kampusmu. Redaksi meninjau setiap tulisan sebelum terbit.
+      </p>
+    </div>
+
+    <div class="w-full flex flex-col gap-gutter-sm pt-gutter-xs">
+      <a href="{{ admin_url }}" class="w-full h-[52px] px-gutter-lg rounded-full bg-surface text-deep-indigo font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-indigo-tint transition-colors duration-state-change">
+        {{ <social_icon name="github" class="w-5 h-5 shrink-0" /> }}
+        <span>Masuk dengan GitHub</span>
+      </a>
+
+      <a href="{{ get_url(path='panduan-penulis/') }}" class="w-full h-12 px-gutter-lg rounded-full border border-on-primary/60 text-on-primary font-label text-label-lg inline-flex items-center justify-center hover:bg-on-primary/10 transition-colors duration-state-change">
+        Baca panduan penulis
+      </a>
+    </div>
+
+    <p class="font-body text-body-sm text-on-primary/85 text-pretty">
+      Masuk menggunakan akun GitHub gratis dan Fine-Grained Personal Access Token. Belum punya akun?
+      <a href="https://github.com/signup" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-on-primary font-medium underline underline-offset-2 hover:text-on-primary/90">
+        <span>Buat akun di GitHub</span>
+        {{ <icon name="open_in_new" class="w-[14px] h-[14px]" /> }}
+      </a>
+    </p>
+  </div>
+</section>
+
+<section aria-labelledby="cara-kerjanya-heading" class="px-page-margin flex flex-col gap-gutter-md">
+  <h2 id="cara-kerjanya-heading" class="font-headline text-headline-md text-on-surface">Cara kerjanya</h2>
+
+  <ol class="relative flex flex-col gap-gutter-base">
+    <div class="absolute left-[17px] top-4 bottom-4 w-[2px] bg-indigo-tint" aria-hidden="true"></div>
+
+    <li class="relative z-10 flex items-start gap-gutter-md">
+      <span class="w-9 h-9 rounded-full bg-primary text-on-primary font-headline font-bold text-label-lg tabular-nums flex items-center justify-center shrink-0 ring-4 ring-surface">1</span>
+      <div class="flex flex-col gap-gutter-xs pt-0.5">
+        <h3 class="font-label text-label-lg text-on-surface">Masuk dengan GitHub</h3>
+        <p class="font-body text-body-md text-on-surface-muted text-pretty">
+          Pakai token akses GitHub (Fine-Grained PAT) yang tersimpan di browsermu. Kami tidak menyimpan kata sandi atau menjalankan server login.
+        </p>
+      </div>
+    </li>
+
+    <li class="relative z-10 flex items-start gap-gutter-md">
+      <span class="w-9 h-9 rounded-full bg-primary text-on-primary font-headline font-bold text-label-lg tabular-nums flex items-center justify-center shrink-0 ring-4 ring-surface">2</span>
+      <div class="flex flex-col gap-gutter-xs pt-0.5">
+        <h3 class="font-label text-label-lg text-on-surface">Tulis di editor</h3>
+        <p class="font-body text-body-md text-on-surface-muted text-pretty">
+          Isi judul, ringkasan, kategori, sampul, lalu tulis isinya.
+        </p>
+      </div>
+    </li>
+
+    <li class="relative z-10 flex items-start gap-gutter-md">
+      <span class="w-9 h-9 rounded-full bg-primary text-on-primary font-headline font-bold text-label-lg tabular-nums flex items-center justify-center shrink-0 ring-4 ring-surface">3</span>
+      <div class="flex flex-col gap-gutter-xs pt-0.5">
+        <h3 class="font-label text-label-lg text-on-surface">Kirim untuk ditinjau</h3>
+        <p class="font-body text-body-md text-on-surface-muted text-pretty">
+          Tulisanmu masuk antrean tinjauan redaksi sebagai Pull Request di GitHub.
+        </p>
+      </div>
+    </li>
+
+    <li class="relative z-10 flex items-start gap-gutter-md">
+      <span class="w-9 h-9 rounded-full bg-primary text-on-primary font-headline font-bold text-label-lg tabular-nums flex items-center justify-center shrink-0 ring-4 ring-surface">4</span>
+      <div class="flex flex-col gap-gutter-xs pt-0.5">
+        <h3 class="font-label text-label-lg text-on-surface">Terbit</h3>
+        <p class="font-body text-body-md text-on-surface-muted text-pretty">
+          Setelah disetujui admin, tulisanmu tampil di beranda.
+        </p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section aria-labelledby="kelola-tulisanmu-heading" class="px-page-margin flex flex-col gap-gutter-md">
+  <h2 id="kelola-tulisanmu-heading" class="font-headline text-headline-md text-on-surface">Kelola tulisanmu</h2>
+
+  <div class="w-full bg-lavender-surface rounded-lg px-gutter-base py-gutter-md flex items-center gap-gutter-sm">
+    {{ <icon name="verified_user" class="w-5 h-5 text-primary shrink-0" fill={true} /> }}
+    <p class="font-body text-body-sm text-on-surface text-pretty">
+      Setiap perubahan ditinjau admin sebelum tampil di situs.
+    </p>
+  </div>
+
+  <div class="flex flex-col gap-gutter-md">
+    <article class="bg-surface border border-outline rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+      <div class="flex items-start gap-gutter-md">
+        <div class="w-11 h-11 rounded-full bg-indigo-tint text-deep-indigo flex items-center justify-center shrink-0" aria-hidden="true">
+          {{ <icon name="edit_note" class="w-[22px] h-[22px]" /> }}
+        </div>
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <h3 class="font-label text-label-lg text-on-surface">Tulis tulisan baru</h3>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty">
+            Buka editor, isi, lalu kirim untuk ditinjau.
+          </p>
+        </div>
+      </div>
+      <a href="{{ admin_url }}#/collections/artikel/new" class="w-full h-11 px-gutter-base rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-lavender-surface transition-colors duration-state-change">
+        <span>Buka editor</span>
+        {{ <icon name="arrow_outward" class="w-[18px] h-[18px]" /> }}
+      </a>
+    </article>
+
+    <article class="bg-surface border border-outline rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+      <div class="flex items-start gap-gutter-md">
+        <div class="w-11 h-11 rounded-full bg-indigo-tint text-deep-indigo flex items-center justify-center shrink-0" aria-hidden="true">
+          {{ <icon name="edit" class="w-[22px] h-[22px]" /> }}
+        </div>
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <h3 class="font-label text-label-lg text-on-surface">Ubah tulisan yang sudah terbit</h3>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty">
+            Ubah di editor lalu kirim lagi. Versi lama tetap tayang sampai disetujui.
+          </p>
+        </div>
+      </div>
+      <a href="{{ admin_url }}#/collections/artikel" class="w-full h-11 px-gutter-base rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-lavender-surface transition-colors duration-state-change">
+        <span>Buka editor</span>
+        {{ <icon name="arrow_outward" class="w-[18px] h-[18px]" /> }}
+      </a>
+    </article>
+
+    <article class="bg-surface border border-outline rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+      <div class="flex items-start gap-gutter-md">
+        <div class="w-11 h-11 rounded-full bg-indigo-tint text-deep-indigo flex items-center justify-center shrink-0" aria-hidden="true">
+          {{ <icon name="visibility_off" class="w-[22px] h-[22px]" /> }}
+        </div>
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <h3 class="font-label text-label-lg text-on-surface">Tarik dari publik</h3>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty">
+            Sembunyikan tulisan untuk sementara. Bisa ditayangkan lagi.
+          </p>
+        </div>
+      </div>
+      <a href="{{ get_url(path='panduan-penulis/') }}#kelola" class="w-full h-11 px-gutter-base rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-lavender-surface transition-colors duration-state-change">
+        Lihat caranya
+      </a>
+    </article>
+
+    <article class="bg-surface border border-outline rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+      <div class="flex items-start gap-gutter-md">
+        <div class="w-11 h-11 rounded-full bg-cat-budaya text-on-cat-budaya flex items-center justify-center shrink-0" aria-hidden="true">
+          {{ <icon name="delete_forever" class="w-[22px] h-[22px]" /> }}
+        </div>
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <h3 class="font-label text-label-lg text-on-surface-muted">Minta hapus permanen</h3>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty">
+            Untuk kasus khusus. Diajukan lewat GitHub dan dihapus oleh admin (catatan: riwayat Git tetap menyimpan versi lama).
+          </p>
+        </div>
+      </div>
+      <a href="{{ issue_url }}" target="_blank" rel="noopener noreferrer" class="w-full h-11 px-gutter-base rounded-full bg-surface border border-outline text-on-surface-muted font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-lavender-surface hover:text-on-surface transition-colors duration-state-change">
+        <span>Ajukan permintaan</span>
+        {{ <icon name="open_in_new" class="w-[18px] h-[18px]" /> }}
+      </a>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="sebelum-mulai-heading" class="px-page-margin flex flex-col gap-gutter-md">
+  <h2 id="sebelum-mulai-heading" class="font-headline text-headline-md text-on-surface">Sebelum mulai</h2>
+
+  <div class="w-full bg-lavender-surface rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+    <div class="flex items-center gap-gutter-md">
+      {{ <icon name="check_circle" class="w-5 h-5 text-primary shrink-0" fill={true} /> }}
+      <span class="font-body text-body-md text-on-surface">Akun GitHub gratis</span>
+    </div>
+    <div class="flex items-center gap-gutter-md">
+      {{ <icon name="check_circle" class="w-5 h-5 text-primary shrink-0" fill={true} /> }}
+      <span class="font-body text-body-md text-on-surface">Tulisan hasil karyamu sendiri</span>
+    </div>
+    <div class="flex items-center gap-gutter-md">
+      {{ <icon name="check_circle" class="w-5 h-5 text-primary shrink-0" fill={true} /> }}
+      <span class="font-body text-body-md text-on-surface">Foto sampul berukuran lanskap</span>
+    </div>
+    <div class="flex items-center gap-gutter-md">
+      {{ <icon name="check_circle" class="w-5 h-5 text-primary shrink-0" fill={true} /> }}
+      <span class="font-body text-body-md text-on-surface">Ringkasan 1 sampai 2 kalimat</span>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="status-tulisanmu-heading" class="px-page-margin flex flex-col gap-gutter-md">
+  <div class="flex flex-col gap-gutter-xs">
+    <h2 id="status-tulisanmu-heading" class="font-headline text-headline-md text-on-surface">Status tulisanmu</h2>
+    <p class="font-body text-body-md text-on-surface-muted">Arti tiap tahap tulisanmu.</p>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-gutter-sm">
+    <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-lavender-surface border border-outline text-on-surface font-label text-label-md">Draf</span>
+    <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-indigo-tint text-on-indigo-tint font-label text-label-md">Menunggu tinjauan</span>
+    <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-cat-budaya text-on-cat-budaya font-label text-label-md">Perlu revisi</span>
+    <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-cat-beasiswa text-on-cat-beasiswa font-label text-label-md">Terbit</span>
+  </div>
+
+  <div class="w-full bg-surface border border-outline rounded-lg divide-y divide-outline overflow-hidden">
+    <div class="px-gutter-base py-gutter-md flex flex-col gap-gutter-xs">
+      <span class="font-label text-label-lg text-on-surface">Draf</span>
+      <p class="font-body text-body-sm text-on-surface-muted">Masih tersimpan di editormu dan belum dikirim ke redaksi.</p>
+    </div>
+    <div class="px-gutter-base py-gutter-md flex flex-col gap-gutter-xs">
+      <span class="font-label text-label-lg text-on-surface">Menunggu tinjauan</span>
+      <p class="font-body text-body-sm text-on-surface-muted">Sudah terkirim dan sedang dalam antrean baca tim redaksi.</p>
+    </div>
+    <div class="px-gutter-base py-gutter-md flex flex-col gap-gutter-xs">
+      <span class="font-label text-label-lg text-on-surface">Perlu revisi</span>
+      <p class="font-body text-body-sm text-on-surface-muted text-pretty">Ada catatan redaksi pada Pull Request GitHub untuk kamu perbaiki sebelum terbit.</p>
+    </div>
+    <div class="px-gutter-base py-gutter-md flex flex-col gap-gutter-xs">
+      <span class="font-label text-label-lg text-on-surface">Terbit</span>
+      <p class="font-body text-body-sm text-on-surface-muted">Sudah disetujui dan bisa dibaca semua orang di beranda.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="pertanyaan-umum-heading" class="px-page-margin flex flex-col gap-gutter-md">
+  <h2 id="pertanyaan-umum-heading" class="font-headline text-headline-md text-on-surface">Pertanyaan umum</h2>
+
+  <div class="flex flex-col gap-gutter-sm">
+    <details open class="group bg-surface border border-outline rounded-lg overflow-hidden">
+      <summary class="list-none cursor-pointer w-full min-h-[56px] px-gutter-base py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-lavender-surface/60 transition-colors duration-state-change">
+        <span class="font-label text-label-lg text-on-surface text-pretty">Apakah wajib punya akun GitHub?</span>
+        {{ <icon name="expand_more" class="w-5 h-5 text-on-surface-muted shrink-0 transition-transform duration-state-change group-open:rotate-180" /> }}
+      </summary>
+      <div class="px-gutter-base pb-gutter-base">
+        <p class="font-body text-body-md text-on-surface-muted text-pretty">
+          Ya. Akun GitHub dengan akses kolaborator dan Fine-Grained Personal Access Token dipakai untuk masuk dan mengirim tulisan. Membuat akun GitHub gratis.
+        </p>
+      </div>
+    </details>
+
+    <details class="group bg-surface border border-outline rounded-lg overflow-hidden">
+      <summary class="list-none cursor-pointer w-full min-h-[56px] px-gutter-base py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-lavender-surface/60 transition-colors duration-state-change">
+        <span class="font-label text-label-lg text-on-surface text-pretty">Siapa yang meninjau tulisanku?</span>
+        {{ <icon name="expand_more" class="w-5 h-5 text-on-surface-muted shrink-0 transition-transform duration-state-change group-open:rotate-180" /> }}
+      </summary>
+      <div class="px-gutter-base pb-gutter-base">
+        <p class="font-body text-body-md text-on-surface-muted text-pretty">
+          Admin redaksi HIPMMAST Media.
+        </p>
+      </div>
+    </details>
+
+    <details class="group bg-surface border border-outline rounded-lg overflow-hidden">
+      <summary class="list-none cursor-pointer w-full min-h-[56px] px-gutter-base py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-lavender-surface/60 transition-colors duration-state-change">
+        <span class="font-label text-label-lg text-on-surface text-pretty">Bagaimana kalau perlu revisi?</span>
+        {{ <icon name="expand_more" class="w-5 h-5 text-on-surface-muted shrink-0 transition-transform duration-state-change group-open:rotate-180" /> }}
+      </summary>
+      <div class="px-gutter-base pb-gutter-base">
+        <p class="font-body text-body-md text-on-surface-muted text-pretty">
+          Redaksi meninggalkan komentar di Pull Request GitHub. Kamu memperbaiki tulisan di editor yang sama.
+        </p>
+      </div>
+    </details>
+
+    <details class="group bg-surface border border-outline rounded-lg overflow-hidden">
+      <summary class="list-none cursor-pointer w-full min-h-[56px] px-gutter-base py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-lavender-surface/60 transition-colors duration-state-change">
+        <span class="font-label text-label-lg text-on-surface text-pretty">Bisakah tulisan diubah setelah terbit?</span>
+        {{ <icon name="expand_more" class="w-5 h-5 text-on-surface-muted shrink-0 transition-transform duration-state-change group-open:rotate-180" /> }}
+      </summary>
+      <div class="px-gutter-base pb-gutter-base">
+        <p class="font-body text-body-md text-on-surface-muted text-pretty">
+          Bisa. Ajukan perubahan baru lewat editor, lalu redaksi meninjaunya lagi.
+        </p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section aria-label="Mulai menulis" class="px-page-margin">
+  <div class="relative w-full bg-gradient-to-br from-deep-indigo to-primary rounded-xl overflow-hidden p-gutter-lg flex flex-col items-start gap-gutter-base">
+    <div class="absolute -top-10 -right-8 w-36 h-36 rounded-full bg-on-primary/10 pointer-events-none" aria-hidden="true"></div>
+    <div class="absolute -bottom-12 left-20 w-40 h-40 rounded-full bg-on-primary/5 pointer-events-none" aria-hidden="true"></div>
+
+    <h2 class="relative z-10 font-headline text-headline-lg text-on-primary">Siap menulis?</h2>
+
+    <div class="relative z-10 w-full flex flex-col gap-gutter-sm">
+      <a href="{{ admin_url }}" class="w-full h-[52px] px-gutter-lg rounded-full bg-surface text-deep-indigo font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-indigo-tint transition-colors duration-state-change">
+        {{ <social_icon name="github" class="w-5 h-5 shrink-0" /> }}
+        <span>Masuk dengan GitHub</span>
+      </a>
+      <a href="{{ get_url(path='ruang-penulis/') }}" class="w-full h-11 px-gutter-lg rounded-full border border-on-primary/60 text-on-primary font-label text-label-lg inline-flex items-center justify-center hover:bg-on-primary/10 transition-colors duration-state-change">
+        Buka ruang penulis
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock content %}

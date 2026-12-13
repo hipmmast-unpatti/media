@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+{%- set penulis_section = get_section(path="penulis/_index.md") -%}
+{%- set kat_nama = <category_label slug={term.name} kategori_list={config.extra.kategori} /> -%}
+
+{{ <category_nav kategori_list={config.extra.kategori} active_slug={term.name} /> }}
+
+<section aria-labelledby="kategori-heading" class="px-page-margin flex-1 flex flex-col gap-gutter-base">
+  <h1 id="kategori-heading" class="font-headline text-headline-lg text-on-surface">{{ kat_nama }}</h1>
+
+  {%- if paginator.pages | length == 0 -%}
+    {{ <empty_state title={"Belum ada tulisan di " ~ kat_nama} message={"Tulisan untuk kategori " ~ kat_nama ~ " akan muncul di sini."} icon_name="article" cta_text="Lihat kategori lain" cta_url={get_url(path="/")} /> }}
+  {%- else -%}
+    <div class="flex flex-col gap-gutter-base">
+      {%- for p in paginator.pages -%}
+        {{ <feed_card page={p} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} /> }}
+      {%- endfor -%}
+    </div>
+
+    {{ <pagination paginator={paginator} /> }}
+  {%- endif -%}
+</section>
+{% endblock content %}

@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block content %}
+{%- set artikel_section = get_section(path="artikel/_index.md") -%}
+{%- set penulis_section = get_section(path="penulis/_index.md") -%}
+{%- set all_articles = artikel_section.pages -%}
+{%- set total_articles = all_articles | length -%}
+
+{%- set_global sorotan = [] -%}
+{%- for p in all_articles -%}
+  {%- if p.extra.editor_pick is defined and p.extra.editor_pick -%}
+    {%- set_global sorotan = [...sorotan, p] -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if sorotan | length == 0 and total_articles > 0 -%}
+  {%- set_global sorotan = all_articles[:3] -%}
+{%- elif sorotan | length > 5 -%}
+  {%- set_global sorotan = sorotan[:5] -%}
+{%- endif -%}
+
+{%- if total_articles == 0 -%}
+  <section aria-label="Selamat datang" class="px-page-margin">
+    <div class="relative w-full bg-gradient-to-br from-deep-indigo to-primary rounded-xl overflow-hidden p-gutter-lg flex flex-col items-start gap-gutter-base">
+      <div class="absolute -top-10 -right-8 w-40 h-40 rounded-full bg-on-primary/10 pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute -bottom-12 left-16 w-44 h-44 rounded-full bg-on-primary/5 pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative z-10 flex flex-col gap-gutter-sm">
+        <h1 class="font-headline text-headline-lg text-on-primary text-balance">
+          Selamat datang di HIPMMAST Media
+        </h1>
+        <p class="font-body text-body-lg text-on-primary/90 text-pretty">
+          Tulisan pertama sedang disiapkan. Mau jadi penulis pertama?
+        </p>
+      </div>
+
+      <a href="{{ get_url(path='untuk-penulis/') }}" class="relative z-10 inline-flex items-center justify-center min-h-[44px] h-12 px-gutter-lg rounded-full bg-surface text-deep-indigo font-label text-label-lg hover:bg-indigo-tint transition-colors duration-state-change ease-state-change">
+        Mulai menulis
+      </a>
+    </div>
+  </section>
+{%- elif sorotan | length == 1 -%}
+  <section aria-labelledby="sorotan-heading" class="px-page-margin flex flex-col gap-gutter-md">
+    <h1 id="sorotan-heading" class="font-headline text-headline-md text-on-surface">Sorotan</h1>
+    {{ <hero_card page={sorotan[0]} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} single={true} show_pick_badge={true} loading="eager" /> }}
+  </section>
+{%- else -%}
+  <section aria-labelledby="sorotan-heading" class="flex flex-col gap-gutter-md">
+    <div class="px-page-margin">
+      <h1 id="sorotan-heading" class="font-headline text-headline-md text-on-surface">Sorotan</h1>
+    </div>
+
+    <div id="sorotan-carousel" class="flex gap-gutter-md overflow-x-auto no-scrollbar snap-x snap-mandatory px-page-margin scroll-smooth">
+      {%- for p in sorotan -%}
+        {%- set img_load = "lazy" -%}
+        {%- if loop.first %}{% set img_load = "eager" %}{% endif -%}
+        {{ <hero_card page={p} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} single={false} show_pick_badge={true} loading={img_load} /> }}
+      {%- endfor -%}
+    </div>
+
+    <div id="sorotan-dots" class="flex items-center justify-center gap-gutter-xs pt-gutter-xs" aria-hidden="true">
+      {%- for p in sorotan -%}
+      <span class="h-2 rounded-full transition-all duration-state-change {% if loop.first %}w-6 bg-primary{% else %}w-2 bg-outline{% endif %}"></span>
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+
+<section id="home-saved-section" aria-labelledby="home-saved-heading" hidden class="flex flex-col gap-gutter-md">
+  <div class="px-page-margin flex items-center justify-between gap-gutter-sm">
+    <h2 id="home-saved-heading" class="font-headline text-headline-md text-on-surface">Tersimpan</h2>
+    <a href="{{ get_url(path='tersimpan/') }}" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-primary hover:underline">Lihat semua</a>
+  </div>
+  <div id="home-saved-list" class="flex gap-gutter-md overflow-x-auto snap-x snap-mandatory px-page-margin no-scrollbar"></div>
+</section>
+
+{{ <category_nav kategori_list={config.extra.kategori} active_slug="" /> }}
+
+<section aria-labelledby="terbaru-heading" class="px-page-margin flex flex-col gap-gutter-base">
+  <h2 id="terbaru-heading" class="font-headline text-headline-md text-on-surface">Terbaru</h2>
+
+  {%- if total_articles == 0 -%}
+    {{ <empty_state title="Belum ada tulisan" message="Artikel terbaru akan muncul di sini." icon_name="article" /> }}
+  {%- else -%}
+    <div class="flex flex-col gap-gutter-base">
+      {%- for p in all_articles[:6] -%}
+        {{ <feed_card page={p} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} /> }}
+      {%- endfor -%}
+    </div>
+
+    <div class="flex justify-center pt-gutter-xs pb-gutter-sm">
+      <a href="{{ get_url(path='artikel/') }}" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-surface text-on-surface border border-outline font-label text-label-lg hover:bg-lavender-surface transition-colors duration-state-change">
+        Lihat semua artikel
+      </a>
+    </div>
+  {%- endif -%}
+</section>
+
+{%- if total_articles > 0 -%}
+  {{ <emit_article_index artikel_pages={all_articles} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} /> }}
+{%- endif -%}
+{% endblock content %}
+
+{% block scripts %}
+<script type="module" src="{{ get_url(path='js/saved.js') }}"></script>
+{% endblock scripts %}

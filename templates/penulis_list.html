@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+{%- set artikel_section = get_section(path="artikel/_index.md") -%}
+
+<section aria-labelledby="penulis-list-heading" class="px-page-margin flex-1 flex flex-col gap-gutter-base">
+  <div class="flex flex-col gap-gutter-xs">
+    <h1 id="penulis-list-heading" class="font-headline text-headline-lg text-on-surface">{{ section.title }}</h1>
+    <p class="font-body text-body-md text-on-surface-muted">{{ section.description }}</p>
+  </div>
+
+  {%- if section.pages | length == 0 -%}
+    {{ <empty_state title="Belum ada penulis" message="Profil penulis akan tampil di sini." icon_name="person" /> }}
+  {%- else -%}
+    <div class="flex flex-col gap-gutter-md">
+      {%- for author in section.pages -%}
+        {%- set aid = author.extra.author_id | default(value=author.slug) -%}
+        {%- set_global count = 0 -%}
+        {%- for art in artikel_section.pages -%}
+          {%- if art.extra.author_id is defined and art.extra.author_id == aid -%}
+            {%- set_global count = count + 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- set initials = <author_initials name={author.title} /> -%}
+        <a href="{{ author.permalink }}" class="min-h-[64px] w-full bg-surface border border-outline rounded-lg p-gutter-base flex items-center justify-between gap-gutter-md hover:bg-lavender-surface transition-colors duration-state-change">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-deep-indigo to-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="font-headline font-bold text-label-lg">{{ initials }}</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span class="font-label text-label-lg text-on-surface truncate">{{ author.title }}</span>
+              <span class="font-body text-body-sm text-on-surface-muted truncate tabular-nums">
+                {{ author.extra.divisi | default(value="") }} · {{ count }} artikel
+              </span>
+            </div>
+          </div>
+          {{ <icon name="chevron_right" class="w-5 h-5 text-on-surface-muted shrink-0" /> }}
+        </a>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+{% endblock content %}
