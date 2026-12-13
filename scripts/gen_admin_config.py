@@ -45,7 +45,7 @@ backend:
     - token
 
 publish_mode: editorial_workflow
-site_url: "./"
+site_url: "https://hipmmast-unpatti.github.io/media"
 display_url: "./"
 
 # Media bawaan untuk unggahan non-bundle; koleksi artikel memakai folder per entri (media_folder: "").

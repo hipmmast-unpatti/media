@@ -1,4 +1,4 @@
-base_url = "http://127.0.0.1:1111"
+base_url = "https://hipmmast-unpatti.github.io/media"
 title = "HIPMMAST Media"
 description = "Media mahasiswa dan informasi organisasi HIPMMAST Cab. Unpatti Ambon."
 default_language = "id"
@@ -32,11 +32,11 @@ paginate_by = 9
 admin_logins = ["hipmmast"]
 
 # Info kontak organisasi (from design, admin must confirm)
-instagram = "hipmmast.unpatti" # from design, admin must confirm
-tiktok = "hipmmast.unpatti" # from design, admin must confirm
-facebook_name = "HIPMMAST Cab. Unpatti Ambon" # from design, admin must confirm
-facebook_url = "" # from design, admin must confirm
-sekretariat = "Sekretariat HIPMMAST, Ambon" # from design, admin must confirm
+instagram = "hipmmast_cab_unpatti_ambon" # from design, admin must confirm
+tiktok = "hipmmast_cab_unpatti_ambon" # from design, admin must confirm
+facebook_name = "" # from design, admin must confirm
+facebook_url = "hipmmast_cab_unpatti_ambon" # from design, admin must confirm
+sekretariat = "Sekretariat HIPMMAST Cab. Unpatti Ambon" # from design, admin must confirm
 
 [[extra.kategori]]
 slug = "berita"
