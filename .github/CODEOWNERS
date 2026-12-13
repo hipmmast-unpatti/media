@@ -1,16 +1,8 @@
 # Pemilik kode (CODEOWNERS) untuk HIPMMAST Media
-# Ganti [GITHUB_OWNER] dengan nama GitHub Organization sebelum peluncuran.
-# Setiap perubahan pada path berikut wajib disetujui oleh anggota tim @[GITHUB_OWNER]/admins.
+# Ganti [GITHUB_OWNER] dengan username/team pemilik GitHub sebelum peluncuran.
+#
+# Satu aturan catch-all: setiap file di repositori ini membutuhkan persetujuan
+# pemilik. Ini menjadikan persetujuan pemilik sebagai pengaman utama, karena
+# workflow CI sendiri dapat diubah oleh PR (lihat SECURITY.md).
 
-/content/penulis/          @[hipmmast-unpatti]/admins
-/content/agenda/           @[hipmmast-unpatti]/admins
-/content/pengumuman/       @[hipmmast-unpatti]/admins
-/content/organisasi/       @[hipmmast-unpatti]/admins
-/content/panduan-penulis/  @[hipmmast-unpatti]/admins
-/content/untuk-penulis/    @[hipmmast-unpatti]/admins
-/.github/                  @[hipmmast-unpatti]/admins
-/config.toml               @[hipmmast-unpatti]/admins
-/scripts/                  @[hipmmast-unpatti]/admins
-/templates/                @[hipmmast-unpatti]/admins
-/static/                   @[hipmmast-unpatti]/admins
-/tools.versions            @[hipmmast-unpatti]/admins
+* @[GITHUB_OWNER]

@@ -13,30 +13,46 @@ jobs:
     name: validate
     runs-on: ubuntu-24.04
     steps:
-      - name: Checkout repository
+      - name: Checkout PR (head)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+
+      # Skrip dan konfigurasi pemeriksa diambil dari BASE (yang sudah disetujui),
+      # bukan dari PR. PR hanya menyediakan konten dan diff yang diperiksa.
+      - name: Checkout BASE (skrip tepercaya)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          fetch-depth: 1
 
       - name: Setup Python 3.12
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
-      - name: Validasi konten & aturan privasi
-        run: python3 scripts/validate.py
+      - name: Validasi konten & aturan privasi (skrip BASE atas konten PR)
+        run: python3 base/scripts/validate.py --root "$PWD"
 
-      - name: Jalankan unit test
+      - name: Jalankan unit test (kode PR)
         run: python3 -m unittest discover -s tests -v
 
-      - name: Periksa aturan Pull Request
+      - name: Periksa aturan Pull Request (skrip BASE atas diff PR)
         env:
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-          BASE_REF: origin/${{ github.base_ref }}
-        run: python3 scripts/check_pr_rules.py
+        run: >
+          python3 base/scripts/check_pr_rules.py
+          --repo-root "$PWD"
+          --base-root "$PWD/base"
+          --base-ref "${{ github.event.pull_request.base.sha }}"
+          --head-ref HEAD
 
-      - name: Periksa kebersihan konten prototipe
-        run: python3 scripts/check_no_prototype.py
+      - name: Periksa kebersihan konten prototipe (denylist BASE)
+        run: >
+          python3 base/scripts/check_no_prototype.py
+          --root "$PWD"
+          --denylist "$PWD/base/design/prototype-denylist.txt"
 
       - name: Unduh dan verifikasi perkakas & Sveltia CMS
         run: make setup

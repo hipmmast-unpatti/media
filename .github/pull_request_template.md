@@ -8,7 +8,7 @@ Jelaskan secara singkat tulisan atau perubahan yang diajukan dalam Pull Request 
 - [ ] Gambar sampul berukuran maksimal 500 KB dan memiliki teks alternatif (`cover_alt`).
 - [ ] Tidak ada data pribadi (alamat email, nomor telepon, alamat rumah) atau rahasia/token di dalam tulisan.
 - [ ] Slug tidak diubah jika artikel sudah pernah terbit.
-- [ ] `editor_pick` tetap `false` (khusus admin).
+- [ ] Perubahan artikel tidak menyentuh `data/sorotan.toml`; sorotan hanya diatur admin lewat `/admin/`.
 
 ## Checklist Admin Peninjau
 
