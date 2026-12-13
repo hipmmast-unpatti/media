@@ -5,4 +5,4 @@
 # pemilik. Ini menjadikan persetujuan pemilik sebagai pengaman utama, karena
 # workflow CI sendiri dapat diubah oleh PR (lihat SECURITY.md).
 
-* @[GITHUB_OWNER]
+* @[hipmmast-unpatti]
