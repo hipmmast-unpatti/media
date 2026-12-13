@@ -6,14 +6,18 @@
 {%- set page_desc = config.description -%}
 {%- set page_url = config.base_url -%}
 {%- set og_type = "website" -%}
-{%- set og_image = "" -%}
+{%- set og_image = get_url(path='og-default.png') -%}
 {%- if page is defined -%}
   {%- set page_title = page.title ~ " — " ~ config.extra.site_name -%}
-  {%- if page.description is defined and page.description != "" -%}
+  {%- if page.description -%}
     {%- set page_desc = page.description -%}
+  {%- elif page.extra.bio is defined and page.extra.bio -%}
+    {%- set page_desc = page.extra.bio -%}
+  {%- elif page.relative_path is starting_with(pat="penulis/") -%}
+    {%- set page_desc = "Profil penulis " ~ page.title ~ " di " ~ config.extra.site_name ~ "." -%}
   {%- endif -%}
   {%- set page_url = page.permalink -%}
-  {%- if page.extra.cover is defined and page.extra.cover != "" -%}
+  {%- if page.extra.cover is defined and page.extra.cover -%}
     {%- set og_type = "article" -%}
     {%- set og_image = get_url(path=page.path ~ page.extra.cover) -%}
   {%- endif -%}
@@ -23,7 +27,7 @@
   {%- else -%}
     {%- set page_title = config.extra.site_name ~ " — Beranda" -%}
   {%- endif -%}
-  {%- if section.description is defined and section.description != "" -%}
+  {%- if section.description -%}
     {%- set page_desc = section.description -%}
   {%- endif -%}
   {%- set page_url = section.permalink -%}
@@ -55,16 +59,13 @@
   <meta property="og:title" content="{% block og_title %}{{ page_title }}{% endblock og_title %}">
   <meta property="og:description" content="{% block og_description %}{{ page_desc }}{% endblock og_description %}">
   <meta property="og:url" content="{{ page_url }}">
-  {% if og_image != "" %}
   <meta property="og:image" content="{{ og_image }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="{{ og_image }}">
-  {% else %}
-  <meta name="twitter:card" content="summary">
-  {% endif %}
   <meta name="twitter:title" content="{{ page_title }}">
   <meta name="twitter:description" content="{{ page_desc }}">
 
+  <link rel="icon" type="image/svg+xml" href="{{ get_url(path='favicon.svg') }}">
   <link rel="alternate" type="application/atom+xml" title="{{ config.extra.site_name }}" href="{{ get_url(path='atom.xml') }}">
   <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ get_url(path='sitemap.xml') }}">
 
