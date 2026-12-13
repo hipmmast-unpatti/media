@@ -1,6 +1,6 @@
 # Panduan Token GitHub untuk Penulis
 
-Untuk masuk ke editor `/admin/` tanpa server tambahan, HIPMMAST Media memakai **Fine-Grained Personal Access Token** dari GitHub. Token ini hanya memberi izin ke **satu repositori** ini saja dan bisa dicabut kapan saja.
+Untuk masuk ke editor pribadi `/tulis/<author_id>/` (atau `/admin/` untuk pemilik/admin) tanpa server tambahan, HIPMMAST Media memakai **Fine-Grained Personal Access Token** dari GitHub. Token ini hanya memberi izin ke **satu repositori** ini saja dan bisa dicabut kapan saja.
 
 > **Penting:** **Jangan pernah** memakai *Classic Personal Access Token* (`Tokens (classic)`), karena token klasik membuka akses ke semua repositori di akunmu.
 
@@ -24,8 +24,8 @@ Berdasarkan dokumentasi resmi GitHub, Fine-Grained Token untuk repositori organi
 9. Klik **Generate token** (atau **Request token** jika organisasi mewajibkan persetujuan admin).
 10. Salin token yang muncul (dimulai dengan `github_pat_...`) dan simpan di tempat aman. **Jangan pernah membagikan token ini ke siapa pun**, termasuk kepada admin atau ke dalam tulisan.
 
-## Cara Memakai di `/admin/`
+## Cara Memakai di `/tulis/<author_id>/`
 
-1. Buka halaman `/admin/` di browser.
+1. Buka `/ruang-penulis/`, pilih namamu, lalu klik **Buka editor** agar diarahkan ke `/tulis/<author_id>/` milikmu. Pemilik/admin dapat membuka `/admin/` langsung.
 2. Klik **Sign In with Token**.
 3. Tempel tokenmu lalu konfirmasi. Jika kamu memakai perangkat bersama/umum, klik **Keluar** (*Sign Out*) dan hapus data situs di browser setelah selesai.

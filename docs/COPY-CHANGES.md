@@ -4,11 +4,11 @@ Seluruh microcopy antarmuka desain dipertahankan semaksimal mungkin. Penyesuaian
 
 1. **Masuk ke Editor (`/untuk-penulis/`, `/panduan-penulis/`, `/ruang-penulis/`)**
    - **Desain:** Menyebut *"Masuk dengan GitHub"* dan *"Kami tidak menyimpan kata sandi."*
-   - **Implementasi:** Tombol tetap bertuliskan *"Masuk dengan GitHub"* / *"Buka editor"* dan mengarah ke `/admin/`, disertai penjelasan singkat bahwa login memakai **Fine-Grained Personal Access Token GitHub** (disimpan lokal di browser, tanpa kata sandi dan tanpa server login eksternal).
+   - **Implementasi:** Tombol tetap bertuliskan *"Masuk dengan GitHub"* / *"Buka editor"* dan mengarah ke `/tulis/<author_id>/` setelah penulis memilih namanya (pemilik/admin memakai `/admin/`), disertai penjelasan singkat bahwa login memakai **Fine-Grained Personal Access Token GitHub** (disimpan lokal di browser, tanpa kata sandi dan tanpa server login eksternal).
 
 2. **Tarik dari publik & Edit di Ruang Penulis (`/ruang-penulis/`)**
    - **Desain:** Kartu artikel di tab *Tulisanku* menampilkan tombol *"Ubah"* dan *"Tarik dari publik"* serta info *"Tulisan yang masih diproses ada di editor."*
-   - **Implementasi:** Karena halaman publik tidak melakukan `fetch` ke API GitHub, tombol *"Ubah"* dan *"Tarik dari publik"* diarahkan langsung ke deep link entri di Sveltia CMS (`/admin/#/collections/artikel/entries/<slug>/index`), tempat penulis mengubah artikel atau menyetel `draft = true`.
+   - **Implementasi:** Karena halaman publik tidak melakukan `fetch` ke API GitHub, tombol *"Ubah"* dan *"Tarik dari publik"* diarahkan langsung ke deep link entri di Sveltia CMS (`/tulis/<author_id>/#/collections/artikel/entries/<slug>/index`) sesuai nama yang dipilih penulis, tempat penulis mengubah artikel atau menyetel `draft = true`. Jika belum ada nama terpilih, pemilih nama ditampilkan lebih dahulu.
 
 3. **Hapus Permanen (`/untuk-penulis/`, `/ruang-penulis/`)**
    - **Desain:** *"Minta hapus permanen — Untuk kasus khusus. Diajukan lewat GitHub dan dihapus oleh admin."*

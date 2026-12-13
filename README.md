@@ -1,7 +1,7 @@
 # HIPMMAST Media
 
 Platform berita, artikel, dan informasi organisasi mahasiswa **HIPMMAST Cab. Unpatti Ambon**.
-Dibangun sebagai situs statis menggunakan [Zola](https://www.getzola.org/), Tailwind CSS (standalone CLI), dan Sveltia CMS (`/admin/`) yang dihosting secara mandiri, dengan alur tinjauan berbasis Pull Request di GitHub.
+Dibangun sebagai situs statis menggunakan [Zola](https://www.getzola.org/), Tailwind CSS (standalone CLI), dan Sveltia CMS yang dihosting secara mandiri: `/admin/` untuk pemilik/admin dan `/tulis/<author_id>/` untuk masing-masing penulis, dengan alur tinjauan berbasis Pull Request di GitHub.
 
 ## Prasyarat Lokal
 
@@ -13,6 +13,7 @@ Dibangun sebagai situs statis menggunakan [Zola](https://www.getzola.org/), Tail
 
 ```bash
 make setup        # Unduh binary Zola, Tailwind CLI, dan Sveltia CMS ke .tools/ dan static/admin/
+make admin-config # Hasilkan /admin/config.yml dan /tulis/<author_id>/ dari content/penulis/
 make serve        # Jalankan server lokal dengan konten asli (kondisi awal kosong)
 make serve-demo   # Jalankan server lokal dengan konten uji sintetik (profil full)
 make check        # Jalankan seluruh validasi, unit test, build, dan pemeriksaan output

@@ -47,5 +47,5 @@ Arsitektur HIPMMAST Media dirancang agar **tidak bergantung pada GitHub Pages at
 ## 2. Apa yang Tetap Sama
 
 - Seluruh file konten Markdown + TOML (`content/`), template Tera (`templates/`), CSS (`static/css/`), skrip validasi (`scripts/`), dan unit test tetap **100% identik**.
-- **Sveltia CMS (`/admin/`) tetap berfungsi tanpa server backend tambahan**: karena Sveltia CMS berjalan murni di browser penulis dan berbicara langsung ke API GitHub (`api.github.com`), proses menulis, PR, tinjauan admin, dan validasi CI di GitHub tetap berjalan persis sama meski situs statisnya disajikan dari VPS.
+- **Sveltia CMS (`/admin/` untuk pemilik/admin dan `/tulis/<author_id>/` untuk penulis) tetap berfungsi tanpa server backend tambahan**: karena Sveltia CMS berjalan murni di browser penulis dan berbicara langsung ke API GitHub (`api.github.com`), proses menulis, PR, tinjauan admin, dan validasi CI di GitHub tetap berjalan persis sama meski situs statisnya disajikan dari VPS.
 - Pastikan VPS menyajikan situs lewat **HTTPS** (misalnya Let's Encrypt / Caddy otomatis) karena Sveltia CMS mewajibkan konteks aman HTTPS.

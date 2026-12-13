@@ -31,7 +31,7 @@
    - *Keputusan:* `content/organisasi/tentang.md` diberi `extra.placeholder = true` karena teks profil organisasi resmi harus diisi oleh admin dan tidak ada di paket desain. Halaman panduan, untuk-penulis, dan ruang-penulis berisi microcopy UI lengkap sesuai desain.
 
 9. **Tautan Sosmed Footer Saat URL Belum Diisi Admin**
-   - *Keputusan:* `config.toml [extra]` menyimpan handle dari desain (`@hipmmast.unpatti`, `HIPMMAST Cab. Unpatti Ambon`, `Sekretariat HIPMMAST, Ambon`) dengan komentar `# from design, admin must confirm`. Ikon sosmed mengarah ke URL resmi (`https://instagram.com/...`, `https://www.tiktok.com/@...`) atau ke `/organisasi/` apabila `facebook_url` masih kosong, sehingga tidak ada `href="#"` kosong.
+   - *Keputusan:* `config.toml [extra]` menyimpan handle dari desain (`hipmmast_cab_unpatti_ambon`, `Sekretariat HIPMMAST Cab. Unpatti Ambon`) dengan komentar `# from design, admin must confirm`. Ikon sosmed mengarah ke URL resmi (`https://instagram.com/...`, `https://www.tiktok.com/@...`) atau ke `/organisasi/` apabila `facebook_url` masih kosong, sehingga tidak ada `href="#"` dan tidak ada tautan relatif rusak.
 
 10. **Sintaks Komponen Tera 2.4.0 di Zola 0.23.6**
     - *Konteks:* Zola 0.23.6 menggunakan Tera 2.4.0 yang mengganti `{% macro %}` / `{% import %}` menjadi `{% component %}` global (`{{ <nama_komponen arg={val} /> }}`), mengganti `| slice(...)` dan `| concat(...)` menjadi `[start:end]` dan `[...arr, item]`, serta mewajibkan `starting_with(pat="...")` dan me-reserve parameter `body` pada komponen.

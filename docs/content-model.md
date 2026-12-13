@@ -22,9 +22,10 @@ kategori = ["kampus"]         # Tepat satu kategori dari config.toml
 author_id = "a-0001"          # Harus ada di content/penulis/
 cover = "cover.webp"          # File di folder yang sama
 cover_alt = "Deskripsi foto"  # Wajib diisi
-editor_pick = false           # Hanya admin (dijaga check_pr_rules.py)
 +++
 ```
+
+Sorotan beranda **tidak** disimpan di front matter artikel. Daftar terurutnya berada di `data/sorotan.toml` (lihat bagian 7).
 
 ## 2. Penulis (`content/penulis/<author_id>.md`)
 
@@ -40,6 +41,7 @@ author_id = "a-0001"
 divisi = "Nama Divisi"
 angkatan = 2023               # Integer (2000 .. tahun sekarang + 1)
 role = "author"               # author | admin | super_admin | redaksi
+github_login = "username"     # Wajib untuk author/admin; unik tanpa beda huruf besar/kecil
 bio = ""                      # Opsional, <= 160 karakter, hanya dengan persetujuan
 instagram = ""                # Opsional, username polos tanpa @ atau URL
 tiktok = ""                   # Opsional, username polos tanpa @ atau URL
@@ -92,3 +94,16 @@ pinned = false
 
 - Alamat email, nomor telepon, alamat rumah, dan token/rahasia **dilarang** di seluruh `content/` (front matter dan isi author/agenda/pengumuman/halaman statis).
 - Ukuran setiap file di `content/` maksimal **1 MB**; gambar di folder artikel maksimal **500 KB**.
+
+## 7. Sorotan Beranda (`data/sorotan.toml`)
+
+Daftar artikel sorotan disimpan terurut di luar `content/`, sehingga penulis non-admin tidak dapat mengubahnya lewat PR artikel:
+
+```toml
+slugs = ["judul-artikel-satu", "judul-artikel-dua"]
+```
+
+- Maksimal entri mengikuti `config.toml` → `extra.sorotan_max` (bawaan `5`).
+- Setiap slug harus ada di `content/artikel/`, unik, dan artikelnya bukan draf.
+- Hanya dapat disunting pemilik/admin lewat koleksi file **Sorotan** di `/admin/`.
+- Template dan `#article-index` menurunkan status sorotan dari daftar ini (field JSON `highlighted`), bukan dari `extra.editor_pick`.
