@@ -1,6 +1,7 @@
 .tools/
 public/
 .build-*/
+fixtures/dev-content/
 __pycache__/
 *.py[cod]
 .DS_Store
