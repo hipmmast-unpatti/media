@@ -25,12 +25,12 @@ external_links_no_referrer = true
 [extra]
 site_name = "HIPMMAST Media"
 site_tagline = "Cab. Unpatti Ambon"
-github_owner = "[hipmmast-unpatt]"
+github_owner = "[hipmmast-unpatti]"
 github_repo = "media"
 branch = "main"
 paginate_by = 9
 sorotan_max = 5
-admin_logins = [hipmmast-unpatti]
+admin_logins = ["hipmmast-unpatti"]
 
 # Info kontak organisasi (from design, admin must confirm)
 instagram = "hipmmast_cab_unpatti_ambon" # from design, admin must confirm
