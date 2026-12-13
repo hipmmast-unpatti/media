@@ -114,9 +114,12 @@
     {%- for kat in kategori_list -%}
       {%- if kat.slug in active_terms -%}
         {{ <category_chip slug={kat.slug} kategori_list={kategori_list} as_link={true} active={active_slug == kat.slug} size="lg" /> }}
-      {%- else -%}
+      {%- elif (active_terms | length) > 0 -%}
         {%- set tone = <category_tone_classes slug={kat.slug} /> -%}
         <a href="{{ get_url(path='kategori/') }}#kat-{{ kat.slug }}" class="inline-flex items-center justify-center h-9 px-gutter-base rounded-full font-label text-label-lg whitespace-nowrap shrink-0 transition-opacity duration-state-change ease-state-change hover:opacity-90 {{ tone }}">{{ kat.nama }}</a>
+      {%- else -%}
+        {%- set tone = <category_tone_classes slug={kat.slug} /> -%}
+        <span class="inline-flex items-center justify-center h-9 px-gutter-base rounded-full font-label text-label-lg whitespace-nowrap shrink-0 opacity-75 {{ tone }}">{{ kat.nama }}</span>
       {%- endif -%}
     {%- endfor -%}
   </nav>
@@ -295,7 +298,7 @@
         {%- if idx == 1 -%}
           {%- set page_url = paginator.first -%}
         {%- else -%}
-          {%- set page_url = paginator.base_url ~ "page/" ~ idx ~ "/" -%}
+          {%- set page_url = paginator.base_url ~ idx ~ "/" -%}
         {%- endif -%}
         {%- if idx == paginator.current_index -%}
         <span aria-current="page" class="w-11 h-11 shrink-0 rounded-full bg-primary text-on-primary font-label text-label-lg tabular-nums inline-flex items-center justify-center">{{ idx }}</span>
