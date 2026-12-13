@@ -1,0 +1,18 @@
+base_url = "http://127.0.0.1:1111"
+title = "HIPMMAST Media"
+default_language = "id"
+
+[extra]
+github_owner = "pemilik-uji"
+github_repo = "hipmmast-media"
+branch = "main"
+paginate_by = 9
+admin_logins = ["admin-uji"]
+
+[[extra.kategori]]
+slug = "berita"
+nama = "Berita"
+
+[[extra.kategori]]
+slug = "kampus"
+nama = "Kampus"
