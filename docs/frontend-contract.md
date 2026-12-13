@@ -26,7 +26,7 @@ Dokumen ini mendefinisikan kontrak antara lapisan data/build (Zola, skrip Python
 
 ## 2. Data & Variabel per Template
 
-- **Global (`config`)**: `config.title`, `config.description`, `config.base_url`, `config.extra.site_name`, `config.extra.site_tagline`, `config.extra.kategori` (`[{slug, nama}]`), `config.extra.github_owner`, `config.extra.github_repo`, `config.extra.paginate_by`, `config.extra.instagram`, `config.extra.tiktok`, `config.extra.facebook_name`, `config.extra.facebook_url`, `config.extra.sekretariat`.
+- **Global (`config`) & aset default**: `config.title`, `config.description`, `config.base_url`, `config.extra.site_name`, `config.extra.site_tagline`, `config.extra.kategori` (`[{slug, nama}]`), `config.extra.github_owner`, `config.extra.github_repo`, `config.extra.paginate_by`, `config.extra.instagram`, `config.extra.tiktok`, `config.extra.facebook_name`, `config.extra.facebook_url`, `config.extra.sekretariat`. `base.html` menautkan `static/favicon.svg` dan memakai `static/og-default.png` (URL absolut via `get_url`) untuk `og:image` dan `twitter:image` bila halaman tidak memiliki `extra.cover`.
 - **`index.html`**: Mengambil `artikel/_index.md` via `get_section`, `penulis/_index.md` via `get_section`, `get_taxonomy(kind="kategori", required=false)`. Memfilter `editor_pick == true` untuk seksi *Sorotan* dan menampilkan *Terbaru*. Menyematkan `#article-index` JSON hanya jika ada artikel atau untuk carousel tersimpan.
 - **`artikel.html`**: `page.title`, `page.description`, `page.date`, `page.reading_time`, `page.taxonomies.kategori`, `page.extra.author_id`, `page.extra.cover`, `page.extra.cover_alt`, `page.extra.editor_pick`, `page.content`. Mengambil data penulis via `get_section(path="penulis/_index.md")`.
 - **`kategori/list.html` & `kategori/single.html`**: `terms` / `term` + `paginator`. Memakai `config.extra.kategori` sebagai sumber urutan & label kategori.
@@ -34,16 +34,18 @@ Dokumen ini mendefinisikan kontrak antara lapisan data/build (Zola, skrip Python
 - **`agenda_list.html`**: Mengambil `agenda/_index.md`, membandingkan `extra.event_date` dengan tanggal hari ini (`now() | date(format="%Y-%m-%d")`, konteks WIT via rebuild harian 00:00 WIT) untuk memisah *Akan datang* vs *Sudah lewat*.
 - **`pengumuman_list.html`**: Mengambil `pengumuman/_index.md`, mengurutkan `extra.pinned == true` lebih dahulu.
 - **`tentang.html`**: Memeriksa `page.extra.placeholder == true`; jika benar, merender `"Halaman ini sedang disiapkan oleh admin."`.
-- **`ruang_penulis.html`**: Merender tab `#mulai`, `#tulisanku`, `#ide` sebagai seksi halaman yang dapat diakses tanpa JS; menyematkan JSON daftar penulis (`#author-list`) dan `#article-index` untuk fitur interaktif JS.
-- **`tersimpan.html`**: Menyematkan `#article-index` JSON + state kosong tanpa JS/localStorage.
+- **`ruang_penulis.html`**: Merender tab `#mulai`, `#tulisanku`, `#ide` sebagai seksi halaman yang dapat diakses tanpa JS; menyematkan JSON daftar penulis (`#author-list`), konfigurasi URL (`#space-config`: `adminUrl`, `issueUrl`), dan `#article-index` untuk fitur interaktif JS (`static/js/author-space.js`).
+- **`panduan_penulis.html`**: Checklist interaktif (`static/js/checklist.js`) dengan tombol salin sintaks Markdown yang disembunyikan secara bawaan.
+- **`tersimpan.html`**: Menyematkan `#article-index` JSON + state kosong tanpa JS/localStorage; daftar tersimpan dirender oleh `static/js/saved.js`.
 
-## 3. Kunci `localStorage` & Skema JSON Indeks
+## 3. Kunci `localStorage`, Modul JS & Skema JSON Indeks
 
-Semua akses `localStorage` wajib dibungkus `try/catch` dan fitur interaktif disembunyikan secara bawaan bila JS/storage tidak tersedia.
+Semua akses `localStorage` wajib dibungkus `try/catch` dan fitur interaktif disembunyikan secara bawaan bila JS/storage tidak tersedia. Modul ES vanilla (`defer`/module) di `static/js/`: `bookmarks.js`, `saved.js`, `share.js`, `progress.js`, `author-space.js`, `checklist.js`.
 
 - **`hm.bookmarks.v1`**: Array JSON berisi slug artikel (`["artikel-satu", "artikel-dua"]`).
 - **`hm.author.v1`**: String `author_id` yang dipilih di `/ruang-penulis/` (mis. `"a-0001"` atau `"redaksi"`).
 - **`hm.starter.v1`**: Array JSON berisi id langkah checklist yang sudah dicentang di tab *Mulai* (`/ruang-penulis/`).
+- **`hm.guide-checklist.v1`**: Array JSON berisi id langkah checklist yang sudah dicentang di `/panduan-penulis/`.
 
 **Skema `<script type="application/json" id="article-index">`:**
 Array objek dengan field:

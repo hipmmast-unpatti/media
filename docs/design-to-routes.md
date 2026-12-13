@@ -14,7 +14,7 @@ Setiap folder layar di `design/stitch/stitch_hipmmast_media_mobile_home/` dipeta
 | `hipmmast_media_detail_artikel_scrolled` | `templates/artikel.html` | `/artikel/<slug>/` | `full` (artikel panjang, penulis lengkap) |
 | `hipmmast_media_detail_artikel_scrolled_redaksi` | `templates/artikel.html` | `/artikel/<slug>/` | `full` (artikel oleh `redaksi`) |
 | `hipmmast_media_detail_artikel_scrolled_tanpa_tautan` | `templates/artikel.html` | `/artikel/<slug>/` | `full` (artikel oleh penulis tanpa bio/kontak) |
-| `hipmmast_media_kategori_kosong` | `templates/kategori/single.html` | `/kategori/<slug>/` | `empty` / `one` (kategori tanpa artikel) |
+| `hipmmast_media_kategori_kosong` | `templates/kategori/single.html` & `templates/kategori/list.html` | `/kategori/<slug>/` & `/kategori/` | `one` (menampilkan kategori kosong di `/kategori/` + cabang kosong di `single.html`; Zola tidak membangkitkan halaman term tanpa artikel) |
 | `hipmmast_media_panduan_penulis` | `templates/panduan_penulis.html` | `/panduan-penulis/` | Semua profil |
 | `hipmmast_media_profil_penulis` | `templates/penulis.html` | `/penulis/<author_id>/` | `full` (penulis lengkap, >=5 artikel) |
 | `hipmmast_media_profil_penulis_hanya_satu_kontak` | `templates/penulis.html` | `/penulis/<author_id>/` | `full` (penulis dengan 1 kontak) |

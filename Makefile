@@ -38,7 +38,7 @@ serve-demo: admin-config fixtures
 	cd .build-full && ../$(ZOLA) serve
 
 build: admin-config
-	$(ZOLA) build --base-url "$(SITE_BASE_URL)" --output-dir public
+	$(ZOLA) build --force --base-url "$(SITE_BASE_URL)" --output-dir public
 
 validate:
 	@if [ -f scripts/validate.py ]; then $(PYTHON) scripts/validate.py; fi
@@ -54,7 +54,7 @@ check: admin-config validate test
 		cmp -s static/css/app.css .tools/app.css.check || (echo "static/css/app.css is out of date; run make css" && exit 1); \
 	fi
 	@if [ -f config.toml ] && [ -d templates ] && [ -f templates/base.html ]; then \
-		$(ZOLA) build --base-url "$(SITE_BASE_URL)" --output-dir public; \
+		$(ZOLA) build --force --base-url "$(SITE_BASE_URL)" --output-dir public; \
 		if [ -f scripts/check_output.py ]; then $(PYTHON) scripts/check_output.py --dir public --base-url "$(SITE_BASE_URL)"; fi; \
 	fi
 	@if [ -f scripts/make_fixtures.py ] && [ -d templates ] && [ -f templates/base.html ]; then \
@@ -64,14 +64,14 @@ check: admin-config validate test
 			mkdir -p .build-$$prof; \
 			cp -a config.toml templates static .build-$$prof/; \
 			cp -a fixtures/dev-content/$$prof/content .build-$$prof/content; \
-			(cd .build-$$prof && ../$(ZOLA) build --base-url "$(SITE_BASE_URL)" --output-dir public); \
+			(cd .build-$$prof && ../$(ZOLA) build --force --base-url "$(SITE_BASE_URL)" --output-dir public); \
 			if [ -f scripts/check_output.py ]; then $(PYTHON) scripts/check_output.py --dir .build-$$prof/public --base-url "$(SITE_BASE_URL)"; fi; \
 		done; \
 		rm -rf .build-subpath; \
 		mkdir -p .build-subpath; \
 		cp -a config.toml templates static .build-subpath/; \
 		cp -a fixtures/dev-content/full/content .build-subpath/content; \
-		(cd .build-subpath && ../$(ZOLA) build --base-url "https://example.test/sub/" --output-dir public); \
+		(cd .build-subpath && ../$(ZOLA) build --force --base-url "https://example.test/sub/" --output-dir public); \
 		if [ -f scripts/check_output.py ]; then $(PYTHON) scripts/check_output.py --dir .build-subpath/public --base-url "https://example.test/sub/"; fi; \
 	fi
 

@@ -13,4 +13,4 @@
 | F2 Base Layout & Macros | DONE | `templates/base.html` dan `templates/macros/{icons,ui}.html` (komponen Tera 2.4.0) |
 | F3 Page Templates | DONE | Seluruh template halaman & varian state terkompilasi dan diverifikasi pada konten nyata, `empty`, `one`, `full`, dan subpath `/sub/` (perbaikan tautan `category_nav` kosong dan URL pagination) |
 | F4 Client-Side JS | DONE | 6 modul ES vanilla di `static/js/` (`bookmarks.js`, `saved.js`, `share.js`, `progress.js`, `author-space.js`, `checklist.js`), `make css` diperbarui (6,7 KB gzipped), dan `tests/test_static_js.py` lulus (13/13 unit tests) |
-| F5 Integration & Checks | NOT STARTED | Belum dikerjakan (`scripts/check_output.py` belum ada) |
+| F5 Integration & Checks | DONE | `scripts/check_output.py`, `tests/test_check_output.py`, `Makefile` (`--force`), `static/favicon.svg`, `static/og-default.png`, `docs/design-to-routes.md`, `docs/frontend-contract.md`; `make check` lulus di konten nyata + `empty`, `one`, `full`, dan subpath `/sub/` |
