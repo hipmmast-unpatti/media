@@ -14,3 +14,8 @@ static/admin/*.js
 static/admin/*.mjs
 static/admin/*.js.map
 static/admin/*.css
+
+# Generated per-author CMS pages (keep the shared template and landing page tracked)
+static/tulis/*/
+!static/tulis/index.html
+!static/tulis/template.html

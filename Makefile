@@ -34,7 +34,9 @@ serve-demo: admin-config fixtures
 	rm -rf .build-full
 	mkdir -p .build-full
 	cp -a config.toml templates static .build-full/
+	cp -a data .build-full/
 	cp -a fixtures/dev-content/full/content .build-full/content
+	$(PYTHON) scripts/gen_admin_config.py --root .build-full
 	cd .build-full && ../$(ZOLA) serve
 
 build: admin-config
@@ -63,14 +65,18 @@ check: admin-config validate test
 			rm -rf .build-$$prof; \
 			mkdir -p .build-$$prof; \
 			cp -a config.toml templates static .build-$$prof/; \
+			cp -a data .build-$$prof/; \
 			cp -a fixtures/dev-content/$$prof/content .build-$$prof/content; \
+			$(PYTHON) scripts/gen_admin_config.py --root .build-$$prof >/dev/null; \
 			(cd .build-$$prof && ../$(ZOLA) build --force --base-url "$(SITE_BASE_URL)" --output-dir public); \
 			if [ -f scripts/check_output.py ]; then $(PYTHON) scripts/check_output.py --dir .build-$$prof/public --base-url "$(SITE_BASE_URL)"; fi; \
 		done; \
 		rm -rf .build-subpath; \
 		mkdir -p .build-subpath; \
 		cp -a config.toml templates static .build-subpath/; \
+		cp -a data .build-subpath/; \
 		cp -a fixtures/dev-content/full/content .build-subpath/content; \
+		$(PYTHON) scripts/gen_admin_config.py --root .build-subpath >/dev/null; \
 		(cd .build-subpath && ../$(ZOLA) build --force --base-url "https://example.test/sub/" --output-dir public); \
 		if [ -f scripts/check_output.py ]; then $(PYTHON) scripts/check_output.py --dir .build-subpath/public --base-url "https://example.test/sub/"; fi; \
 	fi

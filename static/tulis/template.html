@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <!--
+    Halaman editor penulis /tulis/<author_id>/.
+    CSP sama persis dengan /admin/ karena memakai bundel dan chunk Sveltia yang sama.
+    - default-src 'self'      : asal default hanya situs sendiri.
+    - script-src 'self' https://unpkg.com :
+        'self' memuat ../../admin/sveltia-cms.js dan chunk-nya secara lokal.
+        unpkg.com hanya cadangan bila dist meminta dependensi sekunder on-demand.
+    - style-src 'self' 'unsafe-inline' : style komponen CMS disuntikkan saat runtime.
+    - font-src 'self' https://cdn.jsdelivr.net : font UI bawaan distribusi Sveltia.
+    - img-src 'self' blob: data: https://*.githubusercontent.com :
+        avatar GitHub, pratinjau unggahan, dan wrapper SVG aman.
+    - media-src/frame-src/worker-src/manifest-src 'self' blob: :
+        sandbox pratinjau, konversi WebP WASM, dan File System Access API.
+    - connect-src 'self' blob: data: https://api.github.com https://www.githubstatus.com https://unpkg.com :
+        GitHub REST/GraphQL, status GitHub, dan terjemahan UI opsional.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' blob: data: https://*.githubusercontent.com; media-src 'self' blob:; frame-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self' blob:; connect-src 'self' blob: data: https://api.github.com https://www.githubstatus.com https://unpkg.com;">
+  <title>Tulis — __AUTHOR_NAME__ — __SITE_NAME__</title>
+  <meta name="description" content="Halaman editor artikel untuk __AUTHOR_NAME__ di __SITE_NAME__. Halaman ini tidak diindeks mesin pencari.">
+  <link href="./config.yml" type="text/yaml" rel="cms-config-url">
+  <link rel="stylesheet" href="../../css/app.css">
+</head>
+<body>
+  <main class="p-6 max-w-xl mx-auto">
+    <h1 class="font-headline text-2xl">Tulis sebagai __AUTHOR_NAME__</h1>
+    <p class="mt-2">Halaman ini hanya memuat artikel milik __AUTHOR_NAME__ (ID __AUTHOR_ID__). Identitas penulis sudah terikat dan tidak dapat diubah dari sini.</p>
+    <p class="mt-2"><a href="../../">Kembali ke situs</a></p>
+    <noscript><p>Editor memerlukan JavaScript. Kamu tetap dapat membaca situs tanpa JavaScript.</p></noscript>
+  </main>
+  <script src="../../admin/sveltia-cms.js" defer></script>
+</body>
+</html>
