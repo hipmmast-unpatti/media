@@ -1,0 +1,73 @@
+# Frontend Contract — HIPMMAST Media
+
+Dokumen ini mendefinisikan kontrak antara lapisan data/build (Zola, skrip Python, Sveltia CMS, CI) dengan lapisan presentasi (`templates/` dan `static/css/`). Desainer dapat mengganti `templates/` dan `static/css/` tanpa mengubah `content/`, `scripts/`, `config.toml`, atau workflow CI selama kontrak berikut dijaga.
+
+## 1. Tabel URL (Dibangun dengan `get_url()`, kompatibel sub-path)
+
+| Rute | Sumber Konten | Template |
+| --- | --- | --- |
+| `/` | `content/_index.md` + `artikel/_index.md` | `templates/index.html` |
+| `/artikel/` & `/artikel/page/<n>/` | `content/artikel/_index.md` | `templates/artikel_list.html` |
+| `/artikel/<slug>/` | `content/artikel/<slug>/index.md` | `templates/artikel.html` |
+| `/kategori/` | Taksonomi `kategori` | `templates/kategori/list.html` |
+| `/kategori/<slug>/` & `/kategori/<slug>/page/<n>/` | Taksonomi `kategori` (`paginate_by = 9`) | `templates/kategori/single.html` |
+| `/penulis/` | `content/penulis/_index.md` | `templates/penulis_list.html` |
+| `/penulis/<author_id>/` | `content/penulis/<author_id>.md` | `templates/penulis.html` |
+| `/tersimpan/` | `content/tersimpan/_index.md` | `templates/tersimpan.html` |
+| `/organisasi/` | `content/organisasi/_index.md` | `templates/organisasi.html` |
+| `/organisasi/agenda/` | `content/organisasi/agenda.md` (sumber `agenda/_index.md`) | `templates/agenda_list.html` |
+| `/organisasi/pengumuman/` | `content/organisasi/pengumuman.md` (sumber `pengumuman/_index.md`) | `templates/pengumuman_list.html` |
+| `/organisasi/tentang/` | `content/organisasi/tentang.md` | `templates/tentang.html` |
+| `/untuk-penulis/` | `content/untuk-penulis/_index.md` | `templates/untuk_penulis.html` |
+| `/panduan-penulis/` | `content/panduan-penulis/_index.md` | `templates/panduan_penulis.html` |
+| `/ruang-penulis/` | `content/ruang-penulis/_index.md` | `templates/ruang_penulis.html` |
+| `/admin/` | `static/admin/index.html` (noindex, di luar Zola) | Sveltia CMS |
+| `/404.html` | Halaman error bawaan Zola | `templates/404.html` |
+
+## 2. Data & Variabel per Template
+
+- **Global (`config`)**: `config.title`, `config.description`, `config.base_url`, `config.extra.site_name`, `config.extra.site_tagline`, `config.extra.kategori` (`[{slug, nama}]`), `config.extra.github_owner`, `config.extra.github_repo`, `config.extra.paginate_by`, `config.extra.instagram`, `config.extra.tiktok`, `config.extra.facebook_name`, `config.extra.facebook_url`, `config.extra.sekretariat`.
+- **`index.html`**: Mengambil `artikel/_index.md` via `get_section`, `penulis/_index.md` via `get_section`, `get_taxonomy(kind="kategori", required=false)`. Memfilter `editor_pick == true` untuk seksi *Sorotan* dan menampilkan *Terbaru*. Menyematkan `#article-index` JSON hanya jika ada artikel atau untuk carousel tersimpan.
+- **`artikel.html`**: `page.title`, `page.description`, `page.date`, `page.reading_time`, `page.taxonomies.kategori`, `page.extra.author_id`, `page.extra.cover`, `page.extra.cover_alt`, `page.extra.editor_pick`, `page.content`. Mengambil data penulis via `get_section(path="penulis/_index.md")`.
+- **`kategori/list.html` & `kategori/single.html`**: `terms` / `term` + `paginator`. Memakai `config.extra.kategori` sebagai sumber urutan & label kategori.
+- **`penulis.html`**: `page.title`, `page.extra.*` (`author_id`, `divisi`, `angkatan`, `role`, `bio`, `instagram`, `tiktok`). Menghitung artikel milik `author_id` dari `get_section(path="artikel/_index.md")`: jumlah artikel, daftar kategori unik, tanggal terakhir menulis, dan artikel `editor_pick`.
+- **`agenda_list.html`**: Mengambil `agenda/_index.md`, membandingkan `extra.event_date` dengan tanggal hari ini (`now() | date(format="%Y-%m-%d")`, konteks WIT via rebuild harian 00:00 WIT) untuk memisah *Akan datang* vs *Sudah lewat*.
+- **`pengumuman_list.html`**: Mengambil `pengumuman/_index.md`, mengurutkan `extra.pinned == true` lebih dahulu.
+- **`tentang.html`**: Memeriksa `page.extra.placeholder == true`; jika benar, merender `"Halaman ini sedang disiapkan oleh admin."`.
+- **`ruang_penulis.html`**: Merender tab `#mulai`, `#tulisanku`, `#ide` sebagai seksi halaman yang dapat diakses tanpa JS; menyematkan JSON daftar penulis (`#author-list`) dan `#article-index` untuk fitur interaktif JS.
+- **`tersimpan.html`**: Menyematkan `#article-index` JSON + state kosong tanpa JS/localStorage.
+
+## 3. Kunci `localStorage` & Skema JSON Indeks
+
+Semua akses `localStorage` wajib dibungkus `try/catch` dan fitur interaktif disembunyikan secara bawaan bila JS/storage tidak tersedia.
+
+- **`hm.bookmarks.v1`**: Array JSON berisi slug artikel (`["artikel-satu", "artikel-dua"]`).
+- **`hm.author.v1`**: String `author_id` yang dipilih di `/ruang-penulis/` (mis. `"a-0001"` atau `"redaksi"`).
+- **`hm.starter.v1`**: Array JSON berisi id langkah checklist yang sudah dicentang di tab *Mulai* (`/ruang-penulis/`).
+
+**Skema `<script type="application/json" id="article-index">`:**
+Array objek dengan field:
+```json
+[
+  {
+    "slug": "kebab-case",
+    "title": "Judul Artikel",
+    "description": "Ringkasan singkat",
+    "url": "https://.../artikel/kebab-case/",
+    "date": "2026-12-13",
+    "date_label": "13 Des 2026",
+    "kategori": "kampus",
+    "kategori_nama": "Kampus",
+    "author_id": "a-0001",
+    "author_name": "Nama Penulis",
+    "minutes": 5,
+    "editor_pick": false,
+    "cover": "https://.../artikel/kebab-case/cover.webp",
+    "cover_alt": "Alt sampul"
+  }
+]
+```
+
+## 4. Fitur yang Sengaja Tidak Ada (Dilarang)
+
+Sesuai arsitektur statis murni: tidak ada like/reaksi, penghitung view, popularitas berdasar view, komentar, akun pembaca, form pengirim data, backend newsletter, pencarian server, analitik/pelacak, widget pihak ketiga, atau `fetch`/`XHR` pada halaman publik. Tidak ada `innerHTML` dari data tersimpan/indeks (hanya `createElement` + `textContent`).
