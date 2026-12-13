@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HIPMMAST Media — Ruang Penulis Tulisanku (Pilih Nama)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-indigo': '#2A1570',
+        'primary': '#4535C7',
+        'on-primary': '#FFFFFF',
+        'indigo-tint': '#ECE9FB',
+        'on-indigo-tint': '#2A1570',
+        'lavender-surface': '#F4F2FB',
+        'surface': '#FFFFFF',
+        'on-surface': '#17123D',
+        'on-surface-muted': '#5E5A7A',
+        'outline': '#E2DFF0',
+        'warm-gold': '#F5B63B',
+        'cat-berita': '#ECE9FB',
+        'on-cat-berita': '#2A1570',
+        'cat-kampus': '#DDF4F0',
+        'on-cat-kampus': '#0B4F47',
+        'cat-budaya': '#FFE8DC',
+        'on-cat-budaya': '#7A2E0B',
+        'cat-beasiswa': '#E2F5DF',
+        'on-cat-beasiswa': '#1F5A1A',
+        'cat-opini': '#FBE4EE',
+        'on-cat-opini': '#7A1744',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-brand': ['16px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-brand': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile App Shell (390px) -->
+  <div class="relative w-full max-w-[390px] mx-auto bg-surface min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Sticky Header (64px) -->
+    <header class="sticky top-0 z-20 h-16 bg-surface border-b border-outline px-page-margin grid grid-cols-[44px_1fr_44px] items-center gap-gutter-sm">
+      <a href="../beranda/Beranda.html" aria-label="Kembali" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <span data-design-text-token="title-brand" class="font-headline text-title-brand text-on-surface text-center truncate">Ruang penulis</span>
+
+      <a href="../beranda-tersimpan/BerandaTersimpan.html" aria-label="Artikel tersimpan" title="Artikel tersimpan" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline text-on-surface justify-self-end">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+      </a>
+    </header>
+
+    <!-- Background Screen Content (dimmed behind scrim) -->
+    <main class="flex-1 flex flex-col pt-gutter-base pb-gutter-xl" aria-hidden="true">
+
+      <!-- Shortened Hero Card (120px) -->
+      <section class="px-page-margin">
+        <div class="relative w-full h-[120px] bg-gradient-to-br from-deep-indigo to-primary rounded-xl overflow-hidden px-gutter-lg py-gutter-base flex flex-col justify-center items-start gap-gutter-sm">
+          <div class="absolute -top-10 -right-8 w-36 h-36 rounded-full bg-on-primary/10 pointer-events-none"></div>
+          <div class="absolute -bottom-12 right-8 w-32 h-32 rounded-full bg-on-primary/5 pointer-events-none"></div>
+          <svg width="72" height="54" viewBox="0 0 84 64" fill="none" class="absolute top-3 right-4 text-on-primary/25 pointer-events-none">
+            <path d="M58 6L60.8 14.2L69 17L60.8 19.8L58 28L55.2 19.8L47 17L55.2 14.2L58 6Z" fill="currentColor"></path>
+            <path d="M32 22L33.6 26.4L38 28L33.6 29.6L32 34L30.4 29.6L26 28L30.4 26.4L32 22Z" fill="currentColor"></path>
+            <circle cx="72" cy="40" r="3" fill="currentColor"></circle>
+          </svg>
+          <span class="relative z-10 inline-flex items-center px-gutter-md py-gutter-xs rounded-full text-on-primary font-label text-label-md" style="background-color: rgba(255, 255, 255, 0.16);">
+            <span data-design-text-token="label-md">Ruang penulis</span>
+          </span>
+          <h1 class="relative z-10 font-headline font-bold text-on-primary text-balance" style="font-size: 28px; line-height: 34px; letter-spacing: -0.3px;">
+            Hai, penulis! 👋
+          </h1>
+        </div>
+      </section>
+
+      <!-- Segmented Control -->
+      <div class="mt-gutter-md px-page-margin py-gutter-sm">
+        <div class="w-full h-12 p-1 rounded-full bg-lavender-surface grid grid-cols-3 items-center gap-1">
+          <span class="h-10 rounded-full text-on-surface-muted font-label text-label-lg inline-flex items-center justify-center">Mulai</span>
+          <span class="h-10 rounded-full bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center">Tulisanku</span>
+          <span class="h-10 rounded-full text-on-surface-muted font-label text-label-lg inline-flex items-center justify-center">Ide</span>
+        </div>
+      </div>
+
+      <!-- Belum pilih nama card behind -->
+      <section class="px-page-margin pt-gutter-md">
+        <div class="w-full bg-surface border border-outline rounded-xl px-gutter-lg py-gutter-xl flex flex-col items-center text-center gap-gutter-base">
+          <div class="w-[72px] h-[72px] rounded-full border-2 border-dotted border-primary bg-lavender-surface text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[32px]">person_add</span>
+          </div>
+          <div class="flex flex-col items-center gap-gutter-xs max-w-[260px]">
+            <h2 class="font-headline text-headline-md text-on-surface">Siapa kamu?</h2>
+            <p class="font-body text-body-md text-on-surface-muted">Pilih namamu supaya tulisanmu muncul di sini.</p>
+          </div>
+          <span class="inline-flex items-center justify-center h-12 px-gutter-xl rounded-full bg-primary text-on-primary font-label text-label-lg">Pilih namamu</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Lavender Footer (dimmed behind scrim) -->
+    <footer class="bg-lavender-surface pt-gutter-xl pb-28 px-page-margin flex flex-col items-center justify-center gap-gutter-base text-center" aria-hidden="true">
+      <div class="flex flex-col items-center gap-gutter-sm">
+        <div class="w-11 h-11 rounded-full bg-deep-indigo border-2 border-deep-indigo flex items-center justify-center">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 6.5C10.5 5.4 8.2 5 6 5C4.8 5 3.7 5.2 3 5.5V18.5C3.7 18.2 4.8 18 6 18C8.2 18 10.5 18.4 12 19.5M12 6.5C13.5 5.4 15.8 5 18 5C19.2 5 20.3 5.2 21 5.5V18.5C20.3 18.2 19.2 18 18 18C15.8 18 13.5 18.4 12 19.5M12 6.5V19.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col items-center">
+          <span class="font-title text-title-brand text-deep-indigo">HIPMMAST</span>
+          <span class="font-body text-body-brand text-on-surface-muted">Cab. Unpatti Ambon</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-center gap-gutter-sm">
+        <span class="inline-flex items-center min-h-[44px] px-gutter-xs font-label text-label-md text-on-surface-muted">Untuk penulis</span>
+        <span class="text-on-surface-muted/60">·</span>
+        <span class="inline-flex items-center min-h-[44px] px-gutter-xs font-label text-label-md text-on-surface-muted">Panduan penulis</span>
+      </div>
+    </footer>
+
+    <!-- Scrim + Bottom Sheet Overlay -->
+    <div class="fixed inset-0 z-40 max-w-[390px] mx-auto flex flex-col justify-end" style="background-color: rgba(23, 18, 61, 0.45);" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="w-full bg-surface rounded-t-xl px-page-margin pt-gutter-md flex flex-col gap-gutter-md" style="box-shadow: 0 -8px 32px rgba(23, 18, 61, 0.16); padding-bottom: max(20px, env(safe-area-inset-bottom));">
+        <!-- Drag handle -->
+        <div class="w-10 h-1 rounded-full bg-outline mx-auto" aria-hidden="true"></div>
+
+        <!-- Sheet Title -->
+        <div class="flex items-center justify-between pt-gutter-xs">
+          <h2 id="sheet-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Pilih namamu
+          </h2>
+          <a href="../ruang-penulis-tulisanku-belum-pilih/RuangPenulisTulisankuBelumPilih.html" aria-label="Tutup" class="inline-flex items-center justify-center w-11 h-11 rounded-full text-on-surface-muted hover:bg-lavender-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </a>
+        </div>
+
+        <!-- 6 Radio Rows (64px height, 40px initials avatar with different gradient tones, radio on right) -->
+        <div role="radiogroup" aria-label="Daftar penulis" class="flex flex-col divide-y divide-outline border border-outline rounded-lg overflow-hidden">
+
+          <!-- Row 1: Rina Anggraini (SELECTED) -->
+          <button type="button" role="radio" aria-checked="true" class="author-radio-row min-h-[64px] w-full px-gutter-base py-gutter-sm bg-indigo-tint flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-deep-indigo to-primary text-on-primary flex items-center justify-center shrink-0">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg">RA</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Rina Anggraini</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">Divisi Media · Angkatan 2022</span>
+              </div>
+            </div>
+            <span class="radio-icon material-symbols-outlined text-[22px] text-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">radio_button_checked</span>
+          </button>
+
+          <!-- Row 2: Doni Saputra -->
+          <button type="button" role="radio" aria-checked="false" class="author-radio-row min-h-[64px] w-full px-gutter-base py-gutter-sm bg-surface hover:bg-lavender-surface flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-full text-on-primary flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, #0B4F47, #178577);">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg">DS</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Doni Saputra</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">Divisi Riset · Angkatan 2023</span>
+              </div>
+            </div>
+            <span class="radio-icon material-symbols-outlined text-[22px] text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+
+          <!-- Row 3: Maria Latuconsina -->
+          <button type="button" role="radio" aria-checked="false" class="author-radio-row min-h-[64px] w-full px-gutter-base py-gutter-sm bg-surface hover:bg-lavender-surface flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-full text-on-primary flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, #7A2E0B, #9C3D12);">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg">ML</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Maria Latuconsina</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">Divisi Kaderisasi · Angkatan 2022</span>
+              </div>
+            </div>
+            <span class="radio-icon material-symbols-outlined text-[22px] text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+
+          <!-- Row 4: Yoel Titaley -->
+          <button type="button" role="radio" aria-checked="false" class="author-radio-row min-h-[64px] w-full px-gutter-base py-gutter-sm bg-surface hover:bg-lavender-surface flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-full text-on-primary flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, #1F5A1A, #296B23);">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg">YT</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Yoel Titaley</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">Divisi Humas · Angkatan 2024</span>
+              </div>
+            </div>
+            <span class="radio-icon material-symbols-outlined text-[22px] text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+
+          <!-- Row 5: Sari Nurlita -->
+          <button type="button" role="radio" aria-checked="false" class="author-radio-row min-h-[64px] w-full px-gutter-base py-gutter-sm bg-surface hover:bg-lavender-surface flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-full text-on-primary flex items-center justify-center shrink-0" style="background: linear-gradient(135deg, #7A1744, #B8326B);">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg">SN</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Sari Nurlita</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">Divisi Budaya · Angkatan 2023</span>
+              </div>
+            </div>
+            <span class="radio-icon material-symbols-outlined text-[22px] text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+
+          <!-- Row 6: Redaksi HIPMMAST -->
+          <button type="button" role="radio" aria-checked="false" class="author-radio-row min-h-[64px] w-full px-gutter-base py-gutter-sm bg-surface hover:bg-lavender-surface flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-on-surface to-deep-indigo text-on-primary flex items-center justify-center shrink-0">
+                <span data-design-text-token="label-lg" class="font-headline text-label-lg">RH</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">Redaksi HIPMMAST</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted truncate">Tim Redaksi · Cab. Unpatti</span>
+              </div>
+            </div>
+            <span class="radio-icon material-symbols-outlined text-[22px] text-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+
+        </div>
+
+        <!-- Muted helper note -->
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-center text-pretty">
+          Namamu belum ada? Minta admin menambahkannya.
+        </p>
+
+        <!-- Primary full-width button "Pilih" -->
+        <a href="../ruang-penulis-tulisanku-ada/RuangPenulisTulisankuAda.html" class="w-full h-12 rounded-full bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center hover:bg-deep-indigo transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <span data-design-text-token="label-lg">Pilih</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const rows = document.querySelectorAll('.author-radio-row');
+      rows.forEach((row) => {
+        row.addEventListener('click', () => {
+          rows.forEach((r) => {
+            r.setAttribute('aria-checked', 'false');
+            r.classList.remove('bg-indigo-tint');
+            r.classList.add('bg-surface', 'hover:bg-lavender-surface');
+            const icon = r.querySelector('.radio-icon');
+            if (icon) {
+              icon.textContent = 'radio_button_unchecked';
+              icon.style.fontVariationSettings = "'FILL' 0";
+              icon.classList.remove('text-primary');
+              icon.classList.add('text-outline');
+            }
+          });
+          row.setAttribute('aria-checked', 'true');
+          row.classList.remove('bg-surface', 'hover:bg-lavender-surface');
+          row.classList.add('bg-indigo-tint');
+          const icon = row.querySelector('.radio-icon');
+          if (icon) {
+            icon.textContent = 'radio_button_checked';
+            icon.style.fontVariationSettings = "'FILL' 1";
+            icon.classList.remove('text-outline');
+            icon.classList.add('text-primary');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

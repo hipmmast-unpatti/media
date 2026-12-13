@@ -1,0 +1,549 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HIPMMAST Media — Profil Penulis</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-indigo': '#2A1570',
+        'primary': '#4535C7',
+        'on-primary': '#FFFFFF',
+        'indigo-tint': '#ECE9FB',
+        'on-indigo-tint': '#2A1570',
+        'lavender-surface': '#F4F2FB',
+        'surface': '#FFFFFF',
+        'on-surface': '#17123D',
+        'on-surface-muted': '#5E5A7A',
+        'outline': '#E2DFF0',
+        'warm-gold': '#F5B63B',
+        'cat-berita': '#ECE9FB',
+        'on-cat-berita': '#2A1570',
+        'cat-kampus': '#DDF4F0',
+        'on-cat-kampus': '#0B4F47',
+        'cat-budaya': '#FFE8DC',
+        'on-cat-budaya': '#7A2E0B',
+        'cat-beasiswa': '#E2F5DF',
+        'on-cat-beasiswa': '#1F5A1A',
+        'cat-opini': '#FBE4EE',
+        'on-cat-opini': '#7A1744',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-brand': ['16px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-brand': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile App Shell (390px) -->
+  <div class="w-full max-w-[390px] mx-auto bg-surface min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Sticky Header (64px): back arrow left, "Penulis" centered, bookmark ("Tersimpan") right -->
+    <header class="sticky top-0 z-30 h-16 bg-surface border-b border-outline px-page-margin grid grid-cols-[44px_1fr_44px] items-center gap-gutter-sm">
+      <a href="#kembali" aria-label="Kembali" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <span data-design-text-token="title-brand" class="font-headline text-title-brand text-on-surface text-center truncate">Penulis</span>
+
+      <a href="#tersimpan" aria-label="Artikel tersimpan" title="Artikel tersimpan" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface justify-self-end">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-section pb-gutter-xl">
+
+      <!-- 2. Profile Hero (Banner 136px + Overlapping 96px Initials Avatar + Identity + Bio) -->
+      <section aria-label="Profil penulis" class="flex flex-col">
+        <!-- Banner 136px tall with smooth #2A1570 -> #4535C7 gradient and low-contrast decorative circles -->
+        <div class="relative w-full h-[136px] bg-gradient-to-br from-deep-indigo to-primary overflow-hidden">
+          <div class="absolute -top-10 -left-8 w-40 h-40 rounded-full bg-on-primary/5" aria-hidden="true"></div>
+          <div class="absolute -bottom-14 left-24 w-48 h-48 rounded-full bg-on-primary/5" aria-hidden="true"></div>
+          <div class="absolute -top-8 right-12 w-32 h-32 rounded-full bg-on-primary/5" aria-hidden="true"></div>
+
+          <!-- Top-right 44px translucent white circular share button (16px from top & right) -->
+          <button type="button" aria-label="Bagikan profil" class="absolute top-4 right-4 z-10 inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface/20 backdrop-blur-md text-on-primary hover:bg-surface/30 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+          </button>
+        </div>
+
+        <!-- Profile Identity Block (16px page margins, 12px gap between avatar and name) -->
+        <div class="px-page-margin flex flex-col gap-gutter-md">
+          <!-- 96px Avatar overlapping banner bottom edge by half (-mt-12) with 4px white ring -->
+          <div data-component-id="avatar-initials-hero" data-component-type="avatar-initials" data-component-variant="hero" aria-label="Redaksi HIPMMAST" class="-mt-12 relative z-10 w-24 h-24 rounded-full bg-gradient-to-br from-deep-indigo to-primary ring-4 ring-surface flex items-center justify-center shrink-0">
+            <span class="font-headline font-bold text-on-primary tracking-tight" style="font-size: 28px; line-height: 32px;">RH</span>
+          </div>
+
+          <!-- Name + Status Chips + Bio -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Redaksi HIPMMAST</h1>
+
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <span class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-indigo-tint text-on-indigo-tint font-label text-label-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">work</span>
+                <span data-design-text-token="label-md">Tim Redaksi</span>
+              </span>
+              <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-surface border border-outline text-on-surface-muted font-label text-label-md">
+                <span data-design-text-token="label-md">Cab. Unpatti Ambon</span>
+              </span>
+            </div>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty pt-gutter-xs line-clamp-4">
+              Tim editorial resmi HIPMMAST Cab. Unpatti Ambon yang meliput agenda organisasi, isu kampus, dan kabar anggota.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Stat Tiles -->
+      <section aria-label="Statistik penulis" class="px-page-margin">
+        <div class="grid grid-cols-3 gap-gutter-sm items-stretch">
+          <div class="h-[80px] bg-lavender-surface rounded-lg p-gutter-md flex flex-col justify-between items-start">
+            <span class="font-headline font-bold text-on-surface tabular-nums whitespace-nowrap" style="font-size: 18px; line-height: 22px;">24</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Artikel</span>
+          </div>
+          <div class="h-[80px] bg-lavender-surface rounded-lg p-gutter-md flex flex-col justify-between items-start">
+            <span class="font-headline font-bold text-on-surface tabular-nums whitespace-nowrap" style="font-size: 18px; line-height: 22px;">3</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Kategori</span>
+          </div>
+          <div class="h-[80px] bg-lavender-surface rounded-lg p-gutter-md flex flex-col justify-between items-start min-w-0">
+            <span class="font-headline font-bold text-on-surface tabular-nums whitespace-nowrap" style="font-size: 18px; line-height: 22px; letter-spacing: -0.03em;">13 Des 2026</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tracking-tight">Terakhir menulis</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Section "Kontak" -->
+      <section aria-labelledby="kontak-heading" class="px-page-margin flex flex-col gap-gutter-md">
+        <h2 id="kontak-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Kontak</h2>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="#instagram-hipmmast" class="min-h-[56px] py-gutter-sm w-full bg-surface border border-outline rounded-lg px-gutter-base flex items-center justify-between gap-gutter-md hover:bg-lavender-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-9 h-9 rounded-full bg-indigo-tint text-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted leading-tight">Instagram</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">@hipmmast.unpatti</span>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1 font-label text-label-lg text-primary shrink-0">
+              <span>Buka</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">north_east</span>
+            </span>
+          </a>
+
+          <a href="#tiktok-hipmmast" class="min-h-[56px] py-gutter-sm w-full bg-surface border border-outline rounded-lg px-gutter-base flex items-center justify-between gap-gutter-md hover:bg-lavender-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-9 h-9 rounded-full bg-indigo-tint text-primary flex items-center justify-center shrink-0" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19.59 6.69A4.83 4.83 0 0 1 16.5 3.1V3H13V15.4A2.9 2.9 0 1 1 10.1 12.5C10.38 12.5 10.65 12.54 10.9 12.62V9.04A6.4 6.4 0 1 0 16.5 15.4V9.09A8.26 8.26 0 0 0 21 10.45V7.02A4.8 4.8 0 0 1 19.59 6.69Z"></path>
+                </svg>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted leading-tight">TikTok</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">@hipmmast.unpatti</span>
+              </div>
+            </div>
+            <span class="inline-flex items-center gap-1 font-label text-label-lg text-primary shrink-0">
+              <span>Buka</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">north_east</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 5. Section "Menulis di" -->
+      <section aria-labelledby="menulis-di-heading" class="px-page-margin flex flex-col gap-gutter-md">
+        <h2 id="menulis-di-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Menulis di</h2>
+
+        <div class="flex items-center gap-gutter-sm flex-wrap">
+          <a href="#kategori-berita" data-component-id="chip-category-berita" data-component-type="chip" data-component-variant="category-berita" class="inline-flex items-center min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-cat-berita text-on-cat-berita font-label text-label-md hover:opacity-90 transition-opacity duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span data-design-text-token="label-md">Berita</span>
+          </a>
+          <a href="#kategori-kampus" data-component-id="chip-category-kampus" data-component-type="chip" data-component-variant="category-kampus" class="inline-flex items-center min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-cat-kampus text-on-cat-kampus font-label text-label-md hover:opacity-90 transition-opacity duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span data-design-text-token="label-md">Kampus</span>
+          </a>
+          <a href="#kategori-opini" data-component-id="chip-category-opini" data-component-type="chip" data-component-variant="category-opini" class="inline-flex items-center min-h-[44px] px-gutter-md py-gutter-xs rounded-full bg-cat-opini text-on-cat-opini font-label text-label-md hover:opacity-90 transition-opacity duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span data-design-text-token="label-md">Opini</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 6. Section "Tulisan unggulan" (Sorotan-style horizontal snap carousel of 3 cards, 320x400, 24px radius, 1px outline) -->
+      <section aria-labelledby="tulisan-unggulan-heading" class="flex flex-col gap-gutter-md">
+        <div class="px-page-margin">
+          <h2 id="tulisan-unggulan-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Tulisan unggulan</h2>
+        </div>
+
+        <div class="flex gap-gutter-md overflow-x-auto snap-x snap-mandatory px-page-margin no-scrollbar" role="region" aria-label="Tulisan unggulan Rina">
+          <!-- Featured Card 1 -->
+          <article class="relative w-[320px] h-[400px] shrink-0 snap-start rounded-xl border border-outline overflow-hidden bg-deep-indigo">
+            <a href="../detail-artikel-clean/DetailArtikel.html" class="block w-full h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAuxrHBbFBXhjsZlbMg_K--5SMQ48dHTKXRsubXeJd5TOqKOFgSpE3jGbIZjIvEjefejm4LRYCnNdMKCCHqeheOnNtXfGuWOsU3CKjfInxBQQo4ldPzqel3G3GArHrk3KvnAApfjKHlUqCIMBFGKTTOX0gArAZHuWX0iirTxRYAWbwqJjZQtmeMW1W_JSI5XAIbvQ-tHnPavFl8G_FG-L4OkVOG0diKi7_7upmGV65QP0BR82J4x_sS3zjCGQ" alt="Mahasiswa Unpatti Gelar Aksi Bersih Pantai di Teluk Ambon" class="absolute inset-0 w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-on-surface/90 via-on-surface/35 to-transparent" aria-hidden="true"></div>
+              <div class="relative z-10 h-full p-5 flex flex-col justify-between">
+                <div class="flex items-center gap-gutter-sm flex-wrap pr-12">
+                  <span class="inline-flex items-center px-gutter-md py-1 rounded-full bg-cat-kampus text-on-cat-kampus font-label text-label-md">Kampus</span>
+                  <span class="inline-flex items-center gap-1 px-gutter-md py-1 rounded-full bg-warm-gold text-on-surface font-label text-label-md font-semibold">
+                    <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span>Pilihan editor</span>
+                  </span>
+                </div>
+                <div class="flex flex-col gap-gutter-sm">
+                  <h3 class="font-headline text-headline-lg text-on-primary line-clamp-3">
+                    Mahasiswa Unpatti Gelar Aksi Bersih Pantai di Teluk Ambon
+                  </h3>
+                  <p class="font-label text-label-md text-on-primary/90 tabular-nums">
+                    13 Des 2026 · 5 menit baca
+                  </p>
+                </div>
+              </div>
+            </a>
+            <button type="button" data-variant="hero" aria-label="Simpan artikel: Mahasiswa Unpatti Gelar Aksi Bersih Pantai di Teluk Ambon" aria-pressed="false" class="bookmark-toggle absolute top-4 right-4 z-20 w-11 h-11 rounded-full bg-on-surface/45 backdrop-blur-sm flex items-center justify-center text-on-primary hover:bg-on-surface/65 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span>
+            </button>
+          </article>
+
+          <!-- Featured Card 2 -->
+          <article class="relative w-[320px] h-[400px] shrink-0 snap-start rounded-xl border border-outline overflow-hidden bg-deep-indigo">
+            <a href="#artikel-unggulan-2" class="block w-full h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD84ipz4DCiEE4R1k8sBa7REDRDD8DA99hHgxCcQ-4R6u82-zaOuAMt2PE5dcTaD2kMAW2MSc_QSbvijTXzXOPfM0u2F9Hd-Su38FpiXzwBu1NxiCNB7P8chUA2WrCXi72KuUHhmEzlU41VEDg3-g0WLxWORrAK-iTnYVULEoZ9VU8_ErO-KTzhaBpBz0D3IccVH0o8qns-Rv-ZdYkqqRA1qbMXPQ-FKVrBqqNRPNlQ9tdR8Kmtfdf42FE" alt="Sanggar Tifa Kampus Hidupkan Kembali Musik Tradisional Maluku" class="absolute inset-0 w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-on-surface/90 via-on-surface/35 to-transparent" aria-hidden="true"></div>
+              <div class="relative z-10 h-full p-5 flex flex-col justify-between">
+                <div class="flex items-center gap-gutter-sm flex-wrap pr-12">
+                  <span class="inline-flex items-center px-gutter-md py-1 rounded-full bg-cat-budaya text-on-cat-budaya font-label text-label-md">Budaya</span>
+                  <span class="inline-flex items-center gap-1 px-gutter-md py-1 rounded-full bg-warm-gold text-on-surface font-label text-label-md font-semibold">
+                    <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span>Pilihan editor</span>
+                  </span>
+                </div>
+                <div class="flex flex-col gap-gutter-sm">
+                  <h3 class="font-headline text-headline-lg text-on-primary line-clamp-3">
+                    Sanggar Tifa Kampus Hidupkan Kembali Musik Tradisional Maluku
+                  </h3>
+                  <p class="font-label text-label-md text-on-primary/90 tabular-nums">
+                    12 Des 2026 · 4 menit baca
+                  </p>
+                </div>
+              </div>
+            </a>
+            <button type="button" data-variant="hero" aria-label="Simpan artikel: Sanggar Tifa Kampus Hidupkan Kembali Musik Tradisional Maluku" aria-pressed="false" class="bookmark-toggle absolute top-4 right-4 z-20 w-11 h-11 rounded-full bg-on-surface/45 backdrop-blur-sm flex items-center justify-center text-on-primary hover:bg-on-surface/65 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span>
+            </button>
+          </article>
+
+          <!-- Featured Card 3 -->
+          <article class="relative w-[320px] h-[400px] shrink-0 snap-start rounded-xl border border-outline overflow-hidden bg-deep-indigo">
+            <a href="#artikel-unggulan-3" class="block w-full h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_GyHKPkS83ZFbWGC3LtS0dPqU3uXdjBGBghbhw7mNp5F7ESwWtkLod57-x6bBS-1Tf104hD9IWeK39eYwKBeb_cyjJ621FaLFeXHT8CRpPMpQ2lWYh6DZ76i--IPKeGuv9DiJLEV_7yBSL3nyAlzQWG8YG0YA3E3lPoqEucfGMRMzXIxv89koIkazkycUwLAg752FaTBSSYtjBQKeJRnA2DFGvgzWevjOzBB0WqWV52c8s6PnHEqTeNXO" alt="Makan Patita: Tradisi Kebersamaan Orang Maluku di Perantauan" class="absolute inset-0 w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-on-surface/90 via-on-surface/35 to-transparent" aria-hidden="true"></div>
+              <div class="relative z-10 h-full p-5 flex flex-col justify-between">
+                <div class="flex items-center gap-gutter-sm flex-wrap pr-12">
+                  <span class="inline-flex items-center px-gutter-md py-1 rounded-full bg-cat-budaya text-on-cat-budaya font-label text-label-md">Budaya</span>
+                  <span class="inline-flex items-center gap-1 px-gutter-md py-1 rounded-full bg-warm-gold text-on-surface font-label text-label-md font-semibold">
+                    <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                    <span>Pilihan editor</span>
+                  </span>
+                </div>
+                <div class="flex flex-col gap-gutter-sm">
+                  <h3 class="font-headline text-headline-lg text-on-primary line-clamp-3">
+                    Makan Patita: Tradisi Kebersamaan Orang Maluku di Perantauan
+                  </h3>
+                  <p class="font-label text-label-md text-on-primary/90 tabular-nums">
+                    8 Des 2026 · 6 menit baca
+                  </p>
+                </div>
+              </div>
+            </a>
+            <button type="button" data-variant="hero" aria-label="Simpan artikel: Makan Patita: Tradisi Kebersamaan Orang Maluku di Perantauan" aria-pressed="false" class="bookmark-toggle absolute top-4 right-4 z-20 w-11 h-11 rounded-full bg-on-surface/45 backdrop-blur-sm flex items-center justify-center text-on-primary hover:bg-on-surface/65 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- 7. Section "Semua tulisan" -> Title "Tulisan Redaksi" (5 compact cards with 1px separators) -->
+      <section aria-labelledby="tulisan-redaksi-heading" class="px-page-margin flex flex-col gap-gutter-md">
+        <h2 id="tulisan-redaksi-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Tulisan Redaksi</h2>
+
+        <div class="w-full bg-surface border border-outline rounded-lg divide-y divide-outline overflow-hidden">
+          <!-- Card 1 -->
+          <div class="p-gutter-base flex items-start gap-gutter-md hover:bg-lavender-surface/40 transition-colors duration-state-change">
+            <a href="#artikel-1" class="w-24 h-24 rounded-md overflow-hidden bg-lavender-surface shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD84ipz4DCiEE4R1k8sBa7REDRDD8DA99hHgxCcQ-4R6u82-zaOuAMt2PE5dcTaD2kMAW2MSc_QSbvijTXzXOPfM0u2F9Hd-Su38FpiXzwBu1NxiCNB7P8chUA2WrCXi72KuUHhmEzlU41VEDg3-g0WLxWORrAK-iTnYVULEoZ9VU8_ErO-KTzhaBpBz0D3IccVH0o8qns-Rv-ZdYkqqRA1qbMXPQ-FKVrBqqNRPNlQ9tdR8Kmtfdf42FE" alt="Sanggar Tifa Kampus" class="w-full h-full object-cover">
+            </a>
+            <div class="flex-1 min-w-0 flex flex-col justify-between min-h-[96px] gap-gutter-xs">
+              <a href="#artikel-1" class="flex flex-col items-start gap-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded-md">
+                <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-cat-budaya text-on-cat-budaya font-label text-label-md">
+                  <span data-design-text-token="label-md">Budaya</span>
+                </span>
+                <h3 data-design-text-token="title-brand" class="font-headline text-title-brand text-on-surface line-clamp-2 text-balance">Sanggar Tifa Kampus Hidupkan Kembali Musik Tradisional Maluku</h3>
+              </a>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">12 Des 2026 · 4 menit baca</span>
+                <button type="button" aria-label="Simpan artikel" aria-pressed="false" class="bookmark-toggle inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change ease-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="p-gutter-base flex items-start gap-gutter-md hover:bg-lavender-surface/40 transition-colors duration-state-change">
+            <a href="#artikel-2" class="w-24 h-24 rounded-md overflow-hidden bg-lavender-surface shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_GyHKPkS83ZFbWGC3LtS0dPqU3uXdjBGBghbhw7mNp5F7ESwWtkLod57-x6bBS-1Tf104hD9IWeK39eYwKBeb_cyjJ621FaLFeXHT8CRpPMpQ2lWYh6DZ76i--IPKeGuv9DiJLEV_7yBSL3nyAlzQWG8YG0YA3E3lPoqEucfGMRMzXIxv89koIkazkycUwLAg752FaTBSSYtjBQKeJRnA2DFGvgzWevjOzBB0WqWV52c8s6PnHEqTeNXO" alt="Tradisi Makan Patita" class="w-full h-full object-cover">
+            </a>
+            <div class="flex-1 min-w-0 flex flex-col justify-between min-h-[96px] gap-gutter-xs">
+              <a href="#artikel-2" class="flex flex-col items-start gap-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded-md">
+                <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-cat-budaya text-on-cat-budaya font-label text-label-md">
+                  <span data-design-text-token="label-md">Budaya</span>
+                </span>
+                <h3 data-design-text-token="title-brand" class="font-headline text-title-brand text-on-surface line-clamp-2 text-balance">Makan Patita: Tradisi Kebersamaan Orang Maluku di Perantauan</h3>
+              </a>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">8 Des 2026 · 6 menit baca</span>
+                <button type="button" aria-label="Simpan artikel" aria-pressed="false" class="bookmark-toggle inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change ease-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="p-gutter-base flex items-start gap-gutter-md hover:bg-lavender-surface/40 transition-colors duration-state-change">
+            <a href="#artikel-3" class="w-24 h-24 rounded-md overflow-hidden bg-lavender-surface shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBuQOeb_FzIu45YKzzkr4OM37wvgUACwwhoyb1RCf3yGMCasiHPxaaZMZ4prN_XK2GUmBLT4CGpPyMLaPCjoYgFTV1Wgw-mIPkoLHBS_MmfmKxrOe4Gf0Oz3FwuxVFpA9nTb7BcFVr5xs5RMYnQuNO7x9MjLjess9WgPIcCBo__odr366ABrcEutoRazVBjZHFbgiHVsA25UKFsdHnO0lQ5J0w_lKOa-kyoRvO1qogrgAkNzKnyO4KAH_dbZQ" alt="Forum literasi mahasiswa Unpatti" class="w-full h-full object-cover">
+            </a>
+            <div class="flex-1 min-w-0 flex flex-col justify-between min-h-[96px] gap-gutter-xs">
+              <a href="#artikel-3" class="flex flex-col items-start gap-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded-md">
+                <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-cat-kampus text-on-cat-kampus font-label text-label-md">
+                  <span data-design-text-token="label-md">Kampus</span>
+                </span>
+                <h3 data-design-text-token="title-brand" class="font-headline text-title-brand text-on-surface line-clamp-2 text-balance">Ruang Baca Terbuka: Inisiatif Mahasiswa Lintas Fakultas</h3>
+              </a>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">3 Des 2026 · 4 menit baca</span>
+                <button type="button" aria-label="Simpan artikel" aria-pressed="false" class="bookmark-toggle inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change ease-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="p-gutter-base flex items-start gap-gutter-md hover:bg-lavender-surface/40 transition-colors duration-state-change">
+            <a href="#artikel-4" class="w-24 h-24 rounded-md overflow-hidden bg-lavender-surface shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCNDJwSlhER--5mzMYxk82nO4cDNhg7jnNJShBzikYti0RR0Y3O3NvuIILwSK4eJ4VJYRoFfhs0FhdHoPdfQMos7xz0tlNfIlg58WAoodcYCde0-J8opTffKB-ZeR95NXcoech8AYiy-WSupWMa_1JuuR3y9wDEa42Hc0moJjontlu4ZZyv2RfxiisbVGiSDzRNDGgUgRBUg5-ywh3e0BoQrj6GTcyi7J9xm-tHlFVYAyKJiU1GYB_bBU8d3bBHHA" alt="Komunitas mahasiswa perantau" class="w-full h-full object-cover">
+            </a>
+            <div class="flex-1 min-w-0 flex flex-col justify-between min-h-[96px] gap-gutter-xs">
+              <a href="#artikel-4" class="flex flex-col items-start gap-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded-md">
+                <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-cat-kampus text-on-cat-kampus font-label text-label-md">
+                  <span data-design-text-token="label-md">Kampus</span>
+                </span>
+                <h3 data-design-text-token="title-brand" class="font-headline text-title-brand text-on-surface line-clamp-2 text-balance">Catatan Minggu Pertama Mahasiswa Baru di Poka</h3>
+              </a>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">27 Nov 2026 · 3 menit baca</span>
+                <button type="button" aria-label="Simpan artikel" aria-pressed="false" class="bookmark-toggle inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change ease-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="p-gutter-base flex items-start gap-gutter-md hover:bg-lavender-surface/40 transition-colors duration-state-change">
+            <a href="#artikel-5" class="w-24 h-24 rounded-md overflow-hidden bg-lavender-surface shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCobwpgzg60hqyPGJj9-TgfAH_mayTUYU8rwBv9GNEb4XzLEkurD_egklCoAMHwtMu4C06iG4Zrxr-2Oq-PK1QaBwhRZFanQOWNsNm9TVDbqidVt6DfHDCyuXknkdJqmaFRW6DVNwaTlnMtKdqAT3l4SXjkOkVKfBIcvyJa5SYu2x9QC0khrbBXcHkHs8U88kPGr0WumxyVcZANJYOFuyX-hdVp_gPRrQhwkKFE9xMTkkgUMDFw_lTIg_mxOQ" alt="Belajar bersama di kampus" class="w-full h-full object-cover">
+            </a>
+            <div class="flex-1 min-w-0 flex flex-col justify-between min-h-[96px] gap-gutter-xs">
+              <a href="#artikel-5" class="flex flex-col items-start gap-gutter-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded-md">
+                <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-cat-kampus text-on-cat-kampus font-label text-label-md">
+                  <span data-design-text-token="label-md">Kampus</span>
+                </span>
+                <h3 data-design-text-token="title-brand" class="font-headline text-title-brand text-on-surface line-clamp-2 text-balance">Bertahan di Semester Akhir Tanpa Burnout</h3>
+              </a>
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">20 Nov 2026 · 6 menit baca</span>
+                <button type="button" aria-label="Simpan artikel" aria-pressed="false" class="bookmark-toggle inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change ease-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Pagination ("Sebelumnya" disabled | 1 2 3 | "Berikutnya") -->
+      <section aria-label="Navigasi halaman tulisan" class="px-page-margin">
+        <nav data-component-id="pagination-three-pages" data-component-type="pagination" data-component-variant="three-pages" aria-label="Halaman tulisan" class="w-full flex items-center gap-gutter-sm">
+          <button type="button" disabled class="flex-1 min-w-0 inline-flex items-center justify-center h-11 px-[14px] rounded-full bg-surface text-on-surface-muted border border-outline font-label text-label-lg cursor-not-allowed whitespace-nowrap">
+            <span data-design-text-token="label-lg">Sebelumnya</span>
+          </button>
+
+          <div class="w-[140px] shrink-0 flex items-center gap-gutter-xs">
+            <button type="button" aria-current="page" class="w-11 h-11 shrink-0 rounded-full bg-primary text-on-primary font-label text-label-lg tabular-nums inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+              <span data-design-text-token="label-lg">1</span>
+            </button>
+            <a href="#halaman-2" class="w-11 h-11 shrink-0 rounded-full bg-surface text-on-surface border border-outline font-label text-label-lg tabular-nums inline-flex items-center justify-center hover:bg-lavender-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+              <span data-design-text-token="label-lg">2</span>
+            </a>
+            <a href="#halaman-3" class="w-11 h-11 shrink-0 rounded-full bg-surface text-on-surface border border-outline font-label text-label-lg tabular-nums inline-flex items-center justify-center hover:bg-lavender-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+              <span data-design-text-token="label-lg">3</span>
+            </a>
+          </div>
+
+          <a href="#halaman-2" class="flex-1 min-w-0 inline-flex items-center justify-center h-11 px-[14px] rounded-full bg-surface text-on-surface border border-outline font-label text-label-lg hover:bg-lavender-surface transition-colors duration-state-change ease-state-change whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span data-design-text-token="label-lg">Berikutnya</span>
+          </a>
+        </nav>
+      </section>
+
+    </main>
+
+    <!-- 6. Standard Footer on lavender #F4F2FB -->
+    <footer class="bg-lavender-surface py-gutter-xl px-page-margin flex flex-col items-center justify-center gap-gutter-base text-center">
+      <div class="flex flex-col items-center gap-gutter-sm">
+        <div class="w-11 h-11 rounded-full bg-deep-indigo border-2 border-deep-indigo flex items-center justify-center" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 6.5C10.5 5.4 8.2 5 6 5C4.8 5 3.7 5.2 3 5.5V18.5C3.7 18.2 4.8 18 6 18C8.2 18 10.5 18.4 12 19.5M12 6.5C13.5 5.4 15.8 5 18 5C19.2 5 20.3 5.2 21 5.5V18.5C20.3 18.2 19.2 18 18 18C15.8 18 13.5 18.4 12 19.5M12 6.5V19.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col items-center">
+          <span data-design-text-token="title-brand" class="font-title text-title-brand text-deep-indigo">HIPMMAST</span>
+          <span data-design-text-token="body-brand" class="font-body text-body-brand text-on-surface-muted">Cab. Unpatti Ambon</span>
+        </div>
+      </div>
+
+      <nav aria-label="Tautan penulis" class="flex items-center justify-center gap-gutter-sm">
+        <a href="../untuk-penulis/UntukPenulis.html" class="inline-flex items-center min-h-[44px] px-gutter-xs font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded-sm">Untuk penulis</a>
+        <span class="text-on-surface-muted/60 select-none" aria-hidden="true">·</span>
+        <a href="../panduan-penulis/PanduanPenulis.html" class="inline-flex items-center min-h-[44px] px-gutter-xs font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded-sm">Panduan penulis</a>
+      </nav>
+
+      <div class="flex items-center justify-center gap-gutter-md">
+        <a href="#facebook" aria-label="Facebook HIPMMAST" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-deep-indigo hover:bg-indigo-tint transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.174 2.097 15.943 2 14.643 2C11.928 2 10 3.657 10 6.7V9.5H7V13.5H10V22H14V13.5Z"></path>
+          </svg>
+        </a>
+        <a href="#tiktok" aria-label="TikTok HIPMMAST" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-deep-indigo hover:bg-indigo-tint transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.59 6.69A4.83 4.83 0 0 1 16.5 3.1V3H13V15.4A2.9 2.9 0 1 1 10.1 12.5C10.38 12.5 10.65 12.54 10.9 12.62V9.04A6.4 6.4 0 1 0 16.5 15.4V9.09A8.26 8.26 0 0 0 21 10.45V7.02A4.8 4.8 0 0 1 19.59 6.69Z"></path>
+          </svg>
+        </a>
+        <a href="#instagram" aria-label="Instagram HIPMMAST" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-deep-indigo hover:bg-indigo-tint transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.bookmark-toggle').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const pressed = btn.getAttribute('aria-pressed') === 'true';
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (pressed) {
+            btn.setAttribute('aria-pressed', 'false');
+            icon.style.fontVariationSettings = "'FILL' 0";
+            btn.classList.remove('bg-indigo-tint', 'border-indigo-tint', 'text-primary');
+            btn.classList.add('bg-surface', 'border-outline', 'text-on-surface');
+          } else {
+            btn.setAttribute('aria-pressed', 'true');
+            icon.style.fontVariationSettings = "'FILL' 1";
+            btn.classList.remove('bg-surface', 'border-outline', 'text-on-surface');
+            btn.classList.add('bg-indigo-tint', 'border-indigo-tint', 'text-primary');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,535 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HIPMMAST Media — Ruang Penulis (Mulai)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-indigo': '#2A1570',
+        'primary': '#4535C7',
+        'on-primary': '#FFFFFF',
+        'indigo-tint': '#ECE9FB',
+        'on-indigo-tint': '#2A1570',
+        'lavender-surface': '#F4F2FB',
+        'surface': '#FFFFFF',
+        'on-surface': '#17123D',
+        'on-surface-muted': '#5E5A7A',
+        'outline': '#E2DFF0',
+        'warm-gold': '#F5B63B',
+        'cat-berita': '#ECE9FB',
+        'on-cat-berita': '#2A1570',
+        'cat-kampus': '#DDF4F0',
+        'on-cat-kampus': '#0B4F47',
+        'cat-budaya': '#FFE8DC',
+        'on-cat-budaya': '#7A2E0B',
+        'cat-beasiswa': '#E2F5DF',
+        'on-cat-beasiswa': '#1F5A1A',
+        'cat-opini': '#FBE4EE',
+        'on-cat-opini': '#7A1744',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-brand': ['16px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-brand': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile App Shell (390px) -->
+  <div class="w-full max-w-[390px] mx-auto bg-surface min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Sticky Header (64px): back arrow (44px), "Ruang penulis" center, 40px person-icon ("Artikel tersimpan") right -->
+    <header class="sticky top-0 z-30 h-16 bg-surface border-b border-outline px-page-margin grid grid-cols-[44px_1fr_44px] items-center gap-gutter-sm">
+      <a href="../beranda/Beranda.html" aria-label="Kembali" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <span data-design-text-token="title-brand" class="font-headline text-title-brand text-on-surface text-center truncate">Ruang penulis</span>
+
+      <a href="../beranda-tersimpan/BerandaTersimpan.html" aria-label="Artikel tersimpan" title="Artikel tersimpan" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface justify-self-end">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col pt-gutter-base pb-gutter-xl">
+
+      <!-- 2. Hero Card (16px side margins, 24px radius, gradient #2A1570 to #4535C7, soft circles + vector sparkles, no photos) -->
+      <section aria-label="Sambutan ruang penulis" class="px-page-margin">
+        <div class="relative w-full bg-gradient-to-br from-deep-indigo to-primary rounded-xl overflow-hidden p-gutter-lg flex flex-col items-start gap-gutter-base">
+          <!-- Large soft translucent circles -->
+          <div class="absolute -top-12 -right-10 w-44 h-44 rounded-full bg-on-primary/10 pointer-events-none" aria-hidden="true"></div>
+          <div class="absolute top-20 -left-14 w-36 h-36 rounded-full bg-on-primary/5 pointer-events-none" aria-hidden="true"></div>
+          <div class="absolute -bottom-16 right-6 w-48 h-48 rounded-full bg-on-primary/5 pointer-events-none" aria-hidden="true"></div>
+
+          <!-- Simple vector sparkle shapes -->
+          <svg width="84" height="64" viewBox="0 0 84 64" fill="none" aria-hidden="true" class="absolute top-4 right-4 text-on-primary/25 pointer-events-none">
+            <path d="M58 6L60.8 14.2L69 17L60.8 19.8L58 28L55.2 19.8L47 17L55.2 14.2L58 6Z" fill="currentColor"></path>
+            <path d="M32 22L33.6 26.4L38 28L33.6 29.6L32 34L30.4 29.6L26 28L30.4 26.4L32 22Z" fill="currentColor"></path>
+            <circle cx="72" cy="40" r="3" fill="currentColor"></circle>
+          </svg>
+
+          <!-- Small pill "Ruang penulis" -->
+          <span class="relative z-10 inline-flex items-center px-gutter-md py-gutter-xs rounded-full text-on-primary font-label text-label-md" style="background-color: rgba(255, 255, 255, 0.16);">
+            <span data-design-text-token="label-md">Ruang penulis</span>
+          </span>
+
+          <!-- Headline + Sentence -->
+          <div class="relative z-10 flex flex-col gap-gutter-sm">
+            <h1 class="font-headline font-bold text-on-primary text-balance" style="font-size: 30px; line-height: 36px; letter-spacing: -0.3px;">
+              Hai, penulis! 👋
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-primary/90 text-pretty">
+              Ceritamu layak dibaca. Yuk mulai dari satu paragraf.
+            </p>
+          </div>
+
+          <!-- Full-width 56px white pill button + guide text link -->
+          <div class="relative z-10 w-full flex flex-col items-center gap-gutter-sm pt-gutter-xs">
+            <a href="#editor" class="w-full h-14 px-gutter-lg rounded-full bg-surface text-deep-indigo font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-indigo-tint transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary focus-visible:ring-offset-2 focus-visible:ring-offset-deep-indigo">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit</span>
+              <span data-design-text-token="label-lg">Mulai menulis</span>
+            </a>
+
+            <a href="../panduan-penulis/PanduanPenulis.html" class="inline-flex items-center min-h-[44px] px-gutter-sm font-body text-body-md underline underline-offset-2 hover:text-on-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary rounded-sm" style="color: rgba(255, 255, 255, 0.85);">
+              <span data-design-text-token="body-md">Pertama kali? Lihat panduan singkat</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Segmented Control (sticky under header, 12px below hero when not stuck) -->
+      <div class="sticky top-16 z-20 bg-surface mt-gutter-md px-page-margin py-gutter-sm">
+        <nav aria-label="Tab ruang penulis" class="w-full h-12 p-1 rounded-full bg-lavender-surface grid grid-cols-3 items-center gap-1">
+          <button type="button" aria-current="page" class="h-10 rounded-full bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-lavender-surface">
+            <span data-design-text-token="label-lg">Mulai</span>
+          </button>
+          <a href="#tulisanku" class="h-10 rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-lavender-surface">
+            <span data-design-text-token="label-lg">Tulisanku</span>
+          </a>
+          <a href="#ide" class="h-10 rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-lavender-surface">
+            <span data-design-text-token="label-lg">Ide</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Content Sections -->
+      <div class="flex flex-col gap-section pt-gutter-md">
+
+        <!-- 4. Section "Perjalanan pertamamu": 24px radius card, 64px progress ring (40%, 2/5) + 5 checklist rows -->
+        <section aria-labelledby="perjalanan-heading" class="px-page-margin flex flex-col gap-gutter-md">
+          <h2 id="perjalanan-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Perjalanan pertamamu
+          </h2>
+
+          <div class="w-full bg-surface border border-outline rounded-xl p-gutter-base flex flex-col gap-gutter-base">
+            <!-- Top Row: 64px circular progress ring + title & muted line -->
+            <div class="flex items-center gap-gutter-base">
+              <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
+                  <circle cx="32" cy="32" r="26" fill="none" stroke="#ECE9FB" stroke-width="6"></circle>
+                  <circle id="progress-ring-arc" cx="32" cy="32" r="26" fill="none" stroke="#4535C7" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="98.02"></circle>
+                </svg>
+                <span id="progress-ring-label" class="absolute font-headline font-bold text-title-brand text-on-surface tabular-nums">2/5</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h3 id="progress-title" class="font-headline font-bold text-on-surface text-balance" style="font-size: 18px; line-height: 24px; letter-spacing: -0.2px;">
+                  Lanjut, tinggal 3 langkah lagi
+                </h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+                  Progresmu tersimpan di perangkat ini.
+                </p>
+              </div>
+            </div>
+
+            <!-- 5 Checklist Rows (56px min height, 44px checkbox tap area, 1px separators) -->
+            <div class="divide-y divide-outline border-t border-outline -mx-gutter-base">
+              <!-- Row 1 (CHECKED) -->
+              <div class="min-h-[56px] px-gutter-base py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <button type="button" role="checkbox" aria-checked="true" aria-label="Buat akun GitHub" class="journey-check w-11 h-11 -ml-2 flex items-center justify-center shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span class="material-symbols-outlined text-[24px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                  </button>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-lg" class="journey-title font-label text-label-lg text-on-surface-muted">Buat akun GitHub</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Gratis, cuma 2 menit.</span>
+                  </div>
+                </div>
+                <a href="https://github.com/signup" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 min-h-[44px] px-gutter-xs font-label text-label-md text-primary hover:underline shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+                  <span>Buat akun</span>
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+
+              <!-- Row 2 (CHECKED) -->
+              <div class="min-h-[56px] px-gutter-base py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <button type="button" role="checkbox" aria-checked="true" aria-label="Masuk ke editor" class="journey-check w-11 h-11 -ml-2 flex items-center justify-center shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span class="material-symbols-outlined text-[24px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                  </button>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-lg" class="journey-title font-label text-label-lg text-on-surface-muted">Masuk ke editor</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Pakai akun GitHub-mu.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 3 -->
+              <div class="min-h-[56px] px-gutter-base py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <button type="button" role="checkbox" aria-checked="false" aria-label="Pilih ide" class="journey-check w-11 h-11 -ml-2 flex items-center justify-center shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span class="material-symbols-outlined text-[24px] text-outline" aria-hidden="true">radio_button_unchecked</span>
+                  </button>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-lg" class="journey-title font-label text-label-lg text-on-surface">Pilih ide</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Bingung? Cek tab Ide.</span>
+                  </div>
+                </div>
+                <a href="#ide" class="inline-flex items-center min-h-[44px] px-gutter-xs font-label text-label-md text-primary hover:underline shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+                  <span>Lihat ide</span>
+                </a>
+              </div>
+
+              <!-- Row 4 -->
+              <div class="min-h-[56px] px-gutter-base py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <button type="button" role="checkbox" aria-checked="false" aria-label="Tulis draf pertamamu" class="journey-check w-11 h-11 -ml-2 flex items-center justify-center shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span class="material-symbols-outlined text-[24px] text-outline" aria-hidden="true">radio_button_unchecked</span>
+                  </button>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-lg" class="journey-title font-label text-label-lg text-on-surface">Tulis draf pertamamu</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Boleh singkat dulu.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Row 5 -->
+              <div class="min-h-[56px] px-gutter-base py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <button type="button" role="checkbox" aria-checked="false" aria-label="Kirim untuk ditinjau" class="journey-check w-11 h-11 -ml-2 flex items-center justify-center shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span class="material-symbols-outlined text-[24px] text-outline" aria-hidden="true">radio_button_unchecked</span>
+                  </button>
+                  <div class="flex flex-col min-w-0">
+                    <span data-design-text-token="label-lg" class="journey-title font-label text-label-lg text-on-surface">Kirim untuk ditinjau</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Tinggal tunggu admin.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Section "Kerangka tulisan": 3 chips, lavender preview box, 48px outlined copy button -->
+        <section aria-labelledby="kerangka-heading" class="px-page-margin flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="kerangka-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              Kerangka tulisan
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+              Biar nggak mulai dari halaman kosong.
+            </p>
+          </div>
+
+          <!-- 3 Chips: Berita, Opini (ACTIVE), Cerita kampus -->
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Pilih jenis kerangka">
+            <button type="button" role="tab" aria-selected="false" data-template-key="berita" class="template-chip inline-flex items-center h-9 px-gutter-base rounded-full bg-surface border border-outline text-on-surface font-label text-label-md hover:bg-lavender-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-md">Berita</span>
+            </button>
+            <button type="button" role="tab" aria-selected="true" data-template-key="opini" class="template-chip inline-flex items-center h-9 px-gutter-base rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-md">Opini</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-template-key="cerita" class="template-chip inline-flex items-center h-9 px-gutter-base rounded-full bg-surface border border-outline text-on-surface font-label text-label-md hover:bg-lavender-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span data-design-text-token="label-md">Cerita kampus</span>
+            </button>
+          </div>
+
+          <!-- Lavender preview box (16px radius, 16px padding) -->
+          <div id="template-preview" class="w-full bg-lavender-surface rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-indigo">## Pembuka</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Ceritakan intinya dalam 2 kalimat.</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-indigo">## Latar belakang</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Kenapa ini penting buat mahasiswa?</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-indigo">## Pendapatku</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Tulis 2 sampai 3 alasan.</p>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-indigo">## Penutup</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Apa yang kamu harapkan dari pembaca?</p>
+            </div>
+          </div>
+
+          <!-- Full-width 48px outlined pill button + helper line -->
+          <div class="flex flex-col gap-gutter-sm">
+            <button id="copy-template-btn" type="button" class="w-full h-12 px-gutter-lg rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-lavender-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+              <span data-design-text-token="label-lg">Salin kerangka</span>
+            </button>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+              Tempel di kolom isi editor. Tanda ## membuat subjudul.
+            </p>
+          </div>
+        </section>
+
+        <!-- 6. Section "Butuh bantuan?": lavender surface card -->
+        <section aria-labelledby="bantuan-heading" class="px-page-margin">
+          <div class="w-full bg-lavender-surface rounded-xl p-gutter-base flex flex-col items-start gap-gutter-xs">
+            <h2 id="bantuan-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              Admin dekat kok
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+              Tanya langsung kapan saja, atau baca panduan lengkap.
+            </p>
+            <a href="../panduan-penulis/PanduanPenulis.html" class="inline-flex items-center gap-1 min-h-[44px] font-label text-label-lg text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+              <span data-design-text-token="label-lg">Panduan penulis</span>
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- 7. Lavender Footer (with extra bottom padding for sticky floating bar) -->
+    <footer class="bg-lavender-surface pt-gutter-xl pb-28 px-page-margin flex flex-col items-center justify-center gap-gutter-base text-center">
+      <div class="flex flex-col items-center gap-gutter-sm">
+        <div class="w-11 h-11 rounded-full bg-deep-indigo border-2 border-deep-indigo flex items-center justify-center" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 6.5C10.5 5.4 8.2 5 6 5C4.8 5 3.7 5.2 3 5.5V18.5C3.7 18.2 4.8 18 6 18C8.2 18 10.5 18.4 12 19.5M12 6.5C13.5 5.4 15.8 5 18 5C19.2 5 20.3 5.2 21 5.5V18.5C20.3 18.2 19.2 18 18 18C15.8 18 13.5 18.4 12 19.5M12 6.5V19.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col items-center">
+          <span data-design-text-token="title-brand" class="font-title text-title-brand text-deep-indigo">HIPMMAST</span>
+          <span data-design-text-token="body-brand" class="font-body text-body-brand text-on-surface-muted">Cab. Unpatti Ambon</span>
+        </div>
+      </div>
+
+      <nav aria-label="Tautan penulis" class="flex items-center justify-center gap-gutter-sm">
+        <a href="../untuk-penulis/UntukPenulis.html" class="inline-flex items-center min-h-[44px] px-gutter-xs font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded-sm">Untuk penulis</a>
+        <span class="text-on-surface-muted/60 select-none" aria-hidden="true">·</span>
+        <a href="../panduan-penulis/PanduanPenulis.html" class="inline-flex items-center min-h-[44px] px-gutter-xs font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded-sm">Panduan penulis</a>
+      </nav>
+
+      <div class="flex items-center justify-center gap-gutter-md">
+        <a href="#facebook" aria-label="Facebook HIPMMAST" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-deep-indigo hover:bg-indigo-tint transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.174 2.097 15.943 2 14.643 2C11.928 2 10 3.657 10 6.7V9.5H7V13.5H10V22H14V13.5Z"></path>
+          </svg>
+        </a>
+        <a href="#tiktok" aria-label="TikTok HIPMMAST" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-deep-indigo hover:bg-indigo-tint transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.59 6.69A4.83 4.83 0 0 1 16.5 3.1V3H13V15.4A2.9 2.9 0 1 1 10.1 12.5C10.38 12.5 10.65 12.54 10.9 12.62V9.04A6.4 6.4 0 1 0 16.5 15.4V9.09A8.26 8.26 0 0 0 21 10.45V7.02A4.8 4.8 0 0 1 19.59 6.69Z"></path>
+          </svg>
+        </a>
+        <a href="#instagram" aria-label="Instagram HIPMMAST" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-deep-indigo hover:bg-indigo-tint transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+      </div>
+    </footer>
+
+    <!-- 8. Sticky Floating Action Bar: white 92% with blur, 1px top outline, safe-area padding, 56px primary pill button -->
+    <div class="sticky bottom-0 z-30 w-full border-t border-outline backdrop-blur-md px-page-margin pt-gutter-md" style="background-color: rgba(255, 255, 255, 0.92); padding-bottom: max(16px, env(safe-area-inset-bottom));">
+      <a href="#editor" class="w-full h-14 px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-deep-indigo transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit</span>
+        <span data-design-text-token="label-lg">Mulai menulis</span>
+      </a>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // Interactive journey checklist + progress ring
+      const checks = document.querySelectorAll('.journey-check');
+      const arc = document.getElementById('progress-ring-arc');
+      const ringLabel = document.getElementById('progress-ring-label');
+      const titleEl = document.getElementById('progress-title');
+      const circumference = 2 * Math.PI * 26;
+
+      function updateProgress() {
+        const total = checks.length;
+        let done = 0;
+        checks.forEach((btn) => {
+          if (btn.getAttribute('aria-checked') === 'true') done += 1;
+        });
+        if (arc) {
+          arc.setAttribute('stroke-dashoffset', (circumference * (1 - done / total)).toFixed(2));
+        }
+        if (ringLabel) ringLabel.textContent = done + '/' + total;
+        if (titleEl) {
+          const left = total - done;
+          titleEl.textContent = left === 0 ? 'Mantap, semua langkah selesai!' : 'Lanjut, tinggal ' + left + ' langkah lagi';
+        }
+      }
+
+      checks.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isChecked = btn.getAttribute('aria-checked') === 'true';
+          const icon = btn.querySelector('.material-symbols-outlined');
+          const titleSpan = btn.parentElement.querySelector('.journey-title');
+          if (isChecked) {
+            btn.setAttribute('aria-checked', 'false');
+            icon.textContent = 'radio_button_unchecked';
+            icon.style.fontVariationSettings = "'FILL' 0";
+            icon.classList.remove('text-primary');
+            icon.classList.add('text-outline');
+            if (titleSpan) {
+              titleSpan.classList.remove('text-on-surface-muted');
+              titleSpan.classList.add('text-on-surface');
+            }
+          } else {
+            btn.setAttribute('aria-checked', 'true');
+            icon.textContent = 'check_circle';
+            icon.style.fontVariationSettings = "'FILL' 1";
+            icon.classList.remove('text-outline');
+            icon.classList.add('text-primary');
+            if (titleSpan) {
+              titleSpan.classList.remove('text-on-surface');
+              titleSpan.classList.add('text-on-surface-muted');
+            }
+          }
+          updateProgress();
+        });
+      });
+
+      // Template switcher & copy
+      const templates = {
+        berita: [
+          { h: '## Apa yang terjadi?', p: 'Tulis inti acara atau kabar dalam 2 kalimat.' },
+          { h: '## Kapan dan di mana', p: 'Sebutkan waktu, tempat, dan siapa yang terlibat.' },
+          { h: '## Detail kegiatan', p: 'Ceritakan jalannya acara atau kutipan peserta.' },
+          { h: '## Apa selanjutnya?', p: 'Info tindak lanjut atau jadwal berikutnya.' },
+        ],
+        opini: [
+          { h: '## Pembuka', p: 'Ceritakan intinya dalam 2 kalimat.' },
+          { h: '## Latar belakang', p: 'Kenapa ini penting buat mahasiswa?' },
+          { h: '## Pendapatku', p: 'Tulis 2 sampai 3 alasan.' },
+          { h: '## Penutup', p: 'Apa yang kamu harapkan dari pembaca?' },
+        ],
+        cerita: [
+          { h: '## Awal cerita', p: 'Bawa pembaca ke momen atau suasana kampus.' },
+          { h: '## Ceritanya', p: 'Bagikan pengalamanmu langkah demi langkah.' },
+          { h: '## Pelajaran yang didapat', p: 'Apa hal menarik atau berkesan buatmu?' },
+          { h: '## Pesan penutup', p: 'Satu kalimat hangat untuk teman sekampus.' },
+        ],
+      };
+
+      let activeKey = 'opini';
+      const preview = document.getElementById('template-preview');
+      const templateChips = document.querySelectorAll('.template-chip');
+
+      templateChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeKey = chip.getAttribute('data-template-key') || 'opini';
+          templateChips.forEach((c) => {
+            c.setAttribute('aria-selected', 'false');
+            c.className = 'template-chip inline-flex items-center h-9 px-gutter-base rounded-full bg-surface border border-outline text-on-surface font-label text-label-md hover:bg-lavender-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          });
+          chip.setAttribute('aria-selected', 'true');
+          chip.className = 'template-chip inline-flex items-center h-9 px-gutter-base rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          if (preview && templates[activeKey]) {
+            preview.innerHTML = templates[activeKey].map((item) =>
+              '<div class="flex flex-col gap-gutter-xs">' +
+                '<span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-indigo">' + item.h + '</span>' +
+                '<p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">' + item.p + '</p>' +
+              '</div>'
+            ).join('');
+          }
+        });
+      });
+
+      const copyBtn = document.getElementById('copy-template-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const lines = (templates[activeKey] || templates.opini).map((item) => item.h + '\n' + item.p).join('\n\n');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lines).catch(() => {});
+          }
+          copyBtn.innerHTML = '<span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">check</span><span data-design-text-token="label-lg">Kerangka tersalin</span>';
+          setTimeout(() => {
+            copyBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span><span data-design-text-token="label-lg">Salin kerangka</span>';
+          }, 1800);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,13 @@
+.tools/
+public/
+.build-*/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Generated admin assets (fetched/generated via make setup & make admin-config)
+static/admin/config.yml
+static/admin/*.js
+static/admin/*.mjs
+static/admin/*.js.map
+static/admin/*.css

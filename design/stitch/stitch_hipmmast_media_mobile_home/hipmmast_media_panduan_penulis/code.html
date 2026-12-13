@@ -1,0 +1,785 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HIPMMAST Media — Panduan Penulis</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-indigo': '#2A1570',
+        'primary': '#4535C7',
+        'on-primary': '#FFFFFF',
+        'indigo-tint': '#ECE9FB',
+        'on-indigo-tint': '#2A1570',
+        'lavender-surface': '#F4F2FB',
+        'surface': '#FFFFFF',
+        'on-surface': '#17123D',
+        'on-surface-muted': '#5E5A7A',
+        'outline': '#E2DFF0',
+        'warm-gold': '#F5B63B',
+        'cat-berita': '#ECE9FB',
+        'on-cat-berita': '#2A1570',
+        'cat-kampus': '#DDF4F0',
+        'on-cat-kampus': '#0B4F47',
+        'cat-budaya': '#FFE8DC',
+        'on-cat-budaya': '#7A2E0B',
+        'cat-beasiswa': '#E2F5DF',
+        'on-cat-beasiswa': '#1F5A1A',
+        'cat-opini': '#FBE4EE',
+        'on-cat-opini': '#7A1744',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-brand': ['16px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-brand': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile App Shell (390px) -->
+  <div class="w-full max-w-[390px] mx-auto bg-surface min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Sticky Header (64px): back arrow left, "Panduan penulis" center, 40px person-icon right -->
+    <header class="sticky top-0 z-30 h-16 bg-surface border-b border-outline px-page-margin grid grid-cols-[44px_1fr_44px] items-center gap-gutter-sm">
+      <a href="../untuk-penulis/UntukPenulis.html" aria-label="Kembali" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <span data-design-text-token="title-brand" class="font-headline text-title-brand text-on-surface text-center truncate">Panduan penulis</span>
+
+      <a href="#tersimpan" aria-label="Artikel tersimpan" title="Artikel tersimpan" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface justify-self-end">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+      </a>
+    </header>
+
+    <!-- 2. Sticky Anchor Chips Row -->
+    <nav aria-label="Navigasi bagian panduan" class="sticky top-16 z-20 bg-surface border-b border-outline px-page-margin py-gutter-sm flex items-center gap-gutter-sm overflow-x-auto no-scrollbar">
+      <a href="#mulai" data-anchor-chip class="inline-flex items-center min-h-[36px] px-gutter-base py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+        <span data-design-text-token="label-md">Mulai</span>
+      </a>
+      <a href="#struktur" data-anchor-chip class="inline-flex items-center min-h-[36px] px-gutter-base py-gutter-xs rounded-full bg-surface border border-outline text-on-surface font-label text-label-md shrink-0 whitespace-nowrap hover:bg-lavender-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+        <span data-design-text-token="label-md">Struktur</span>
+      </a>
+      <a href="#gaya" data-anchor-chip class="inline-flex items-center min-h-[36px] px-gutter-base py-gutter-xs rounded-full bg-surface border border-outline text-on-surface font-label text-label-md shrink-0 whitespace-nowrap hover:bg-lavender-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+        <span data-design-text-token="label-md">Gaya</span>
+      </a>
+      <a href="#gambar" data-anchor-chip class="inline-flex items-center min-h-[36px] px-gutter-base py-gutter-xs rounded-full bg-surface border border-outline text-on-surface font-label text-label-md shrink-0 whitespace-nowrap hover:bg-lavender-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+        <span data-design-text-token="label-md">Gambar</span>
+      </a>
+      <a href="#markdown" data-anchor-chip class="inline-flex items-center min-h-[36px] px-gutter-base py-gutter-xs rounded-full bg-surface border border-outline text-on-surface font-label text-label-md shrink-0 whitespace-nowrap hover:bg-lavender-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+        <span data-design-text-token="label-md">Markdown</span>
+      </a>
+      <a href="#kelola" data-anchor-chip class="inline-flex items-center min-h-[36px] px-gutter-base py-gutter-xs rounded-full bg-surface border border-outline text-on-surface font-label text-label-md shrink-0 whitespace-nowrap hover:bg-lavender-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+        <span data-design-text-token="label-md">Kelola</span>
+      </a>
+      <a href="#checklist" data-anchor-chip class="inline-flex items-center min-h-[36px] px-gutter-base py-gutter-xs rounded-full bg-surface border border-outline text-on-surface font-label text-label-md shrink-0 whitespace-nowrap hover:bg-lavender-surface transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+        <span data-design-text-token="label-md">Checklist</span>
+      </a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-section pt-gutter-lg pb-gutter-xl">
+
+      <!-- 3. Intro -->
+      <section id="mulai" aria-labelledby="intro-heading" class="scroll-mt-32 px-page-margin flex flex-col gap-gutter-sm">
+        <h1 id="intro-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+          Panduan menulis di HIPMMAST Media
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty">
+          Semua yang kamu butuhkan untuk menulis tulisan yang siap terbit.
+        </p>
+      </section>
+
+      <!-- 4. Section "Struktur tulisan": 5 field cards -->
+      <section id="struktur" aria-labelledby="struktur-heading" class="scroll-mt-32 px-page-margin flex flex-col gap-gutter-md">
+        <h2 id="struktur-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+          Struktur tulisan
+        </h2>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Field 1: Judul -->
+          <article class="bg-surface border border-outline rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-10 h-10 rounded-full bg-indigo-tint text-deep-indigo flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">title</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Judul</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+                  Jelas dan jujur, sekitar 70 karakter. Hindari clickbait.
+                </p>
+              </div>
+            </div>
+            <div class="bg-lavender-surface rounded-md px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Contoh</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Mahasiswa Unpatti Gelar Aksi Bersih Pantai di Teluk Ambon
+              </p>
+            </div>
+          </article>
+
+          <!-- Field 2: Ringkasan -->
+          <article class="bg-surface border border-outline rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-10 h-10 rounded-full bg-indigo-tint text-deep-indigo flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">short_text</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Ringkasan</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+                  1 sampai 2 kalimat. Tampil di kartu dan pratinjau tautan.
+                </p>
+              </div>
+            </div>
+            <div class="bg-lavender-surface rounded-md px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Contoh</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface text-pretty">
+                Puluhan mahasiswa lintas fakultas bergotong royong membersihkan pesisir Teluk Ambon akhir pekan ini.
+              </p>
+            </div>
+          </article>
+
+          <!-- Field 3: Kategori -->
+          <article class="bg-surface border border-outline rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-10 h-10 rounded-full bg-indigo-tint text-deep-indigo flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">category</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Kategori</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+                  Pilih satu: Berita, Kampus, Budaya, Beasiswa, atau Opini.
+                </p>
+              </div>
+            </div>
+            <div class="bg-lavender-surface rounded-md px-gutter-md py-gutter-sm flex flex-wrap items-center gap-gutter-sm">
+              <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-cat-berita text-on-cat-berita font-label text-label-md">
+                <span data-design-text-token="label-md">Berita</span>
+              </span>
+              <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-cat-kampus text-on-cat-kampus font-label text-label-md">
+                <span data-design-text-token="label-md">Kampus</span>
+              </span>
+              <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-cat-budaya text-on-cat-budaya font-label text-label-md">
+                <span data-design-text-token="label-md">Budaya</span>
+              </span>
+              <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-cat-beasiswa text-on-cat-beasiswa font-label text-label-md">
+                <span data-design-text-token="label-md">Beasiswa</span>
+              </span>
+              <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-cat-opini text-on-cat-opini font-label text-label-md">
+                <span data-design-text-token="label-md">Opini</span>
+              </span>
+            </div>
+          </article>
+
+          <!-- Field 4: Foto sampul -->
+          <article class="bg-surface border border-outline rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-10 h-10 rounded-full bg-indigo-tint text-deep-indigo flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">image</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Foto sampul</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+                  Lanskap 16:9, hasil jepretanmu atau yang kamu punya izinnya.
+                </p>
+              </div>
+            </div>
+            <div class="bg-lavender-surface rounded-md px-gutter-md py-gutter-sm">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface text-pretty">
+                Format JPG atau PNG, usahakan terang dan tidak buram.
+              </p>
+            </div>
+          </article>
+
+          <!-- Field 5: Isi tulisan -->
+          <article class="bg-surface border border-outline rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <div class="w-10 h-10 rounded-full bg-indigo-tint text-deep-indigo flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">article</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Isi tulisan</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+                  Pembuka singkat, subjudul untuk tiap bagian, penutup yang jelas.
+                </p>
+              </div>
+            </div>
+            <div class="bg-lavender-surface rounded-md px-gutter-md py-gutter-sm">
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface text-pretty">
+                Pecah paragraf panjang menjadi 2 sampai 4 kalimat agar nyaman dibaca di ponsel.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. Section "Gaya penulisan": 3 compact tip rows -->
+      <section id="gaya" aria-labelledby="gaya-heading" class="scroll-mt-32 px-page-margin flex flex-col gap-gutter-md">
+        <h2 id="gaya-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+          Gaya penulisan
+        </h2>
+
+        <div class="bg-surface border border-outline rounded-lg divide-y divide-outline overflow-hidden">
+          <div class="p-gutter-base flex items-start gap-gutter-md">
+            <div class="w-9 h-9 rounded-full bg-indigo-tint text-deep-indigo flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty pt-0.5">
+              Hangat dan sopan, seperti bercerita ke teman sekampus.
+            </p>
+          </div>
+
+          <div class="p-gutter-base flex items-start gap-gutter-md">
+            <div class="w-9 h-9 rounded-full bg-indigo-tint text-deep-indigo flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[18px]">text_fields</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty pt-0.5">
+              Judul dan subjudul ditulis kapitalisasi kalimat, bukan huruf besar semua.
+            </p>
+          </div>
+
+          <div class="p-gutter-base flex items-start gap-gutter-md">
+            <div class="w-9 h-9 rounded-full bg-indigo-tint text-deep-indigo flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[18px]">schedule</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty pt-0.5 tabular-nums">
+              Saran panjang: 3 sampai 6 menit baca (sekitar 600 sampai 1.200 kata).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Section "Gambar": 2-column mini diagram (16:9 cover frame) + rule list -->
+      <section id="gambar" aria-labelledby="gambar-heading" class="scroll-mt-32 px-page-margin flex flex-col gap-gutter-md">
+        <h2 id="gambar-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+          Gambar
+        </h2>
+
+        <div class="bg-surface border border-outline rounded-lg p-gutter-base grid grid-cols-[136px_1fr] gap-gutter-md items-start">
+          <!-- Left: 16:9 mini diagram made of simple shapes -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="relative w-full aspect-video rounded-md bg-lavender-surface border border-outline overflow-hidden flex items-center justify-center" aria-hidden="true">
+              <svg width="80" height="44" viewBox="0 0 80 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="22" cy="14" r="5" fill="#4535C7" fill-opacity="0.25"></circle>
+                <path d="M10 38L28 20L42 32L54 22L70 38H10Z" fill="#4535C7" fill-opacity="0.18"></path>
+                <rect x="2" y="2" width="76" height="40" rx="4" stroke="#4535C7" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 3"></rect>
+              </svg>
+              <span class="absolute bottom-1 right-1.5 px-1.5 py-0.5 rounded-sm bg-surface border border-outline font-label text-label-md text-deep-indigo tabular-nums" style="font-size: 10px; line-height: 12px;">
+                16:9
+              </span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums text-pretty">
+              Sampul 16:9, minimal lebar 1200 px
+            </p>
+          </div>
+
+          <!-- Right: Rule list -->
+          <ul class="flex flex-col gap-gutter-md">
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Setiap gambar di dalam tulisan wajib punya deskripsi singkat.
+              </span>
+            </li>
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Pastikan kamu punya izin memakai foto.
+              </span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 7. Section "Markdown singkat": compact reference table in 1px outline card with Salin button (1 row in "Tersalin" state) -->
+      <section id="markdown" aria-labelledby="markdown-heading" class="scroll-mt-32 px-page-margin flex flex-col gap-gutter-md">
+        <h2 id="markdown-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+          Markdown singkat
+        </h2>
+
+        <div class="bg-surface border border-outline rounded-lg divide-y divide-outline overflow-hidden">
+          <!-- Row 1: Subjudul -->
+          <div class="px-gutter-base py-gutter-sm min-h-[56px] flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface shrink-0">Subjudul</span>
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <code class="font-mono text-body-sm bg-lavender-surface text-deep-indigo px-gutter-sm py-gutter-xs rounded-sm truncate">## Subjudul</code>
+              <button type="button" data-copy-code="## Subjudul" aria-label="Salin sintaks Subjudul" class="copy-md-btn inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change ease-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 2: Tebal (shown in "Tersalin" state) -->
+          <div class="px-gutter-base py-gutter-sm min-h-[56px] flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface shrink-0">Tebal</span>
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <code class="font-mono text-body-sm bg-lavender-surface text-deep-indigo px-gutter-sm py-gutter-xs rounded-sm truncate">**tebal**</code>
+              <button type="button" data-copy-code="**tebal**" data-copied="true" aria-label="Tersalin sintaks Tebal" class="copy-md-btn inline-flex items-center justify-center gap-1 min-w-[44px] h-11 px-gutter-md rounded-full bg-indigo-tint text-deep-indigo font-label text-label-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+                <span data-design-text-token="label-md">Tersalin</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 3: Miring -->
+          <div class="px-gutter-base py-gutter-sm min-h-[56px] flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface shrink-0">Miring</span>
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <code class="font-mono text-body-sm bg-lavender-surface text-deep-indigo px-gutter-sm py-gutter-xs rounded-sm truncate">*miring*</code>
+              <button type="button" data-copy-code="*miring*" aria-label="Salin sintaks Miring" class="copy-md-btn inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change ease-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 4: Daftar -->
+          <div class="px-gutter-base py-gutter-sm min-h-[56px] flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface shrink-0">Daftar</span>
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <code class="font-mono text-body-sm bg-lavender-surface text-deep-indigo px-gutter-sm py-gutter-xs rounded-sm truncate">- item</code>
+              <button type="button" data-copy-code="- item" aria-label="Salin sintaks Daftar" class="copy-md-btn inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change ease-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 5: Kutipan -->
+          <div class="px-gutter-base py-gutter-sm min-h-[56px] flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface shrink-0">Kutipan</span>
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <code class="font-mono text-body-sm bg-lavender-surface text-deep-indigo px-gutter-sm py-gutter-xs rounded-sm truncate">&gt; kutipan</code>
+              <button type="button" data-copy-code="&gt; kutipan" aria-label="Salin sintaks Kutipan" class="copy-md-btn inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change ease-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 6: Tautan -->
+          <div class="px-gutter-base py-gutter-sm min-h-[56px] flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface shrink-0">Tautan</span>
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <code class="font-mono text-body-sm bg-lavender-surface text-deep-indigo px-gutter-sm py-gutter-xs rounded-sm truncate">[teks](https://contoh.id)</code>
+              <button type="button" data-copy-code="[teks](https://contoh.id)" aria-label="Salin sintaks Tautan" class="copy-md-btn inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change ease-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 7: Gambar -->
+          <div class="px-gutter-base py-gutter-sm min-h-[56px] flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col items-start gap-gutter-xs min-w-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Gambar</span>
+              <code class="font-mono text-body-sm bg-lavender-surface text-deep-indigo px-gutter-sm py-gutter-xs rounded-sm">![deskripsi](nama-file.jpg)</code>
+            </div>
+            <button type="button" data-copy-code="![deskripsi](nama-file.jpg)" aria-label="Salin sintaks Gambar" class="copy-md-btn inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change ease-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Section "Mengelola tulisan setelah terbit": 3 expandable timeline cards + lavender "Aturan penting" card -->
+      <section id="kelola" aria-labelledby="kelola-heading" class="scroll-mt-32 px-page-margin flex flex-col gap-gutter-md">
+        <h2 id="kelola-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+          Mengelola tulisan setelah terbit
+        </h2>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Expandable Card 1: Mengubah tulisan terbit (Open by default) -->
+          <div class="bg-surface border border-outline rounded-lg overflow-hidden">
+            <button type="button" aria-expanded="true" aria-controls="kelola-panel-1" class="kelola-trigger w-full min-h-[56px] px-gutter-base py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-lavender-surface/60 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface text-pretty">Mengubah tulisan terbit</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-muted shrink-0 transition-transform duration-state-change rotate-180" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="kelola-panel-1" class="px-gutter-base pb-gutter-base pt-gutter-xs">
+              <ol class="relative flex flex-col gap-gutter-md">
+                <div class="absolute left-4 -translate-x-1/2 top-3 bottom-3 w-0.5 bg-indigo-tint" aria-hidden="true"></div>
+                <li class="relative z-10 flex items-center gap-gutter-md">
+                  <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-headline font-bold text-label-md tabular-nums flex items-center justify-center shrink-0 ring-4 ring-surface">1</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Buka editor dan pilih tulisanmu</span>
+                </li>
+                <li class="relative z-10 flex items-center gap-gutter-md">
+                  <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-headline font-bold text-label-md tabular-nums flex items-center justify-center shrink-0 ring-4 ring-surface">2</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Ubah isi atau sampulnya</span>
+                </li>
+                <li class="relative z-10 flex items-center gap-gutter-md">
+                  <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-headline font-bold text-label-md tabular-nums flex items-center justify-center shrink-0 ring-4 ring-surface">3</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Pindahkan ke Siap ditinjau</span>
+                </li>
+                <li class="relative z-10 flex items-center gap-gutter-md">
+                  <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-headline font-bold text-label-md tabular-nums flex items-center justify-center shrink-0 ring-4 ring-surface">4</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Admin menyetujui, dan perubahan tayang.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Expandable Card 2: Menarik tulisan dari publik -->
+          <div class="bg-surface border border-outline rounded-lg overflow-hidden">
+            <button type="button" aria-expanded="false" aria-controls="kelola-panel-2" class="kelola-trigger w-full min-h-[56px] px-gutter-base py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-lavender-surface/60 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface text-pretty">Menarik tulisan dari publik</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-muted shrink-0 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="kelola-panel-2" hidden class="px-gutter-base pb-gutter-base pt-gutter-xs">
+              <ol class="relative flex flex-col gap-gutter-md">
+                <div class="absolute left-4 -translate-x-1/2 top-3 bottom-3 w-0.5 bg-indigo-tint" aria-hidden="true"></div>
+                <li class="relative z-10 flex items-center gap-gutter-md">
+                  <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-headline font-bold text-label-md tabular-nums flex items-center justify-center shrink-0 ring-4 ring-surface">1</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Buka tulisanmu di editor</span>
+                </li>
+                <li class="relative z-10 flex items-center gap-gutter-md">
+                  <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-headline font-bold text-label-md tabular-nums flex items-center justify-center shrink-0 ring-4 ring-surface">2</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Aktifkan Sembunyikan dari publik</span>
+                </li>
+                <li class="relative z-10 flex items-center gap-gutter-md">
+                  <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-headline font-bold text-label-md tabular-nums flex items-center justify-center shrink-0 ring-4 ring-surface">3</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Kirim untuk ditinjau</span>
+                </li>
+                <li class="relative z-10 flex items-center gap-gutter-md">
+                  <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-headline font-bold text-label-md tabular-nums flex items-center justify-center shrink-0 ring-4 ring-surface">4</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Setelah disetujui, tulisan tidak lagi tampil.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- Expandable Card 3: Meminta hapus permanen -->
+          <div class="bg-surface border border-outline rounded-lg overflow-hidden">
+            <button type="button" aria-expanded="false" aria-controls="kelola-panel-3" class="kelola-trigger w-full min-h-[56px] px-gutter-base py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-lavender-surface/60 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface text-pretty">Meminta hapus permanen</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-muted shrink-0 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="kelola-panel-3" hidden class="px-gutter-base pb-gutter-base pt-gutter-xs">
+              <ol class="relative flex flex-col gap-gutter-md">
+                <div class="absolute left-4 -translate-x-1/2 top-3 bottom-3 w-0.5 bg-indigo-tint" aria-hidden="true"></div>
+                <li class="relative z-10 flex items-center gap-gutter-md">
+                  <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-headline font-bold text-label-md tabular-nums flex items-center justify-center shrink-0 ring-4 ring-surface">1</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Buka formulir permintaan hapus di GitHub</span>
+                </li>
+                <li class="relative z-10 flex items-center gap-gutter-md">
+                  <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-headline font-bold text-label-md tabular-nums flex items-center justify-center shrink-0 ring-4 ring-surface">2</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Isi alamat tulisan dan alasannya</span>
+                </li>
+                <li class="relative z-10 flex items-center gap-gutter-md">
+                  <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-headline font-bold text-label-md tabular-nums flex items-center justify-center shrink-0 ring-4 ring-surface">3</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Admin memeriksa dan menghapusnya.</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lavender "Aturan penting" card with 3 check rows -->
+        <div class="w-full bg-lavender-surface rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+          <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Aturan penting</h3>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Alamat tulisan tidak bisa diubah setelah terbit</span>
+            </div>
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Kamu hanya bisa mengubah tulisanmu sendiri</span>
+            </div>
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Semua perubahan perlu persetujuan admin</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Section "Checklist sebelum kirim": 8 rows with 44px checkbox tap area, first two checked -->
+      <section id="checklist" aria-labelledby="checklist-heading" class="scroll-mt-32 px-page-margin flex flex-col gap-gutter-md">
+        <h2 id="checklist-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+          Checklist sebelum kirim
+        </h2>
+
+        <div class="bg-surface border border-outline rounded-lg divide-y divide-outline overflow-hidden">
+          <label class="min-h-[44px] px-gutter-base py-gutter-sm flex items-center gap-gutter-sm cursor-pointer hover:bg-lavender-surface/40 transition-colors duration-state-change">
+            <span class="w-11 h-11 -ml-2 flex items-center justify-center shrink-0">
+              <input type="checkbox" checked class="w-5 h-5 rounded-sm border-outline text-primary focus:ring-primary focus:ring-offset-surface">
+            </span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Judul jelas dan tidak clickbait</span>
+          </label>
+
+          <label class="min-h-[44px] px-gutter-base py-gutter-sm flex items-center gap-gutter-sm cursor-pointer hover:bg-lavender-surface/40 transition-colors duration-state-change">
+            <span class="w-11 h-11 -ml-2 flex items-center justify-center shrink-0">
+              <input type="checkbox" checked class="w-5 h-5 rounded-sm border-outline text-primary focus:ring-primary focus:ring-offset-surface">
+            </span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Ringkasan 1 sampai 2 kalimat sudah diisi</span>
+          </label>
+
+          <label class="min-h-[44px] px-gutter-base py-gutter-sm flex items-center gap-gutter-sm cursor-pointer hover:bg-lavender-surface/40 transition-colors duration-state-change">
+            <span class="w-11 h-11 -ml-2 flex items-center justify-center shrink-0">
+              <input type="checkbox" class="w-5 h-5 rounded-sm border-outline text-primary focus:ring-primary focus:ring-offset-surface">
+            </span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Satu kategori dipilih</span>
+          </label>
+
+          <label class="min-h-[44px] px-gutter-base py-gutter-sm flex items-center gap-gutter-sm cursor-pointer hover:bg-lavender-surface/40 transition-colors duration-state-change">
+            <span class="w-11 h-11 -ml-2 flex items-center justify-center shrink-0">
+              <input type="checkbox" class="w-5 h-5 rounded-sm border-outline text-primary focus:ring-primary focus:ring-offset-surface">
+            </span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Foto sampul diunggah dan kamu punya izinnya</span>
+          </label>
+
+          <label class="min-h-[44px] px-gutter-base py-gutter-sm flex items-center gap-gutter-sm cursor-pointer hover:bg-lavender-surface/40 transition-colors duration-state-change">
+            <span class="w-11 h-11 -ml-2 flex items-center justify-center shrink-0">
+              <input type="checkbox" class="w-5 h-5 rounded-sm border-outline text-primary focus:ring-primary focus:ring-offset-surface">
+            </span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Gambar di dalam tulisan punya deskripsi</span>
+          </label>
+
+          <label class="min-h-[44px] px-gutter-base py-gutter-sm flex items-center gap-gutter-sm cursor-pointer hover:bg-lavender-surface/40 transition-colors duration-state-change">
+            <span class="w-11 h-11 -ml-2 flex items-center justify-center shrink-0">
+              <input type="checkbox" class="w-5 h-5 rounded-sm border-outline text-primary focus:ring-primary focus:ring-offset-surface">
+            </span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Data pribadi orang lain tidak dicantumkan tanpa izin</span>
+          </label>
+
+          <label class="min-h-[44px] px-gutter-base py-gutter-sm flex items-center gap-gutter-sm cursor-pointer hover:bg-lavender-surface/40 transition-colors duration-state-change">
+            <span class="w-11 h-11 -ml-2 flex items-center justify-center shrink-0">
+              <input type="checkbox" class="w-5 h-5 rounded-sm border-outline text-primary focus:ring-primary focus:ring-offset-surface">
+            </span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Sumber dan kutipan ditulis jelas</span>
+          </label>
+
+          <label class="min-h-[44px] px-gutter-base py-gutter-sm flex items-center gap-gutter-sm cursor-pointer hover:bg-lavender-surface/40 transition-colors duration-state-change">
+            <span class="w-11 h-11 -ml-2 flex items-center justify-center shrink-0">
+              <input type="checkbox" class="w-5 h-5 rounded-sm border-outline text-primary focus:ring-primary focus:ring-offset-surface">
+            </span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">Sudah dibaca ulang di pratinjau editor</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 9. Section "Setelah kamu kirim": horizontal 4-step flow of connected rounded nodes -->
+      <section aria-labelledby="setelah-kirim-heading" class="px-page-margin flex flex-col gap-gutter-md">
+        <h2 id="setelah-kirim-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+          Setelah kamu kirim
+        </h2>
+
+        <div class="bg-surface border border-outline rounded-lg p-gutter-base flex flex-col gap-gutter-md">
+          <div class="relative grid grid-cols-4 gap-gutter-xs items-start">
+            <!-- Horizontal connecting line -->
+            <div class="absolute top-5 left-10 right-10 h-0.5 bg-indigo-tint" aria-hidden="true"></div>
+
+            <!-- Node 1: Kirim -->
+            <div class="relative z-10 flex flex-col items-center gap-gutter-xs text-center">
+              <span class="w-10 h-10 rounded-full bg-indigo-tint text-deep-indigo ring-4 ring-surface flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-[18px]">send</span>
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Kirim</span>
+            </div>
+
+            <!-- Node 2: Ditinjau -->
+            <div class="relative z-10 flex flex-col items-center gap-gutter-xs text-center">
+              <span class="w-10 h-10 rounded-full bg-indigo-tint text-deep-indigo ring-4 ring-surface flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-[18px]">visibility</span>
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Ditinjau</span>
+            </div>
+
+            <!-- Node 3: Revisi bila perlu -->
+            <div class="relative z-10 flex flex-col items-center gap-gutter-xs text-center">
+              <span class="w-10 h-10 rounded-full bg-cat-budaya text-on-cat-budaya ring-4 ring-surface flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-[18px]">edit</span>
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface text-balance">Revisi bila perlu</span>
+            </div>
+
+            <!-- Node 4: Terbit -->
+            <div class="relative z-10 flex flex-col items-center gap-gutter-xs text-center">
+              <span class="w-10 h-10 rounded-full bg-primary text-on-primary ring-4 ring-surface flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-[18px]">check</span>
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Terbit</span>
+            </div>
+          </div>
+
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+            Redaksi meninjau setiap tulisan. Kamu akan melihat komentar di editor dan di GitHub.
+          </p>
+        </div>
+      </section>
+
+      <!-- 10. Closing Card: lavender surface, "Sudah siap?" + primary pill button "Mulai menulis" -->
+      <section aria-label="Mulai menulis" class="px-page-margin">
+        <div class="w-full bg-lavender-surface rounded-xl p-gutter-lg flex flex-col items-start gap-gutter-base">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+            Sudah siap?
+          </h2>
+
+          <a href="../untuk-penulis/UntukPenulis.html" class="w-full h-12 px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center hover:bg-deep-indigo transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-lavender-surface">
+            <span data-design-text-token="label-lg">Mulai menulis</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 11. Standard Footer on lavender #F4F2FB -->
+    <footer class="bg-lavender-surface py-gutter-xl px-page-margin flex flex-col items-center justify-center gap-gutter-base text-center">
+      <div class="flex flex-col items-center gap-gutter-sm">
+        <div class="w-11 h-11 rounded-full bg-deep-indigo border-2 border-deep-indigo flex items-center justify-center" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 6.5C10.5 5.4 8.2 5 6 5C4.8 5 3.7 5.2 3 5.5V18.5C3.7 18.2 4.8 18 6 18C8.2 18 10.5 18.4 12 19.5M12 6.5C13.5 5.4 15.8 5 18 5C19.2 5 20.3 5.2 21 5.5V18.5C20.3 18.2 19.2 18 18 18C15.8 18 13.5 18.4 12 19.5M12 6.5V19.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col items-center">
+          <span data-design-text-token="title-brand" class="font-title text-title-brand text-deep-indigo">HIPMMAST</span>
+          <span data-design-text-token="body-brand" class="font-body text-body-brand text-on-surface-muted">Cab. Unpatti Ambon</span>
+        </div>
+      </div>
+
+      <nav aria-label="Tautan penulis" class="flex items-center justify-center gap-gutter-sm">
+        <a href="../untuk-penulis/UntukPenulis.html" class="inline-flex items-center min-h-[44px] px-gutter-xs font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded-sm">Untuk penulis</a>
+        <span class="text-on-surface-muted/60 select-none" aria-hidden="true">·</span>
+        <a href="../panduan-penulis/PanduanPenulis.html" class="inline-flex items-center min-h-[44px] px-gutter-xs font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded-sm">Panduan penulis</a>
+      </nav>
+
+      <div class="flex items-center justify-center gap-gutter-md">
+        <a href="#facebook" aria-label="Facebook HIPMMAST" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-deep-indigo hover:bg-indigo-tint transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.174 2.097 15.943 2 14.643 2C11.928 2 10 3.657 10 6.7V9.5H7V13.5H10V22H14V13.5Z"></path>
+          </svg>
+        </a>
+        <a href="#tiktok" aria-label="TikTok HIPMMAST" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-deep-indigo hover:bg-indigo-tint transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.59 6.69A4.83 4.83 0 0 1 16.5 3.1V3H13V15.4A2.9 2.9 0 1 1 10.1 12.5C10.38 12.5 10.65 12.54 10.9 12.62V9.04A6.4 6.4 0 1 0 16.5 15.4V9.09A8.26 8.26 0 0 0 21 10.45V7.02A4.8 4.8 0 0 1 19.59 6.69Z"></path>
+          </svg>
+        </a>
+        <a href="#instagram" aria-label="Instagram HIPMMAST" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-deep-indigo hover:bg-indigo-tint transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('[data-anchor-chip]');
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chips.forEach((c) => {
+            c.classList.remove('bg-primary', 'text-on-primary');
+            c.classList.add('bg-surface', 'border', 'border-outline', 'text-on-surface');
+          });
+          chip.classList.remove('bg-surface', 'border', 'border-outline', 'text-on-surface');
+          chip.classList.add('bg-primary', 'text-on-primary');
+        });
+      });
+
+      document.querySelectorAll('.copy-md-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const code = btn.getAttribute('data-copy-code') || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).catch(() => {});
+          }
+          document.querySelectorAll('.copy-md-btn').forEach((other) => {
+            other.className = 'copy-md-btn inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change ease-state-change shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface';
+            other.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>';
+          });
+          btn.className = 'copy-md-btn inline-flex items-center justify-center gap-1 min-w-[44px] h-11 px-gutter-md rounded-full bg-indigo-tint text-deep-indigo font-label text-label-md shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface';
+          btn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span><span data-design-text-token="label-md">Tersalin</span>';
+        });
+      });
+
+      document.querySelectorAll('.kelola-trigger').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          const panelId = btn.getAttribute('aria-controls');
+          const panel = document.getElementById(panelId);
+          const chevron = btn.querySelector('.material-symbols-outlined');
+          if (!panel) return;
+          if (expanded) {
+            btn.setAttribute('aria-expanded', 'false');
+            panel.hidden = true;
+            if (chevron) chevron.classList.remove('rotate-180');
+          } else {
+            btn.setAttribute('aria-expanded', 'true');
+            panel.hidden = false;
+            if (chevron) chevron.classList.add('rotate-180');
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

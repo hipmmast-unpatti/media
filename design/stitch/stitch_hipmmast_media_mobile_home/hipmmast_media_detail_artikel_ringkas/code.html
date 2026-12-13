@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HIPMMAST Media — Detail Artikel</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-indigo': '#2A1570',
+        'primary': '#4535C7',
+        'on-primary': '#FFFFFF',
+        'indigo-tint': '#ECE9FB',
+        'on-indigo-tint': '#2A1570',
+        'lavender-surface': '#F4F2FB',
+        'surface': '#FFFFFF',
+        'on-surface': '#17123D',
+        'on-surface-muted': '#5E5A7A',
+        'outline': '#E2DFF0',
+        'warm-gold': '#F5B63B',
+        'cat-berita': '#ECE9FB',
+        'on-cat-berita': '#2A1570',
+        'cat-kampus': '#DDF4F0',
+        'on-cat-kampus': '#0B4F47',
+        'cat-budaya': '#FFE8DC',
+        'on-cat-budaya': '#7A2E0B',
+        'cat-beasiswa': '#E2F5DF',
+        'on-cat-beasiswa': '#1F5A1A',
+        'cat-opini': '#FBE4EE',
+        'on-cat-opini': '#7A1744',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-brand': ['16px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-brand': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- 390px Mobile Reading Container -->
+  <div class="w-full max-w-[390px] mx-auto bg-surface min-h-[884px] flex flex-col relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Full-bleed Cover Photo (390 x 300 px) with floating controls -->
+    <header class="relative w-full h-[300px] shrink-0 overflow-hidden bg-lavender-surface">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlgf2jRHp47Dw6Bo_FDIcc8HIeVXMPm1c3GIG5ecF8gQQVNjwb1pCaxpjlt4WP--ta3_jmvz-xI8pmBVJ288sFFF1rpa35muquRULNhovFbbZuvzSnrlGhovjr2Etgc7mbOjqFe1eUEsIS58YMe3DMbT0_tcTzqj3TgoM8CXJKoLFmXSr2_kVcog-OfxPtPB1hNYXSHw0BNKELJynOOb3qJLwWgQ7kp_m5Nu4qet3r5x15ZWpCZQNn_vuyVlaUUQ" alt="Mahasiswa Unpatti menanam bibit mangrove di pesisir Teluk Ambon" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-b from-on-surface/20 via-transparent to-on-surface/35"></div>
+
+      <!-- Floating Top Controls (top-left back, top-center HIPMMAST pill, nothing at top-right) -->
+      <div class="absolute top-gutter-base left-gutter-base right-gutter-base flex items-center justify-center z-20">
+        <!-- Top-left: 40px round translucent white back button -->
+        <a href="../beranda/Beranda.html" aria-label="Kembali ke Beranda" class="absolute left-0 inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface/80 backdrop-blur-md text-on-surface hover:bg-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+
+        <!-- Top-center: translucent white pill (40px high) with 24px logo + "HIPMMAST" (home link) -->
+        <a href="../beranda/Beranda.html" aria-label="Beranda HIPMMAST" class="inline-flex items-center gap-gutter-sm h-10 px-gutter-md rounded-full bg-surface/80 backdrop-blur-md hover:bg-surface transition-colors duration-state-change">
+          <span class="w-6 h-6 rounded-full bg-deep-indigo flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 6.5C10.5 5.4 8.2 5 6 5C4.8 5 3.7 5.2 3 5.5V18.5C3.7 18.2 4.8 18 6 18C8.2 18 10.5 18.4 12 19.5M12 6.5C13.5 5.4 15.8 5 18 5C19.2 5 20.3 5.2 21 5.5V18.5C20.3 18.2 19.2 18 18 18C15.8 18 13.5 18.4 12 19.5M12 6.5V19.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+          <span class="font-headline font-bold text-deep-indigo leading-none" style="font-size: 14px;">HIPMMAST</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- 2. Content Sheet (white, 24px top radius, overlapping photo by 24px, 20px side padding, 24px top padding) -->
+    <main class="relative z-10 -mt-6 bg-surface rounded-t-xl px-5 pt-6 pb-24 flex-1 flex flex-col gap-gutter-base">
+
+      <!-- Category pill "Berita" -->
+      <div>
+        <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-indigo-tint text-primary font-label font-semibold" style="font-size: 13px; line-height: 18px;">
+          Berita
+        </span>
+      </div>
+
+      <!-- Headline (Bricolage Grotesque bold, 28px, line-height 1.15) -->
+      <h1 class="font-headline font-bold text-on-surface text-balance" style="font-size: 28px; line-height: 1.15; letter-spacing: -0.3px;">
+        Mahasiswa Unpatti Gelar Aksi Bersih Pantai di Teluk Ambon
+      </h1>
+
+      <!-- Standfirst (17px, line-height 1.5, muted) -->
+      <p class="font-body text-on-surface-muted text-pretty" style="font-size: 17px; line-height: 1.5;">
+        Puluhan mahasiswa dan warga membersihkan sampah plastik dan menanam ratusan bibit mangrove untuk menjaga pesisir tetap lestari.
+      </p>
+
+      <!-- Date & Reading Time Meta Line -->
+      <div class="flex items-center text-on-surface-muted font-body text-body-sm tabular-nums">
+        <span>13 Des 2026 · 5 menit baca</span>
+      </div>
+
+      <!-- Article Body (17px, line-height 1.7, text #17123D, 20px below meta line, continues below fold) -->
+      <article id="article-body" class="mt-1 flex flex-col gap-gutter-base text-on-surface font-body" style="font-size: 17px; line-height: 1.7;">
+        <p class="text-pretty">
+          Ambon — Puluhan mahasiswa Universitas Pattimura bersama warga sekitar memadati pesisir Teluk Ambon pada Minggu pagi untuk membersihkan sampah plastik dan menanam bibit mangrove.
+        </p>
+        <p class="text-pretty">
+          Sejak pukul tujuh pagi, para peserta dibagi ke dalam beberapa kelompok kecil yang menyisir area pesisir dari tumpukan botol plastik, tali jaring bekas, hingga limbah rumah tangga yang terbawa arus pasang.
+        </p>
+      </article>
+
+    </main>
+
+    <!-- 3. Floating Action Pill (fixed bottom, centered, 16px above bottom edge, 56px high, white 94% + blur, 1px outline, soft shadow, 2 actions: Bagikan & Simpan) -->
+    <div role="toolbar" aria-label="Aksi artikel" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 h-14 px-gutter-lg rounded-full bg-surface/95 backdrop-blur-md border border-outline shadow-lg inline-flex items-center justify-center gap-gutter-lg">
+      <button type="button" aria-label="Bagikan artikel" class="inline-flex items-center justify-center gap-gutter-xs min-w-[48px] min-h-[48px] text-on-surface hover:text-primary font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+        <span>Bagikan</span>
+      </button>
+
+      <span class="h-5 w-px bg-outline" aria-hidden="true"></span>
+
+      <button type="button" aria-label="Simpan artikel" aria-pressed="false" class="bookmark-toggle inline-flex items-center justify-center gap-gutter-xs min-w-[48px] min-h-[48px] text-on-surface hover:text-primary font-label text-label-lg transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bookmark</span>
+        <span class="bookmark-label">Simpan</span>
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.bookmark-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pressed = btn.getAttribute('aria-pressed') === 'true';
+          const icon = btn.querySelector('.material-symbols-outlined');
+          const label = btn.querySelector('.bookmark-label');
+          if (pressed) {
+            btn.setAttribute('aria-pressed', 'false');
+            btn.classList.remove('text-primary');
+            icon.style.fontVariationSettings = "'FILL' 0";
+            if (label) label.textContent = 'Simpan';
+          } else {
+            btn.setAttribute('aria-pressed', 'true');
+            btn.classList.add('text-primary');
+            icon.style.fontVariationSettings = "'FILL' 1";
+            if (label) label.textContent = 'Tersimpan';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

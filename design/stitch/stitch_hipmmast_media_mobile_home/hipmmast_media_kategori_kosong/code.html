@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HIPMMAST Media — Beranda</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-indigo': '#2A1570',
+        'primary': '#4535C7',
+        'on-primary': '#FFFFFF',
+        'indigo-tint': '#ECE9FB',
+        'on-indigo-tint': '#2A1570',
+        'lavender-surface': '#F4F2FB',
+        'surface': '#FFFFFF',
+        'on-surface': '#17123D',
+        'on-surface-muted': '#5E5A7A',
+        'outline': '#E2DFF0',
+        'warm-gold': '#F5B63B',
+        'cat-berita': '#ECE9FB',
+        'on-cat-berita': '#2A1570',
+        'cat-kampus': '#DDF4F0',
+        'on-cat-kampus': '#0B4F47',
+        'cat-budaya': '#FFE8DC',
+        'on-cat-budaya': '#7A2E0B',
+        'cat-beasiswa': '#E2F5DF',
+        'on-cat-beasiswa': '#1F5A1A',
+        'cat-opini': '#FBE4EE',
+        'on-cat-opini': '#7A1744',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-brand': ['16px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'body-brand': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile App Shell (390px centered on wider viewports, full width on 390px) -->
+  <div class="w-full max-w-[390px] mx-auto bg-surface min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- 1. Top App Bar (64px, white, 1px bottom hairline, 3 zones) -->
+    <header class="sticky top-0 z-30 h-16 bg-surface border-b border-outline px-page-margin flex items-center justify-between gap-gutter-sm">
+      <!-- Left: 36px circular logo + two-line text -->
+      <a href="#beranda" class="flex items-center gap-gutter-sm shrink-0">
+        <div class="w-9 h-9 rounded-full bg-deep-indigo border-2 border-deep-indigo flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 6.5C10.5 5.4 8.2 5 6 5C4.8 5 3.7 5.2 3 5.5V18.5C3.7 18.2 4.8 18 6 18C8.2 18 10.5 18.4 12 19.5M12 6.5C13.5 5.4 15.8 5 18 5C19.2 5 20.3 5.2 21 5.5V18.5C20.3 18.2 19.2 18 18 18C15.8 18 13.5 18.4 12 19.5M12 6.5V19.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-brand" class="font-title text-title-brand text-deep-indigo leading-none">HIPMMAST</span>
+          <span data-design-text-token="body-brand" class="font-body text-body-brand text-on-surface-muted mt-0.5">Cab. Unpatti Ambon</span>
+        </div>
+      </a>
+
+      <!-- Middle: Plain text "Media" one-tap mode toggle (centered between brand block and profile button) -->
+      <div class="flex-1 flex items-center justify-center">
+        <button id="mode-toggle-btn" type="button" aria-pressed="false" aria-label="Ganti mode tampilan antara Umum dan Organisasi" data-mode="Umum" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-gutter-sm font-body text-body-lg font-bold text-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="body-lg">Media</span>
+        </button>
+      </div>
+
+      <!-- Right: 40px round outlined button with PERSON outline icon ("Artikel tersimpan") -->
+      <div class="flex items-center shrink-0">
+        <a href="#tersimpan" aria-label="Artikel tersimpan" title="Artikel tersimpan" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 flex flex-col gap-section py-gutter-lg">
+
+      <!-- 2. Category Navigation Links (Semua + 5 category tones, Kampus active) -->
+      <section aria-label="Kategori artikel" class="relative">
+        <nav id="category-row" aria-label="Tautan kategori" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pl-page-margin pr-14 py-1 scroll-smooth">
+          <a href="../beranda/Beranda.html" class="inline-flex items-center justify-center h-9 px-gutter-base rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg whitespace-nowrap shrink-0 hover:bg-lavender-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span data-design-text-token="label-lg">Semua</span>
+          </a>
+          <a href="#kategori-berita" data-component-id="chip-category-berita" data-component-type="chip" data-component-variant="category-berita" class="inline-flex items-center justify-center h-9 px-gutter-base rounded-full bg-cat-berita text-on-cat-berita font-label text-label-lg whitespace-nowrap shrink-0 transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span data-design-text-token="label-lg">Berita</span>
+          </a>
+          <a href="#kategori-kampus" aria-current="page" data-component-id="chip-category-kampus" data-component-type="chip" data-component-variant="category-kampus" class="inline-flex items-center justify-center h-9 px-gutter-base rounded-full bg-primary text-on-primary font-label text-label-lg whitespace-nowrap shrink-0 transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span data-design-text-token="label-lg">Kampus</span>
+          </a>
+          <a href="#kategori-budaya" data-component-id="chip-category-budaya" data-component-type="chip" data-component-variant="category-budaya" class="inline-flex items-center justify-center h-9 px-gutter-base rounded-full bg-cat-budaya text-on-cat-budaya font-label text-label-lg whitespace-nowrap shrink-0 transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span data-design-text-token="label-lg">Budaya</span>
+          </a>
+          <a href="#kategori-beasiswa" data-component-id="chip-category-beasiswa" data-component-type="chip" data-component-variant="category-beasiswa" class="inline-flex items-center justify-center h-9 px-gutter-base rounded-full bg-cat-beasiswa text-on-cat-beasiswa font-label text-label-lg whitespace-nowrap shrink-0 transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span data-design-text-token="label-lg">Beasiswa</span>
+          </a>
+          <a href="#kategori-opini" data-component-id="chip-category-opini" data-component-type="chip" data-component-variant="category-opini" class="inline-flex items-center justify-center h-9 px-gutter-base rounded-full bg-cat-opini text-on-cat-opini font-label text-label-lg whitespace-nowrap shrink-0 transition-opacity duration-state-change ease-state-change hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span data-design-text-token="label-lg">Opini</span>
+          </a>
+        </nav>
+
+        <!-- Edge fade & 32px round outlined chevron-right button -->
+        <div class="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-surface via-surface/85 to-transparent flex items-center justify-end pr-page-margin">
+          <button id="scroll-categories-btn" type="button" aria-label="Geser kategori ke kanan" class="pointer-events-auto inline-flex items-center justify-center w-8 h-8 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Category Headline + Empty State -->
+      <section aria-labelledby="kategori-heading" class="px-page-margin flex-1 flex flex-col gap-gutter-base">
+        <h1 id="kategori-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Kampus</h1>
+
+        <div class="w-full border border-outline rounded-lg bg-surface">
+          <div data-component-id="empty-state-default" data-component-type="empty-state" data-component-variant="default" class="flex flex-col items-center text-center px-gutter-lg py-gutter-xl gap-gutter-md">
+            <div class="w-14 h-14 rounded-full bg-indigo-tint text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[28px]" aria-hidden="true">article</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                Belum ada tulisan di Kampus
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-balance">
+                Tulisan untuk kategori Kampus akan muncul di sini.
+              </p>
+            </div>
+            <a href="../beranda/Beranda.html" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-surface text-on-surface border border-outline font-label text-label-lg hover:bg-lavender-surface transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+              <span data-design-text-token="label-lg">Lihat kategori lain</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 7. Footer on lavender #F4F2FB, centered -->
+    <footer class="bg-lavender-surface py-gutter-xl px-page-margin flex flex-col items-center justify-center gap-gutter-base text-center">
+      <div class="flex flex-col items-center gap-gutter-sm">
+        <div class="w-11 h-11 rounded-full bg-deep-indigo border-2 border-deep-indigo flex items-center justify-center" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 6.5C10.5 5.4 8.2 5 6 5C4.8 5 3.7 5.2 3 5.5V18.5C3.7 18.2 4.8 18 6 18C8.2 18 10.5 18.4 12 19.5M12 6.5C13.5 5.4 15.8 5 18 5C19.2 5 20.3 5.2 21 5.5V18.5C20.3 18.2 19.2 18 18 18C15.8 18 13.5 18.4 12 19.5M12 6.5V19.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col items-center">
+          <span data-design-text-token="title-brand" class="font-title text-title-brand text-deep-indigo">HIPMMAST</span>
+          <span data-design-text-token="body-brand" class="font-body text-body-brand text-on-surface-muted">Cab. Unpatti Ambon</span>
+        </div>
+      </div>
+
+      <nav aria-label="Tautan penulis" class="flex items-center justify-center gap-gutter-sm">
+        <a href="../untuk-penulis/UntukPenulis.html" class="inline-flex items-center min-h-[44px] px-gutter-xs font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded-sm">Untuk penulis</a>
+        <span class="text-on-surface-muted/60 select-none" aria-hidden="true">·</span>
+        <a href="../panduan-penulis/PanduanPenulis.html" class="inline-flex items-center min-h-[44px] px-gutter-xs font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface rounded-sm">Panduan penulis</a>
+      </nav>
+
+      <div class="flex items-center justify-center gap-gutter-md">
+        <!-- Facebook -->
+        <a href="#facebook" aria-label="Facebook HIPMMAST" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-deep-indigo hover:bg-indigo-tint transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.174 2.097 15.943 2 14.643 2C11.928 2 10 3.657 10 6.7V9.5H7V13.5H10V22H14V13.5Z"></path>
+          </svg>
+        </a>
+        <!-- TikTok -->
+        <a href="#tiktok" aria-label="TikTok HIPMMAST" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-deep-indigo hover:bg-indigo-tint transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.59 6.69A4.83 4.83 0 0 1 16.5 3.1V3H13V15.4A2.9 2.9 0 1 1 10.1 12.5C10.38 12.5 10.65 12.54 10.9 12.62V9.04A6.4 6.4 0 1 0 16.5 15.4V9.09A8.26 8.26 0 0 0 21 10.45V7.02A4.8 4.8 0 0 1 19.59 6.69Z"></path>
+          </svg>
+        </a>
+        <!-- Instagram -->
+        <a href="#instagram" aria-label="Instagram HIPMMAST" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-deep-indigo hover:bg-indigo-tint transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // One-tap Media mode toggle ("Umum" #4535C7 / "Organisasi" #9A6100)
+    (function () {
+      const toggleBtn = document.getElementById('mode-toggle-btn');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          const isOrg = toggleBtn.getAttribute('data-mode') === 'Organisasi';
+          if (isOrg) {
+            toggleBtn.setAttribute('data-mode', 'Umum');
+            toggleBtn.setAttribute('aria-pressed', 'false');
+            toggleBtn.style.color = '';
+          } else {
+            toggleBtn.setAttribute('data-mode', 'Organisasi');
+            toggleBtn.setAttribute('aria-pressed', 'true');
+            toggleBtn.style.color = '#9A6100';
+          }
+        });
+      }
+
+      // Pilihan editor carousel pagination dots sync
+      const carousel = document.getElementById('sorotan-carousel');
+      const dots = document.querySelectorAll('#sorotan-dots > span');
+      if (carousel && dots.length) {
+        carousel.addEventListener('scroll', () => {
+          const index = Math.min(
+            dots.length - 1,
+            Math.max(0, Math.round(carousel.scrollLeft / 332))
+          );
+          dots.forEach((dot, i) => {
+            if (i === index) {
+              dot.className = 'w-6 h-2 rounded-full bg-primary transition-all duration-state-change';
+            } else {
+              dot.className = 'w-2 h-2 rounded-full bg-outline transition-all duration-state-change';
+            }
+          });
+        }, { passive: true });
+      }
+
+      // Category row right chevron scroll
+      const scrollCatBtn = document.getElementById('scroll-categories-btn');
+      const catRow = document.getElementById('category-row');
+      if (scrollCatBtn && catRow) {
+        scrollCatBtn.addEventListener('click', () => {
+          catRow.scrollBy({ left: 160, behavior: 'smooth' });
+        });
+      }
+
+      // Interactive bookmark toggles
+      document.querySelectorAll('.bookmark-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pressed = btn.getAttribute('aria-pressed') === 'true';
+          const icon = btn.querySelector('.material-symbols-outlined');
+          const isCardBookmark = btn.hasAttribute('data-card-bookmark');
+          if (pressed) {
+            btn.setAttribute('aria-pressed', 'false');
+            icon.style.fontVariationSettings = "'FILL' 0";
+            if (isCardBookmark) {
+              btn.classList.remove('bg-indigo-tint', 'border-indigo-tint', 'text-primary');
+              btn.classList.add('bg-surface', 'border-outline', 'text-on-surface');
+            }
+          } else {
+            btn.setAttribute('aria-pressed', 'true');
+            icon.style.fontVariationSettings = "'FILL' 1";
+            if (isCardBookmark) {
+              btn.classList.remove('bg-surface', 'border-outline', 'text-on-surface');
+              btn.classList.add('bg-indigo-tint', 'border-indigo-tint', 'text-primary');
+            }
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
