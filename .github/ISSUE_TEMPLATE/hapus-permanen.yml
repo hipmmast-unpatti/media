@@ -1,0 +1,37 @@
+name: Permintaan Hapus Permanen Artikel
+description: Ajukan penghapusan permanen artikel yang sudah terbit (ditangani oleh admin).
+title: "[Hapus Permanen] "
+labels:
+  - hapus-permanen
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gunakan formulir ini hanya untuk kasus khusus yang membutuhkan penghapusan permanen dari daftar artikel terbit.
+        Jika kamu hanya ingin menyembunyikan artikel sementara, gunakan fitur **Tarik dari publik** (`draft = true`) di `/admin/`.
+
+        **Catatan jujur tentang Git:** Menghapus file artikel melalui Pull Request menghilangkan artikel dari situs publik, tetapi **riwayat komit Git tetap menyimpan versi sebelumnya** kecuali super admin melakukan penulisan ulang riwayat Git secara manual.
+  - type: input
+    id: slug
+    attributes:
+      label: Slug atau tautan artikel
+      description: Contoh `aksi-kebersihan-pantai` atau URL lengkap artikel.
+      placeholder: slug-artikel
+    validations:
+      required: true
+  - type: textarea
+    id: alasan
+    attributes:
+      label: Alasan penghapusan permanen
+      description: Jelaskan alasan penghapusan (jangan sertakan nomor HP atau email pribadi).
+    validations:
+      required: true
+  - type: checkboxes
+    id: konfirmasi
+    attributes:
+      label: Konfirmasi
+      options:
+        - label: Saya adalah penulis artikel ini atau pihak berwenang yang meminta penghapusan.
+          required: true
+        - label: Saya memahami bahwa riwayat Git tetap menyimpan salinan versi lama di repositori publik.
+          required: true

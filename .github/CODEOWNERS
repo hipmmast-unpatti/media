@@ -1,0 +1,16 @@
+# Pemilik kode (CODEOWNERS) untuk HIPMMAST Media
+# Ganti [GITHUB_OWNER] dengan nama GitHub Organization sebelum peluncuran.
+# Setiap perubahan pada path berikut wajib disetujui oleh anggota tim @[GITHUB_OWNER]/admins.
+
+/content/penulis/          @[GITHUB_OWNER]/admins
+/content/agenda/           @[GITHUB_OWNER]/admins
+/content/pengumuman/       @[GITHUB_OWNER]/admins
+/content/organisasi/       @[GITHUB_OWNER]/admins
+/content/panduan-penulis/  @[GITHUB_OWNER]/admins
+/content/untuk-penulis/    @[GITHUB_OWNER]/admins
+/.github/                  @[GITHUB_OWNER]/admins
+/config.toml               @[GITHUB_OWNER]/admins
+/scripts/                  @[GITHUB_OWNER]/admins
+/templates/                @[GITHUB_OWNER]/admins
+/static/                   @[GITHUB_OWNER]/admins
+/tools.versions            @[GITHUB_OWNER]/admins
