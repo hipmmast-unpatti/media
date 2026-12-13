@@ -3,6 +3,8 @@
 {% block content %}
 {%- set artikel_section = get_section(path="artikel/_index.md") -%}
 {%- set penulis_section = get_section(path="penulis/_index.md") -%}
+{%- set sorotan_data = load_data(path="data/sorotan.toml", required=false) -%}
+{%- set sorotan_slugs = sorotan_data.slugs | default(value=[]) -%}
 
 <section aria-labelledby="tersimpan-heading" class="px-page-margin flex-1 flex flex-col gap-gutter-base">
   <div class="flex flex-col gap-gutter-xs">
@@ -17,7 +19,7 @@
   </div>
 </section>
 
-{{ <emit_article_index artikel_pages={artikel_section.pages} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} /> }}
+{{ <emit_article_index artikel_pages={artikel_section.pages} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} sorotan_slugs={sorotan_slugs} /> }}
 {% endblock content %}
 
 {% block scripts %}

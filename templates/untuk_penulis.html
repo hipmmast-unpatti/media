@@ -3,7 +3,7 @@
 {% block main_class %}flex-1 flex flex-col gap-section pb-gutter-xl{% endblock main_class %}
 
 {% block content %}
-{%- set admin_url = get_url(path="admin/") -%}
+{%- set tulis_url = get_url(path="tulis/") -%}
 {%- set issue_url = "https://github.com/" ~ config.extra.github_owner ~ "/" ~ config.extra.github_repo ~ "/issues/new?template=hapus-permanen.yml" -%}
 
 <section aria-label="Ajakan menulis" class="relative w-full bg-gradient-to-br from-deep-indigo to-primary rounded-b-xl overflow-hidden px-page-margin pt-gutter-lg pb-gutter-xl">
@@ -26,7 +26,7 @@
     </div>
 
     <div class="w-full flex flex-col gap-gutter-sm pt-gutter-xs">
-      <a href="{{ admin_url }}" class="w-full h-[52px] px-gutter-lg rounded-full bg-surface text-deep-indigo font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-indigo-tint transition-colors duration-state-change">
+      <a href="{{ tulis_url }}" class="w-full h-[52px] px-gutter-lg rounded-full bg-surface text-deep-indigo font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-indigo-tint transition-colors duration-state-change">
         {{ <social_icon name="github" class="w-5 h-5 shrink-0" /> }}
         <span>Masuk dengan GitHub</span>
       </a>
@@ -117,7 +117,7 @@
           </p>
         </div>
       </div>
-      <a href="{{ admin_url }}#/collections/artikel/new" class="w-full h-11 px-gutter-base rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-lavender-surface transition-colors duration-state-change">
+      <a href="{{ tulis_url }}#/collections/artikel/new" class="w-full h-11 px-gutter-base rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-lavender-surface transition-colors duration-state-change">
         <span>Buka editor</span>
         {{ <icon name="arrow_outward" class="w-[18px] h-[18px]" /> }}
       </a>
@@ -135,7 +135,7 @@
           </p>
         </div>
       </div>
-      <a href="{{ admin_url }}#/collections/artikel" class="w-full h-11 px-gutter-base rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-lavender-surface transition-colors duration-state-change">
+      <a href="{{ tulis_url }}#/collections/artikel" class="w-full h-11 px-gutter-base rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-lavender-surface transition-colors duration-state-change">
         <span>Buka editor</span>
         {{ <icon name="arrow_outward" class="w-[18px] h-[18px]" /> }}
       </a>
@@ -296,7 +296,7 @@
     <h2 class="relative z-10 font-headline text-headline-lg text-on-primary">Siap menulis?</h2>
 
     <div class="relative z-10 w-full flex flex-col gap-gutter-sm">
-      <a href="{{ admin_url }}" class="w-full h-[52px] px-gutter-lg rounded-full bg-surface text-deep-indigo font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-indigo-tint transition-colors duration-state-change">
+      <a href="{{ tulis_url }}" class="w-full h-[52px] px-gutter-lg rounded-full bg-surface text-deep-indigo font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-indigo-tint transition-colors duration-state-change">
         {{ <social_icon name="github" class="w-5 h-5 shrink-0" /> }}
         <span>Masuk dengan GitHub</span>
       </a>

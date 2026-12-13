@@ -6,6 +6,8 @@
 {%- set artikel_section = get_section(path="artikel/_index.md") -%}
 {%- set aid = page.extra.author_id | default(value=page.slug) -%}
 {%- set initials = <author_initials name={page.title} /> -%}
+{%- set sorotan_data = load_data(path="data/sorotan.toml", required=false) -%}
+{%- set sorotan_slugs = sorotan_data.slugs | default(value=[]) -%}
 
 {%- set_global author_articles = [] -%}
 {%- for art in artikel_section.pages -%}
@@ -31,7 +33,7 @@
 
 {%- set_global featured = [] -%}
 {%- for art in author_articles -%}
-  {%- if art.extra.editor_pick is defined and art.extra.editor_pick -%}
+  {%- if art.slug in sorotan_slugs -%}
     {%- set_global featured = [...featured, art] -%}
   {%- endif -%}
 {%- endfor -%}
@@ -181,7 +183,7 @@
 
   <div class="flex gap-gutter-md overflow-x-auto snap-x snap-mandatory px-page-margin no-scrollbar" role="region" aria-label="Tulisan unggulan {{ page.title }}">
     {%- for art in featured -%}
-      {{ <hero_card page={art} penulis_pages={[page]} kategori_list={config.extra.kategori} single={featured | length == 1} show_pick_badge={true} loading="lazy" /> }}
+      {{ <hero_card page={art} penulis_pages={[page]} kategori_list={config.extra.kategori} single={featured | length == 1} show_sorotan_badge={true} loading="lazy" sorotan_slugs={sorotan_slugs} /> }}
     {%- endfor -%}
   </div>
 </section>

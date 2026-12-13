@@ -380,7 +380,7 @@ function createAchievementCard(badge) {
   return card;
 }
 
-function createAuthorArticleCard(article, adminUrl) {
+function createAuthorArticleCard(article, editorUrl) {
   const card = document.createElement('article');
   card.className =
     'w-full bg-surface border border-outline rounded-lg p-gutter-base flex flex-col gap-gutter-md';
@@ -450,7 +450,7 @@ function createAuthorArticleCard(article, adminUrl) {
   top.appendChild(info);
   card.appendChild(top);
 
-  const entryDeepLink = `${adminUrl}#/collections/artikel/entries/${encodeURIComponent(article.slug)}/index`;
+  const entryDeepLink = `${editorUrl}#/collections/artikel/entries/${encodeURIComponent(article.slug)}/index`;
   const actions = document.createElement('div');
   actions.className = 'grid grid-cols-2 gap-gutter-sm';
 
@@ -502,19 +502,42 @@ function initAuthorWorkspace() {
   if (!pickerPrompt || !workspace) return;
   if (!isStorageAvailable()) return;
 
-  const authors = readJsonScript('author-list', []);
+  const allAuthors = readJsonScript('author-list', []);
+  const authors = allAuthors.filter(
+    (a) => a && typeof a.author_id === 'string' && a.role === 'author'
+  );
   const articles = readJsonScript('article-index', []);
-  const spaceConfig = readJsonScript('space-config', { adminUrl: '../admin/' });
-  const adminUrl = typeof spaceConfig.adminUrl === 'string' ? spaceConfig.adminUrl : '../admin/';
+  const spaceConfig = readJsonScript('space-config', { tulisUrl: '../tulis/' });
+  const tulisUrl = typeof spaceConfig.tulisUrl === 'string' ? spaceConfig.tulisUrl : '../tulis/';
+  const tulisBase = tulisUrl.endsWith('/') ? tulisUrl : `${tulisUrl}/`;
 
   if (noJsFallback) noJsFallback.hidden = true;
 
   const findAuthor = (aid) =>
     authors.find((a) => a && typeof a.author_id === 'string' && a.author_id === aid) || null;
 
+  const authorEditorUrl = (author) => {
+    if (!author || author.role !== 'author') return tulisUrl;
+    return `${tulisBase}${encodeURIComponent(author.author_id)}/`;
+  };
+
+  const applyEditorLinks = (author) => {
+    const editorUrl = authorEditorUrl(author);
+    const newUrl = author && author.role === 'author' ? `${editorUrl}#/collections/artikel/new` : tulisUrl;
+    for (const link of document.querySelectorAll('[data-editor-link]')) {
+      link.href = editorUrl;
+    }
+    for (const link of document.querySelectorAll('[data-editor-new]')) {
+      link.href = newUrl;
+    }
+    const emptyLink = document.querySelector('#author-articles-empty a');
+    if (emptyLink) emptyLink.href = newUrl;
+  };
+
   const renderWorkspace = () => {
     const storedId = readStoredAuthorId();
     const author = findAuthor(storedId);
+    applyEditorLinks(author);
     if (!author) {
       pickerPrompt.hidden = false;
       workspace.hidden = true;
@@ -544,7 +567,7 @@ function initAuthorWorkspace() {
     let hasPick = false;
     for (const art of mine) {
       if (art.kategori) uniqueCategories.add(art.kategori);
-      if (art.editor_pick === true) hasPick = true;
+      if (art.highlighted === true) hasPick = true;
     }
 
     const badges = [
@@ -622,7 +645,7 @@ function initAuthorWorkspace() {
         emptyEl.hidden = true;
         listEl.hidden = false;
         for (const art of mine) {
-          listEl.appendChild(createAuthorArticleCard(art, adminUrl));
+          listEl.appendChild(createAuthorArticleCard(art, authorEditorUrl(author)));
         }
       }
     }
@@ -707,6 +730,14 @@ function initAuthorWorkspace() {
     if (!sheet) return;
     sheet.hidden = true;
   };
+
+  document.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target.closest('[data-editor-link], [data-editor-new]') : null;
+    if (!target) return;
+    if (findAuthor(readStoredAuthorId())) return;
+    event.preventDefault();
+    openPicker();
+  });
 
   if (openBtn) openBtn.addEventListener('click', openPicker);
   if (changeBtn) changeBtn.addEventListener('click', openPicker);

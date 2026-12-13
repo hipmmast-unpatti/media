@@ -5,7 +5,9 @@
 {% block content %}
 {%- set artikel_section = get_section(path="artikel/_index.md") -%}
 {%- set penulis_section = get_section(path="penulis/_index.md") -%}
-{%- set admin_url = get_url(path="admin/") -%}
+{%- set sorotan_data = load_data(path="data/sorotan.toml", required=false) -%}
+{%- set sorotan_slugs = sorotan_data.slugs | default(value=[]) -%}
+{%- set tulis_url = get_url(path="tulis/") -%}
 {%- set issue_url = "https://github.com/" ~ config.extra.github_owner ~ "/" ~ config.extra.github_repo ~ "/issues/new?template=hapus-permanen.yml" -%}
 
 <section aria-label="Sambutan penulis" class="px-page-margin pt-gutter-base">
@@ -27,7 +29,7 @@
     </div>
 
     <div class="relative z-10 w-full flex flex-col items-center gap-gutter-sm pt-gutter-xs">
-      <a href="{{ admin_url }}#/collections/artikel/new" class="w-full h-14 px-gutter-lg rounded-full bg-surface text-deep-indigo font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-indigo-tint transition-colors duration-state-change">
+      <a href="{{ tulis_url }}#/collections/artikel/new" data-editor-new class="w-full h-14 px-gutter-lg rounded-full bg-surface text-deep-indigo font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-indigo-tint transition-colors duration-state-change">
         {{ <icon name="edit" class="w-5 h-5" /> }}
         <span>Mulai menulis</span>
       </a>
@@ -73,7 +75,7 @@
       <div class="divide-y divide-outline border-t border-outline -mx-gutter-base">
         {%- set starter_steps = [
           ["github", "Buat akun GitHub", "Gratis, cuma 2 menit.", "https://github.com/signup", "Buat akun", true],
-          ["login", "Masuk ke editor", "Pakai akun GitHub dan Fine-Grained PAT.", admin_url, "Buka editor", false],
+          ["login", "Masuk ke editor", "Pakai akun GitHub dan Fine-Grained PAT.", tulis_url, "Buka editor", false],
           ["idea", "Pilih ide", "Bingung? Cek bagian Ide di bawah.", "#ide", "Lihat ide", false],
           ["draft", "Tulis draf pertamamu", "Boleh singkat dulu.", "", "", false],
           ["submit", "Kirim untuk ditinjau", "Tinggal tunggu admin.", "", "", false]
@@ -88,7 +90,7 @@
             </label>
           </div>
           {%- if step[3] != "" -%}
-          <a href="{{ step[3] }}"{% if step[5] %} target="_blank" rel="noopener noreferrer"{% endif %} class="inline-flex items-center gap-1 min-h-[44px] px-gutter-xs font-label text-label-md text-primary hover:underline shrink-0">
+          <a href="{{ step[3] }}"{% if step[0] == "login" %} data-editor-link{% endif %}{% if step[5] %} target="_blank" rel="noopener noreferrer"{% endif %} class="inline-flex items-center gap-1 min-h-[44px] px-gutter-xs font-label text-label-md text-primary hover:underline shrink-0">
             <span>{{ step[4] }}</span>
             {%- if step[5] %}{{ <icon name="open_in_new" class="w-[15px] h-[15px]" /> }}{% endif -%}
           </a>
@@ -151,7 +153,7 @@
       </p>
       <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
         <a href="{{ get_url(path='penulis/') }}" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg hover:bg-lavender-surface">Daftar penulis</a>
-        <a href="{{ admin_url }}" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-deep-indigo">Buka editor</a>
+        <a href="{{ tulis_url }}" data-editor-link class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-deep-indigo">Buka editor</a>
       </div>
     </div>
 
@@ -199,7 +201,7 @@
         </div>
 
         <div id="author-articles-empty" hidden>
-          {{ <empty_state title="Belum ada tulisan" message="Tulisan pertama memang bikin deg-degan. Tapi kamu pasti bisa." icon_name="article" cta_text="Mulai menulis" cta_url={admin_url ~ "#/collections/artikel/new"} /> }}
+          {{ <empty_state title="Belum ada tulisan" message="Tulisan pertama memang bikin deg-degan. Tapi kamu pasti bisa." icon_name="article" cta_text="Mulai menulis" cta_url={tulis_url ~ "#/collections/artikel/new"} /> }}
         </div>
 
         <div id="author-articles-list" class="flex flex-col gap-gutter-md"></div>
@@ -209,7 +211,7 @@
             <p class="font-body text-body-sm text-on-surface-muted text-pretty">
               Tulisan yang masih diproses ada di editor.
             </p>
-            <a href="{{ admin_url }}" class="inline-flex items-center min-h-[44px] px-gutter-xs font-label text-label-md text-primary hover:underline shrink-0">
+            <a href="{{ tulis_url }}" data-editor-link class="inline-flex items-center min-h-[44px] px-gutter-xs font-label text-label-md text-primary hover:underline shrink-0">
               Buka editor
             </a>
           </div>
@@ -280,6 +282,7 @@
     "title": {{ a.title | json_encode() | safe }},
     "divisi": {{ a.extra.divisi | default(value="") | json_encode() | safe }},
     "angkatan": {{ a.extra.angkatan | default(value=2024) }},
+    "role": {{ a.extra.role | default(value="author") | json_encode() | safe }},
     "url": {{ a.permalink | json_encode() | safe }}
   }{% if not loop.last %},{% endif %}
 {%- endfor -%}
@@ -287,16 +290,16 @@
 </script>
 <script type="application/json" id="space-config">
 {
-  "adminUrl": {{ admin_url | json_encode() | safe }},
+  "tulisUrl": {{ tulis_url | json_encode() | safe }},
   "issueUrl": {{ issue_url | json_encode() | safe }}
 }
 </script>
-{{ <emit_article_index artikel_pages={artikel_section.pages} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} /> }}
+{{ <emit_article_index artikel_pages={artikel_section.pages} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} sorotan_slugs={sorotan_slugs} /> }}
 {% endblock content %}
 
 {% block bottom_nav %}
 <div class="sticky bottom-0 z-30 w-full border-t border-outline bg-surface/95 backdrop-blur-md px-page-margin pt-gutter-md pb-gutter-base">
-  <a href="{{ get_url(path='admin/') }}" class="w-full h-14 px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-deep-indigo transition-colors duration-state-change">
+  <a href="{{ tulis_url }}" data-editor-link class="w-full h-14 px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-deep-indigo transition-colors duration-state-change">
     {{ <icon name="edit" class="w-5 h-5" /> }}
     <span>Buka editor</span>
   </a>

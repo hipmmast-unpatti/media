@@ -131,12 +131,12 @@
 </section>
 {% endcomponent category_nav %}
 
-{% component editor_pick_badge() %}
+{% component sorotan_badge() %}
 <span class="inline-flex items-center gap-1 px-gutter-md py-gutter-xs rounded-full bg-warm-gold text-on-surface font-label text-label-md font-semibold">
   {{ <icon name="star" class="w-[14px] h-[14px]" fill={true} /> }}
   <span>Pilihan editor</span>
 </span>
-{% endcomponent editor_pick_badge %}
+{% endcomponent sorotan_badge %}
 
 {% component cover_media(page, class="w-full h-full object-cover", loading="lazy") %}
 {%- if page.extra.cover is defined and page.extra.cover != "" -%}
@@ -178,7 +178,7 @@
 {%- endif -%}
 {% endcomponent share_button %}
 
-{% component hero_card(page, penulis_pages, kategori_list, single=false, show_pick_badge=false, loading="lazy") %}
+{% component hero_card(page, penulis_pages, kategori_list, single=false, show_sorotan_badge=false, loading="lazy", sorotan_slugs=[]) %}
 {%- set kat_slug = page.taxonomies.kategori | first | default(value="berita") -%}
 {%- set auth_id = page.extra.author_id | default(value="redaksi") -%}
 {%- set auth_name = <find_author_name author_id={auth_id} penulis_pages={penulis_pages} /> -%}
@@ -189,8 +189,8 @@
     <div class="relative z-10 h-full p-gutter-base flex flex-col justify-between">
       <div class="flex items-center gap-gutter-sm flex-wrap pr-12">
         {{ <category_chip slug={kat_slug} kategori_list={kategori_list} /> }}
-        {%- if show_pick_badge and page.extra.editor_pick is defined and page.extra.editor_pick -%}
-          {{ <editor_pick_badge /> }}
+        {%- if show_sorotan_badge and page.slug in sorotan_slugs -%}
+          {{ <sorotan_badge /> }}
         {%- endif -%}
       </div>
       <div class="flex flex-col gap-gutter-sm">
@@ -212,7 +212,7 @@
 </article>
 {% endcomponent hero_card %}
 
-{% component feed_card(page, penulis_pages, kategori_list, show_pick_badge=true) %}
+{% component feed_card(page, penulis_pages, kategori_list, show_sorotan_badge=true, sorotan_slugs=[]) %}
 {%- set kat_slug = page.taxonomies.kategori | first | default(value="berita") -%}
 {%- set auth_id = page.extra.author_id | default(value="redaksi") -%}
 {%- set auth_name = <find_author_name author_id={auth_id} penulis_pages={penulis_pages} /> -%}
@@ -229,8 +229,8 @@
         <span class="font-body text-body-sm text-on-surface-muted tabular-nums">{{ <format_tanggal date_val={page.date} /> }}</span>
       </div>
     </a>
-    {%- if show_pick_badge and page.extra.editor_pick is defined and page.extra.editor_pick -%}
-      {{ <editor_pick_badge /> }}
+    {%- if show_sorotan_badge and page.slug in sorotan_slugs -%}
+      {{ <sorotan_badge /> }}
     {%- endif -%}
   </div>
 
@@ -337,7 +337,7 @@
 </div>
 {% endcomponent empty_state %}
 
-{% component emit_article_index(artikel_pages, penulis_pages, kategori_list) %}
+{% component emit_article_index(artikel_pages, penulis_pages, kategori_list, sorotan_slugs=[]) %}
 <script type="application/json" id="article-index">
 [
 {%- for p in artikel_pages -%}
@@ -349,8 +349,8 @@
   {%- set date_label = <format_tanggal date_val={p.date} /> -%}
   {%- set minutes = p.reading_time | default(value=1) | int -%}
   {%- if minutes < 1 %}{% set minutes = 1 %}{% endif -%}
-  {%- set pick = false -%}
-  {%- if p.extra.editor_pick is defined and p.extra.editor_pick %}{% set pick = true %}{% endif -%}
+  {%- set is_highlighted = false -%}
+  {%- if p.slug in sorotan_slugs %}{% set is_highlighted = true %}{% endif -%}
   {%- set cover_url = "" -%}
   {%- if p.extra.cover is defined and p.extra.cover != "" -%}
     {%- set cover_url = get_url(path=p.path ~ p.extra.cover) -%}
@@ -367,7 +367,7 @@
     "author_id": {{ auth_id | json_encode() | safe }},
     "author_name": {{ auth_name | json_encode() | safe }},
     "minutes": {{ minutes }},
-    "editor_pick": {{ pick }},
+    "highlighted": {{ is_highlighted }},
     "cover": {{ cover_url | json_encode() | safe }},
     "cover_alt": {{ p.extra.cover_alt | default(value=p.title) | json_encode() | safe }}
   }{% if not loop.last %},{% endif %}

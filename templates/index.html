@@ -5,17 +5,20 @@
 {%- set penulis_section = get_section(path="penulis/_index.md") -%}
 {%- set all_articles = artikel_section.pages -%}
 {%- set total_articles = all_articles | length -%}
+{%- set sorotan_data = load_data(path="data/sorotan.toml", required=false) -%}
+{%- set sorotan_slugs = sorotan_data.slugs | default(value=[]) -%}
+{%- set sorotan_limit = config.extra.sorotan_max | default(value=5) | int -%}
 
 {%- set_global sorotan = [] -%}
-{%- for p in all_articles -%}
-  {%- if p.extra.editor_pick is defined and p.extra.editor_pick -%}
-    {%- set_global sorotan = [...sorotan, p] -%}
-  {%- endif -%}
+{%- for s in sorotan_slugs -%}
+  {%- for p in all_articles -%}
+    {%- if p.slug == s and (sorotan | length) < sorotan_limit -%}
+      {%- set_global sorotan = [...sorotan, p] -%}
+    {%- endif -%}
+  {%- endfor -%}
 {%- endfor -%}
 {%- if sorotan | length == 0 and total_articles > 0 -%}
   {%- set_global sorotan = all_articles[:3] -%}
-{%- elif sorotan | length > 5 -%}
-  {%- set_global sorotan = sorotan[:5] -%}
 {%- endif -%}
 
 {%- if total_articles == 0 -%}
@@ -41,7 +44,7 @@
 {%- elif sorotan | length == 1 -%}
   <section aria-labelledby="sorotan-heading" class="px-page-margin flex flex-col gap-gutter-md">
     <h1 id="sorotan-heading" class="font-headline text-headline-md text-on-surface">Sorotan</h1>
-    {{ <hero_card page={sorotan[0]} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} single={true} show_pick_badge={true} loading="eager" /> }}
+    {{ <hero_card page={sorotan[0]} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} single={true} show_sorotan_badge={true} loading="eager" sorotan_slugs={sorotan_slugs} /> }}
   </section>
 {%- else -%}
   <section aria-labelledby="sorotan-heading" class="flex flex-col gap-gutter-md">
@@ -53,7 +56,7 @@
       {%- for p in sorotan -%}
         {%- set img_load = "lazy" -%}
         {%- if loop.first %}{% set img_load = "eager" %}{% endif -%}
-        {{ <hero_card page={p} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} single={false} show_pick_badge={true} loading={img_load} /> }}
+        {{ <hero_card page={p} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} single={false} show_sorotan_badge={true} loading={img_load} sorotan_slugs={sorotan_slugs} /> }}
       {%- endfor -%}
     </div>
 
@@ -83,7 +86,7 @@
   {%- else -%}
     <div class="flex flex-col gap-gutter-base">
       {%- for p in all_articles[:6] -%}
-        {{ <feed_card page={p} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} /> }}
+        {{ <feed_card page={p} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} sorotan_slugs={sorotan_slugs} /> }}
       {%- endfor -%}
     </div>
 
@@ -96,7 +99,7 @@
 </section>
 
 {%- if total_articles > 0 -%}
-  {{ <emit_article_index artikel_pages={all_articles} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} /> }}
+  {{ <emit_article_index artikel_pages={all_articles} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} sorotan_slugs={sorotan_slugs} /> }}
 {%- endif -%}
 {% endblock content %}
 

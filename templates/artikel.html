@@ -11,6 +11,8 @@
 {% block content %}
 {%- set artikel_section = get_section(path="artikel/_index.md") -%}
 {%- set penulis_section = get_section(path="penulis/_index.md") -%}
+{%- set sorotan_data = load_data(path="data/sorotan.toml", required=false) -%}
+{%- set sorotan_slugs = sorotan_data.slugs | default(value=[]) -%}
 {%- set kat_slug = page.taxonomies.kategori | first | default(value="berita") -%}
 {%- set auth_id = page.extra.author_id | default(value="redaksi") -%}
 {%- set auth_name = <find_author_name author_id={auth_id} penulis_pages={penulis_section.pages} /> -%}
@@ -38,8 +40,8 @@
 
   <div class="flex items-center gap-gutter-sm flex-wrap justify-end">
     {{ <category_chip slug={kat_slug} kategori_list={config.extra.kategori} as_link={true} /> }}
-    {%- if page.extra.editor_pick is defined and page.extra.editor_pick -%}
-      {{ <editor_pick_badge /> }}
+    {%- if page.slug in sorotan_slugs -%}
+      {{ <sorotan_badge /> }}
     {%- endif -%}
   </div>
 </div>
@@ -120,7 +122,7 @@
 
   <div class="flex gap-gutter-md overflow-x-auto snap-x snap-mandatory px-page-margin no-scrollbar" role="region" aria-label="Artikel selanjutnya">
     {%- for p in related -%}
-      {{ <hero_card page={p} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} single={false} show_pick_badge={true} loading="lazy" /> }}
+      {{ <hero_card page={p} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} single={false} show_sorotan_badge={true} loading="lazy" sorotan_slugs={sorotan_slugs} /> }}
     {%- endfor -%}
   </div>
 </section>

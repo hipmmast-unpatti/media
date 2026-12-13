@@ -2,6 +2,8 @@
 
 {% block content %}
 {%- set penulis_section = get_section(path="penulis/_index.md") -%}
+{%- set sorotan_data = load_data(path="data/sorotan.toml", required=false) -%}
+{%- set sorotan_slugs = sorotan_data.slugs | default(value=[]) -%}
 
 {{ <category_nav kategori_list={config.extra.kategori} active_slug="" /> }}
 
@@ -13,7 +15,7 @@
   {%- else -%}
     <div class="flex flex-col gap-gutter-base">
       {%- for p in paginator.pages -%}
-        {{ <feed_card page={p} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} /> }}
+        {{ <feed_card page={p} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} sorotan_slugs={sorotan_slugs} /> }}
       {%- endfor -%}
     </div>
 
