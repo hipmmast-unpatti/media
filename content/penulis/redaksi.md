@@ -7,6 +7,7 @@ author_id = "redaksi"
 divisi = "Tim Redaksi"
 angkatan = 2024
 role = "redaksi"
+github_login = ""
 bio = ""
 instagram = ""
 tiktok = ""

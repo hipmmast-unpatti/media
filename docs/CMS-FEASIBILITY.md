@@ -90,8 +90,24 @@ Dokumentasi opsi `auth_methods`: https://sveltiacms.app/docs/backends#authentica
 
 ## Catatan CSP & Pengujian yang Tidak Dapat Dilakukan Otomatis
 
-- Sesuai `docs/security.md`, `dist/sveltia-cms.js` tetap dapat meminta aset tambahan tertentu (seperti terjemahan UI `id` atau pustaka sekunder) dari `unpkg.com` dan font dari `cdn.jsdelivr.net` apabila tidak dibundel ulang dengan Node/Vite. Karena itu, CSP pada `static/admin/index.html` mendokumentasikan setiap host secara eksplisit, dan dapat diperketat setelah pengujian browser manusia.
+- Sesuai `docs/security.md`, `dist/sveltia-cms.js` tetap dapat meminta aset tambahan tertentu (seperti terjemahan UI `id` atau pustaka sekunder) dari `unpkg.com` dan font dari `cdn.jsdelivr.net` apabila tidak dibundel ulang dengan Node/Vite. Karena itu, CSP pada `static/admin/index.html` dan `static/tulis/template.html` mendokumentasikan setiap host secara eksplisit, dan dapat diperketat setelah pengujian browser manusia.
 - **Belum diuji secara langsung (wajib diuji manusia di `docs/SETUP-MANUAL.md`):**
-  1. Login langsung ke GitHub dengan Fine-Grained PAT pada `/admin/`.
+  1. Login langsung ke GitHub dengan Fine-Grained PAT pada `/admin/` dan `/tulis/<author_id>/`.
   2. Pemuatan seluruh chunk & CSP di browser nyata (tidak ada browser/token GitHub dalam lingkungan build otomatis ini).
   3. Alur pembuatan draf, perubahan status, dan merge PR dari Sveltia CMS ke repositori GitHub nyata.
+
+---
+
+## Verifikasi Pemisahan CMS Pemilik (`/admin/`) & Halaman Penulis (`/tulis/<author_id>/`) pada Sveltia CMS v5.7.5
+
+Diverifikasi langsung terhadap berkas deklarasi tipe `package/types/public.d.ts` dan bundel `dist/sveltia-cms.js` milik `@sveltia/cms@5.7.5` (`.tools/sveltia-cms-5.7.5.tgz`):
+
+| Aspek | Hasil Verifikasi (`@sveltia/cms@5.7.5`) | Implementasi yang Dipilih |
+| --- | --- | --- |
+| **(a) Opsi koleksi `create: false`** | **Didukung** (`EntryCollectionProps.create`). Menonaktifkan tombol buat entri baru, tetapi tetap mengizinkan lihat, hapus (`delete: true`), dan perpindahan tahap Editorial Workflow. *(Catatan: `readonly: true` di level koleksi justru memblokir hapus & transisi tahap Editorial Workflow.)* | Koleksi `artikel` pada `/admin/` memakai `create: false`, `duplicate: false`, `delete: true` (tanpa `readonly: true` di level koleksi). |
+| **(b) Opsi field `readonly: true` & nested `object`** | **Didukung** (`CommonFieldProps.readonly`). Pada `sveltia-cms.js`, komponen `ObjectField` meneruskan `readonly` (`c ?? t.readonly`) ke sub-field; menyetel `readonly: true` pada `object` induk maupun setiap sub-field menjamin seluruh widget tampil hanya-baca. | Pada `/admin/`, setiap field `artikel` (`title`, `description`, `date`, `slug`, `draft`, `taxonomies` + `kategori`, `extra` + `author_id` + `cover` + `cover_alt`, `body`) diberi `readonly: true`. |
+| **(c) Opsi koleksi `filter`** | **Didukung** (`CollectionFilter`: `{ field: FieldKeyPath, value?: any \| any[], pattern?: string \| RegExp }`). `FieldKeyPath` mendukung notasi titik (`extra.author_id`) karena data entri diratakan (*flattened*). | Setiap `/tulis/<author_id>/config.yml` menyaring koleksi `artikel` dengan `filter: { field: "extra.author_id", value: "<author_id>" }`. Karena filter ini hanya di UI klien, otorisasi tulis ditegakkan di CI (`scripts/check_pr_rules.py`) + persetujuan pemilik PR. |
+| **(d) Nilai `default` field** | **Didukung** di seluruh widget (`string`, `select`, `datetime` `{{now}}`, `boolean`, dan `object.default`). | Pada `/tulis/<author_id>/config.yml`, sub-field `extra.author_id` memakai `widget: string`, `default: "<author_id>"`, dan `readonly: true` (karena koleksi `penulis` tidak dimuat di halaman penulis). |
+| **(e) `publish_mode` per koleksi & `allow_incomplete_drafts`** | **Didukung** (`CommonCollectionProps.publish_mode?: PublishModeType \| PublishModeOptions`). Terverifikasi di fungsi `lN` pada `sveltia-cms.js`: `allow_incomplete_drafts` **harus** diletakkan di dalam objek `publish_mode`, bukan di akar koleksi. | `/admin/` memakai `publish_mode: simple` secara global (untuk `penulis`, `agenda`, `pengumuman`, `halaman`, `sorotan`) dan `publish_mode: editorial_workflow` khusus pada `artikel` (fungsi `pN` mengaktifkan papan Editorial Workflow selama minimal satu koleksi memakainya). `/tulis/<author_id>/` memakai `publish_mode: { type: editorial_workflow, allow_incomplete_drafts: false }`. |
+| **(f) Pemilihan config (`link[rel="cms-config-url"]`) & berbagi 1 bundel + `chunks/`** | **Didukung penuh.** Fungsi `ZLe()` membaca `link[rel="cms-config-url"]` (asal yang sama), dan `X5e()` menyelesaikan `chunks/<nama>.js` relatif terhadap `document.currentScript.src` (`W5e`). | `/admin/index.html` memuat `./sveltia-cms.js`, sedangkan `/tulis/<author_id>/index.html` memuat `<link href="./config.yml" type="text/yaml" rel="cms-config-url">` dan `<script src="../../admin/sveltia-cms.js" defer></script>` sehingga seluruh halaman berbagi satu bundel + `chunks/` tanpa duplikasi. |
+| **Format TOML untuk `data/sorotan.toml`** | **Didukung** (`FileFormat: "toml"`). Koleksi file dengan `widget: list` + `field: { widget: relation, collection: artikel, value_field: slug }`, `max: sorotan_max`, `allow_reorder: true` menulis `slugs = [...]` ke file TOML. | Koleksi file `sorotan` di `/admin/config.yml` mengedit `data/sorotan.toml` dengan `publish_mode: simple`. |

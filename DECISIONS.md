@@ -36,3 +36,23 @@
 10. **Sintaks Komponen Tera 2.4.0 di Zola 0.23.6**
     - *Konteks:* Zola 0.23.6 menggunakan Tera 2.4.0 yang mengganti `{% macro %}` / `{% import %}` menjadi `{% component %}` global (`{{ <nama_komponen arg={val} /> }}`), mengganti `| slice(...)` dan `| concat(...)` menjadi `[start:end]` dan `[...arr, item]`, serta mewajibkan `starting_with(pat="...")` dan me-reserve parameter `body` pada komponen.
     - *Keputusan:* Seluruh template dan komponen (`templates/macros/icons.html`, `templates/macros/ui.html`, `templates/*.html`) ditulis memakai sintaks Tera 2.4.0 resmi yang terverifikasi langsung pada `.tools/zola` v0.23.6.
+
+11. **Pemisahan Entry Point CMS: `/admin/` (Pemilik) dan `/tulis/<author_id>/` (Per Penulis)**
+    - *Konteks:* Penulis tidak boleh menyunting koleksi non-artikel atau artikel milik penulis lain, sementara pemilik membutuhkan akses langsung (`simple`) untuk metadata/sorotan dan papan `editorial_workflow` (`create: false`, semua field `readonly: true`, tetap boleh `delete`) untuk meninjau & menerbitkan PR artikel.
+    - *Keputusan:* `scripts/gen_admin_config.py` menghasilkan dua jenis konfigurasi: `static/admin/config.yml` (pemilik) dan `static/tulis/<author_id>/{index.html,config.yml}` untuk setiap entri `content/penulis/` ber-role `author`. Semua halaman `/tulis/<author_id>/` berbagi bundel `../../admin/sveltia-cms.js` dan `chunks/` tanpa duplikasi karena `sveltia-cms.js` menyelesaikan path chunk relatif terhadap `document.currentScript.src`. Halaman `/tulis/` tidak ditautkan ke `/admin/`, dan halaman publik tidak pernah menautkan `/admin/`.
+
+12. **Opsi `allow_incomplete_drafts: false` di Dalam Objek `publish_mode`**
+    - *Konteks:* Inspeksi fungsi `lN()` pada `static/admin/sveltia-cms.js` v5.7.5 menunjukkan `allow_incomplete_drafts` hanya dibaca dari dalam objek `publish_mode` (`PublishModeOptions`), bukan sebagai kunci tingkat atas koleksi.
+    - *Keputusan:* Konfigurasi `/tulis/<author_id>/config.yml` menuliskan `publish_mode: { type: editorial_workflow, allow_incomplete_drafts: false }`.
+
+13. **Pemindahan Sorotan dari `extra.editor_pick` ke `data/sorotan.toml`**
+    - *Konteks:* Menyimpan `editor_pick` di front matter artikel membuka celah perubahan langsung oleh penulis atau butuh penguncian per field.
+    - *Keputusan:* `extra.editor_pick` dihapus dari skema artikel, validator, template, fixture, dan JS. Daftar sorotan terurut disimpan di `data/sorotan.toml` (`slugs = []`, maks `config.toml` `extra.sorotan_max = 5`) yang hanya dapat disunting pemilik lewat koleksi file `Sorotan` di `/admin/` (`publish_mode: simple`), sementara `artikel` di UI `/tulis/` memakai `widget: string` terkunci untuk `author_id`.
+
+14. **Aturan Catch-All `* @[GITHUB_OWNER]` di `.github/CODEOWNERS`**
+    - *Konteks:* Setiap PR (termasuk pengubah workflow atau konten) wajib mendapat persetujuan pemilik repositori karena workflow PR berasal dari cabang PR.
+    - *Keputusan:* `.github/CODEOWNERS` disederhanakan menjadi satu aturan catch-all `* @[GITHUB_OWNER]` (placeholder literal dijaga sesuai instruksi tugas, dengan pengingat di `docs/SETUP-MANUAL.md` untuk menggantinya dengan username/tim pemilik nyata sebelum peluncuran).
+
+15. **Perubahan Minimal di Luar Daftar Path Utama (`.gitignore` & `Makefile`)**
+    - *Konteks:* `static/tulis/<author_id>/` dihasilkan otomatis oleh `scripts/gen_admin_config.py` (serupa dengan `static/admin/config.yml`), dan build overlay `.build-*` di `Makefile` perlu menyertakan `data/` serta menjalankan `gen_admin_config.py --root` agar profil uji memiliki `data/sorotan.toml` dan `/tulis/<author_id>/` yang cocok.
+    - *Keputusan:* Menambahkan `static/tulis/*/` ke `.gitignore` (sambil tetap melacak `static/tulis/template.html` dan `static/tulis/index.html`) serta memperbarui `Makefile` secara minimal untuk menyalin `data/` dan memanggil `gen_admin_config.py --root` di dalam overlay `.build-*`.

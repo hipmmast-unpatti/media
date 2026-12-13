@@ -29,6 +29,7 @@ github_owner = "hipmmast-unpatti"
 github_repo = "media"
 branch = "main"
 paginate_by = 9
+sorotan_max = 5
 admin_logins = ["hipmmast"]
 
 # Info kontak organisasi (from design, admin must confirm)
