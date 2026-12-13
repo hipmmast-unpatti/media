@@ -9,7 +9,7 @@
 | B4 Governance | DONE | Commit `ac4b782`; `CODEOWNERS`, PR template, issue template `hapus-permanen.yml`, `SECURITY.md`, `CONTRIBUTING.md` |
 | B5 Docs & Setup Script | DONE | Commit `b369f13`; seluruh panduan di `docs/`, `DECISIONS.md`, `scripts/setup_github.sh` |
 | B6 Fixtures | DONE | `scripts/make_fixtures.py` menghasilkan profil `empty`, `one`, `full`; seluruh profil lulus `scripts/validate.py --root` dan `check_no_prototype.py` |
-| F1 Tokens & Assets | NOT STARTED | Belum dikerjakan |
+| F1 Tokens & Assets | DONE | `tailwind.config.js`, `static/css/input.css`, `static/css/app.css` terkompilasi, 4 font WOFF2 self-hosted di `static/fonts/`, 39 ikon inline SVG di `templates/macros/icons.html` |
 | F2 Base Layout & Macros | NOT STARTED | Belum dikerjakan |
 | F3 Page Templates | NOT STARTED | Belum dikerjakan |
 | F4 Client-Side JS | NOT STARTED | Belum dikerjakan |
