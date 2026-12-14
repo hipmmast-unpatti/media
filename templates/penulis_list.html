@@ -21,16 +21,19 @@
             {%- set_global count = count + 1 -%}
           {%- endif -%}
         {%- endfor -%}
-        {%- set initials = <author_initials name={author.title} /> -%}
+        {%- set jabatan = author.extra.jabatan | default(value="") -%}
+        {%- set bidang = author.extra.bidang | default(value="") -%}
+        {%- set foto = author.extra.foto | default(value="") -%}
+        {%- set_global meta_parts = [] -%}
+        {%- if jabatan != "" -%}{%- set_global meta_parts = [...meta_parts, jabatan] -%}{%- endif -%}
+        {%- if bidang != "" -%}{%- set_global meta_parts = [...meta_parts, bidang] -%}{%- endif -%}
         <a href="{{ author.permalink }}" class="min-h-[64px] w-full bg-surface border border-outline rounded-lg p-gutter-base flex items-center justify-between gap-gutter-md hover:bg-lavender-surface transition-colors duration-state-change">
           <div class="flex items-center gap-gutter-md min-w-0">
-            <div class="w-11 h-11 rounded-full bg-gradient-to-br from-deep-indigo to-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
-              <span class="font-headline font-bold text-label-lg">{{ initials }}</span>
-            </div>
+            {{ <author_avatar name={author.title} foto={foto} px={44} size_class="w-11 h-11" text_class="text-label-lg" loading="lazy" /> }}
             <div class="flex flex-col min-w-0">
               <span class="font-label text-label-lg text-on-surface truncate">{{ author.title }}</span>
               <span class="font-body text-body-sm text-on-surface-muted truncate tabular-nums">
-                {{ author.extra.divisi | default(value="") }} · {{ count }} artikel
+                {% if meta_parts | length > 0 %}{{ meta_parts | join(sep=" · ") }} · {% endif %}{{ count }} artikel
               </span>
             </div>
           </div>

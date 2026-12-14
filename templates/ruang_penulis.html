@@ -173,8 +173,10 @@
     <div id="author-workspace" hidden class="flex flex-col gap-gutter-lg">
       <div class="w-full bg-lavender-surface rounded-lg p-gutter-base flex items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-md min-w-0">
-          <div id="selected-author-avatar" class="w-12 h-12 rounded-full bg-gradient-to-br from-deep-indigo to-primary text-on-primary flex items-center justify-center shrink-0">
-            <span id="selected-author-initials" class="font-headline font-bold text-title-brand">HM</span>
+          <div id="selected-author-avatar" class="shrink-0">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-deep-indigo to-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="font-headline font-bold text-title-brand">HM</span>
+            </div>
           </div>
           <div class="flex flex-col min-w-0">
             <span id="selected-author-name" class="font-label text-label-lg text-on-surface truncate"></span>
@@ -277,10 +279,14 @@
 <script type="application/json" id="author-list">
 [
 {%- for a in penulis_section.pages -%}
+  {%- set foto_src = a.extra.foto | default(value="") -%}
+  {%- if foto_src != "" -%}{%- set foto_src = get_url(path=foto_src | trim_start(pat="/")) -%}{%- endif -%}
   {
     "author_id": {{ a.extra.author_id | default(value=a.slug) | json_encode() | safe }},
     "title": {{ a.title | json_encode() | safe }},
-    "divisi": {{ a.extra.divisi | default(value="") | json_encode() | safe }},
+    "bidang": {{ a.extra.bidang | default(value="") | json_encode() | safe }},
+    "jabatan": {{ a.extra.jabatan | default(value="") | json_encode() | safe }},
+    "foto": {{ foto_src | json_encode() | safe }},
     "angkatan": {{ a.extra.angkatan | default(value=2024) }},
     "role": {{ a.extra.role | default(value="author") | json_encode() | safe }},
     "url": {{ a.permalink | json_encode() | safe }}

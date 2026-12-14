@@ -17,18 +17,29 @@
 {%- set auth_id = page.extra.author_id | default(value="redaksi") -%}
 {%- set auth_name = <find_author_name author_id={auth_id} penulis_pages={penulis_section.pages} /> -%}
 {%- set auth_url = <find_author_url author_id={auth_id} penulis_pages={penulis_section.pages} /> -%}
-{%- set auth_initials = <author_initials name={auth_name} /> -%}
+{%- set_global auth_foto = "" -%}
+{%- set_global auth_jabatan = "" -%}
+{%- set_global auth_bidang = "" -%}
 
 {%- set_global auth_meta = "" -%}
 {%- for p in penulis_section.pages -%}
   {%- if p.extra.author_id is defined and p.extra.author_id == auth_id -%}
-    {%- if auth_id == "redaksi" -%}
-      {%- set_global auth_meta = p.extra.divisi ~ " · " ~ config.extra.site_tagline -%}
-    {%- elif p.extra.angkatan is defined and p.extra.divisi is defined and p.extra.divisi != "" -%}
-      {%- set_global auth_meta = "Angkatan " ~ p.extra.angkatan ~ " · " ~ p.extra.divisi -%}
-    {%- elif p.extra.divisi is defined and p.extra.divisi != "" -%}
-      {%- set_global auth_meta = p.extra.divisi -%}
+    {%- set_global auth_foto = p.extra.foto | default(value="") -%}
+    {%- set_global auth_jabatan = p.extra.jabatan | default(value="") -%}
+    {%- set_global auth_bidang = p.extra.bidang | default(value="") -%}
+    {%- set_global meta_parts = [] -%}
+    {%- if auth_id != "redaksi" and auth_jabatan != "" -%}
+      {%- set_global meta_parts = [...meta_parts, auth_jabatan] -%}
     {%- endif -%}
+    {%- if auth_bidang != "" -%}
+      {%- set_global meta_parts = [...meta_parts, auth_bidang] -%}
+    {%- endif -%}
+    {%- if auth_id == "redaksi" -%}
+      {%- set_global meta_parts = [...meta_parts, config.extra.site_tagline] -%}
+    {%- elif p.extra.angkatan is defined -%}
+      {%- set_global meta_parts = [...meta_parts, "Angkatan " ~ p.extra.angkatan] -%}
+    {%- endif -%}
+    {%- set_global auth_meta = meta_parts | join(sep=" · ") -%}
   {%- endif -%}
 {%- endfor -%}
 
@@ -82,9 +93,7 @@
 
     <a href="{{ auth_url }}" class="w-full rounded-lg border border-outline bg-surface p-gutter-base flex items-center justify-between gap-gutter-md hover:bg-lavender-surface active:bg-indigo-tint transition-colors duration-state-change">
       <div class="flex items-center gap-gutter-md min-w-0">
-        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-deep-indigo to-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
-          <span class="font-headline font-bold text-title-brand tracking-tight">{{ auth_initials }}</span>
-        </div>
+        {{ <author_avatar name={auth_name} foto={auth_foto} px={48} size_class="w-12 h-12" text_class="text-title-brand tracking-tight" loading="lazy" /> }}
         <div class="flex flex-col min-w-0">
           <span class="font-label text-label-lg text-deep-indigo truncate">{{ auth_name }}</span>
           {%- if auth_meta != "" -%}

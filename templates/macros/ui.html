@@ -38,6 +38,17 @@
 {{ out }}
 {%- endcomponent author_initials %}
 
+{% component author_avatar(name, foto="", px=44, size_class="w-11 h-11", text_class="text-label-lg", loading="lazy", ring_class="", style="") %}
+{%- if foto is defined and foto != "" -%}
+  {%- set src = foto | trim_start(pat="/") -%}
+  <img src="{{ get_url(path=src) }}" alt="{{ name }}" width="{{ px }}" height="{{ px }}" loading="{{ loading }}" decoding="async" class="{{ size_class }} rounded-full object-cover bg-lavender-surface shrink-0 {{ ring_class }}">
+{%- else -%}
+  <div aria-hidden="true" class="{{ size_class }} rounded-full bg-gradient-to-br from-deep-indigo to-primary text-on-primary flex items-center justify-center shrink-0 {{ ring_class }}">
+    <span class="font-headline font-bold {{ text_class }}"{% if style is defined and style != "" %} style="{{ style }}"{% endif %}>{{ <author_initials name={name} /> }}</span>
+  </div>
+{%- endif -%}
+{% endcomponent author_avatar %}
+
 {% component find_author_name(author_id, penulis_pages) %}
 {%- set_global found = author_id -%}
 {%- for p in penulis_pages -%}
@@ -47,6 +58,16 @@
 {%- endfor -%}
 {{ found }}
 {%- endcomponent find_author_name %}
+
+{% component find_author_foto(author_id, penulis_pages) %}
+{%- set_global found_foto = "" -%}
+{%- for p in penulis_pages -%}
+  {%- if p.extra.author_id is defined and p.extra.author_id == author_id -%}
+    {%- set_global found_foto = p.extra.foto | default(value="") -%}
+  {%- endif -%}
+{%- endfor -%}
+{{ found_foto }}
+{%- endcomponent find_author_foto %}
 
 {% component find_author_url(author_id, penulis_pages) %}
 {%- set_global url = "" -%}
@@ -216,14 +237,12 @@
 {%- set kat_slug = page.taxonomies.kategori | first | default(value="berita") -%}
 {%- set auth_id = page.extra.author_id | default(value="redaksi") -%}
 {%- set auth_name = <find_author_name author_id={auth_id} penulis_pages={penulis_pages} /> -%}
+{%- set auth_foto = <find_author_foto author_id={auth_id} penulis_pages={penulis_pages} /> -%}
 {%- set auth_url = <find_author_url author_id={auth_id} penulis_pages={penulis_pages} /> -%}
-{%- set initials = <author_initials name={auth_name} /> -%}
 <article class="w-full bg-surface border border-outline rounded-lg p-gutter-base flex flex-col gap-gutter-md">
   <div class="flex items-center justify-between gap-gutter-sm">
     <a href="{{ auth_url }}" class="flex items-center gap-gutter-sm min-w-0 group">
-      <div aria-hidden="true" class="w-10 h-10 rounded-full bg-indigo-tint text-on-indigo-tint flex items-center justify-center shrink-0">
-        <span class="font-headline font-bold text-label-lg tracking-tight">{{ initials }}</span>
-      </div>
+      {{ <author_avatar name={auth_name} foto={auth_foto} px={40} size_class="w-10 h-10" text_class="text-label-lg" loading="lazy" /> }}
       <div class="flex flex-col min-w-0">
         <span class="font-label text-label-lg text-on-surface group-hover:text-primary transition-colors duration-state-change truncate">{{ auth_name }}</span>
         <span class="font-body text-body-sm text-on-surface-muted tabular-nums">{{ <format_tanggal date_val={page.date} /> }}</span>

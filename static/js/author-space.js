@@ -59,6 +59,28 @@ function getInitials(name) {
   return out || 'HM';
 }
 
+function createAuthorAvatar(author, sizeClass, px, textClass = 'text-label-lg') {
+  if (author.foto) {
+    const img = document.createElement('img');
+    img.src = author.foto;
+    img.alt = author.title;
+    img.width = px;
+    img.height = px;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.className = `${sizeClass} rounded-full object-cover bg-lavender-surface shrink-0`;
+    return img;
+  }
+  const avatar = document.createElement('div');
+  avatar.className = `${sizeClass} rounded-full bg-gradient-to-br from-deep-indigo to-primary text-on-primary flex items-center justify-center shrink-0`;
+  avatar.setAttribute('aria-hidden', 'true');
+  const text = document.createElement('span');
+  text.className = `font-headline font-bold ${textClass}`;
+  text.textContent = getInitials(author.title);
+  avatar.appendChild(text);
+  return avatar;
+}
+
 function createIconSvg(pathData, className, viewBox = '0 -960 960 960') {
   const svg = document.createElementNS(SVG_NS, 'svg');
   svg.setAttribute('viewBox', viewBox);
@@ -547,18 +569,20 @@ function initAuthorWorkspace() {
     pickerPrompt.hidden = true;
     workspace.hidden = false;
 
-    const initialsEl = document.getElementById('selected-author-initials');
+    const avatarEl = document.getElementById('selected-author-avatar');
     const nameEl = document.getElementById('selected-author-name');
     const metaEl = document.getElementById('selected-author-meta');
-    if (initialsEl) initialsEl.textContent = getInitials(author.title);
+    if (avatarEl) {
+      avatarEl.replaceChildren(createAuthorAvatar(author, 'w-12 h-12', 48, 'text-title-brand'));
+    }
     if (nameEl) nameEl.textContent = author.title;
     if (metaEl) {
       if (author.author_id === 'redaksi') {
-        metaEl.textContent = author.divisi || 'Tim Redaksi';
-      } else if (author.divisi) {
-        metaEl.textContent = `${author.divisi} · Angkatan ${author.angkatan}`;
+        metaEl.textContent = author.bidang || 'Tim Redaksi';
       } else {
-        metaEl.textContent = `Angkatan ${author.angkatan}`;
+        const parts = [author.jabatan, author.bidang].filter(Boolean);
+        if (author.angkatan) parts.push(`Angkatan ${author.angkatan}`);
+        metaEl.textContent = parts.join(' · ');
       }
     }
 
@@ -669,14 +693,7 @@ function initAuthorWorkspace() {
       const left = document.createElement('div');
       left.className = 'flex items-center gap-gutter-md min-w-0';
 
-      const avatar = document.createElement('div');
-      avatar.className =
-        'w-10 h-10 rounded-full bg-gradient-to-br from-deep-indigo to-primary text-on-primary flex items-center justify-center shrink-0';
-      avatar.setAttribute('aria-hidden', 'true');
-      const avText = document.createElement('span');
-      avText.className = 'font-headline font-bold text-label-md';
-      avText.textContent = getInitials(author.title);
-      avatar.appendChild(avText);
+      const avatar = createAuthorAvatar(author, 'w-10 h-10', 40, 'text-label-md');
 
       const textCol = document.createElement('div');
       textCol.className = 'flex flex-col min-w-0';
@@ -688,11 +705,11 @@ function initAuthorWorkspace() {
       const metaSpan = document.createElement('span');
       metaSpan.className = 'font-body text-body-sm text-on-surface-muted truncate';
       if (author.author_id === 'redaksi') {
-        metaSpan.textContent = author.divisi || 'Tim Redaksi';
-      } else if (author.divisi) {
-        metaSpan.textContent = `${author.divisi} · Angkatan ${author.angkatan}`;
+        metaSpan.textContent = author.bidang || 'Tim Redaksi';
       } else {
-        metaSpan.textContent = `Angkatan ${author.angkatan}`;
+        const parts = [author.jabatan, author.bidang].filter(Boolean);
+        if (author.angkatan) parts.push(`Angkatan ${author.angkatan}`);
+        metaSpan.textContent = parts.join(' · ');
       }
 
       textCol.appendChild(nameSpan);

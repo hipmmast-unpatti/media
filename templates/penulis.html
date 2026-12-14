@@ -5,7 +5,7 @@
 {% block content %}
 {%- set artikel_section = get_section(path="artikel/_index.md") -%}
 {%- set aid = page.extra.author_id | default(value=page.slug) -%}
-{%- set initials = <author_initials name={page.title} /> -%}
+{%- set foto = page.extra.foto | default(value="") -%}
 {%- set sorotan_data = load_data(path="data/sorotan.toml", required=false) -%}
 {%- set sorotan_slugs = sorotan_data.slugs | default(value=[]) -%}
 
@@ -65,18 +65,24 @@
   </div>
 
   <div class="px-page-margin flex flex-col gap-gutter-md">
-    <div aria-hidden="true" class="-mt-12 relative z-10 w-24 h-24 rounded-full bg-gradient-to-br from-deep-indigo to-primary ring-4 ring-surface flex items-center justify-center shrink-0">
-      <span class="font-headline font-bold text-on-primary tracking-tight" style="font-size: 28px; line-height: 32px;">{{ initials }}</span>
+    <div class="-mt-12 relative z-10">
+      {{ <author_avatar name={page.title} foto={foto} px={96} size_class="w-24 h-24" text_class="" loading="eager" ring_class="ring-4 ring-surface" style="font-size: 28px; line-height: 32px;" /> }}
     </div>
 
     <div class="flex flex-col gap-gutter-sm">
       <h1 class="font-headline text-headline-lg text-on-surface">{{ page.title }}</h1>
 
       <div class="flex items-center gap-gutter-sm flex-wrap">
-        {%- if page.extra.divisi is defined and page.extra.divisi != "" -%}
+        {%- if aid != "redaksi" and page.extra.jabatan is defined and page.extra.jabatan != "" -%}
         <span class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-indigo-tint text-on-indigo-tint font-label text-label-md">
           {{ <icon name="work" class="w-4 h-4" /> }}
-          <span>{{ page.extra.divisi }}</span>
+          <span>{{ page.extra.jabatan }}</span>
+        </span>
+        {%- endif -%}
+        {%- if page.extra.bidang is defined and page.extra.bidang != "" -%}
+        <span class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-indigo-tint text-on-indigo-tint font-label text-label-md">
+          {{ <icon name="work" class="w-4 h-4" /> }}
+          <span>{{ page.extra.bidang }}</span>
         </span>
         {%- endif -%}
         {%- if aid == "redaksi" -%}
