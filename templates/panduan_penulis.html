@@ -3,7 +3,7 @@
 {% block main_class %}flex-1 flex flex-col gap-section pb-gutter-xl{% endblock main_class %}
 
 {% block content %}
-<nav aria-label="Daftar isi panduan" class="sticky top-16 z-20 bg-surface border-b border-outline px-page-margin py-gutter-sm flex items-center gap-gutter-sm overflow-x-auto no-scrollbar">
+<nav aria-label="Daftar isi panduan" class="sticky top-[var(--header-height)] z-20 bg-surface border-b border-outline px-page-margin py-gutter-sm flex items-center gap-gutter-sm overflow-x-auto no-scrollbar">
   <a href="#mulai" class="inline-flex items-center min-h-[36px] px-gutter-base py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md shrink-0 whitespace-nowrap">Mulai</a>
   <a href="#struktur" class="inline-flex items-center min-h-[36px] px-gutter-base py-gutter-xs rounded-full bg-surface border border-outline text-on-surface font-label text-label-md shrink-0 whitespace-nowrap hover:bg-lavender-surface">Struktur</a>
   <a href="#gaya" class="inline-flex items-center min-h-[36px] px-gutter-base py-gutter-xs rounded-full bg-surface border border-outline text-on-surface font-label text-label-md shrink-0 whitespace-nowrap hover:bg-lavender-surface">Gaya</a>
@@ -13,7 +13,7 @@
   <a href="#checklist" class="inline-flex items-center min-h-[36px] px-gutter-base py-gutter-xs rounded-full bg-surface border border-outline text-on-surface font-label text-label-md shrink-0 whitespace-nowrap hover:bg-lavender-surface">Checklist</a>
 </nav>
 
-<section id="mulai" aria-labelledby="intro-heading" class="scroll-mt-32 px-page-margin flex flex-col gap-gutter-sm">
+<section id="mulai" aria-labelledby="intro-heading" class="scroll-mt-[calc(var(--header-height)+64px)] px-page-margin flex flex-col gap-gutter-sm">
   <h1 id="intro-heading" class="font-headline text-headline-lg text-on-surface text-balance">
     Panduan menulis di HIPMMAST Media
   </h1>
@@ -22,7 +22,7 @@
   </p>
 </section>
 
-<section id="struktur" aria-labelledby="struktur-heading" class="scroll-mt-32 px-page-margin flex flex-col gap-gutter-md">
+<section id="struktur" aria-labelledby="struktur-heading" class="scroll-mt-[calc(var(--header-height)+64px)] px-page-margin flex flex-col gap-gutter-md">
   <h2 id="struktur-heading" class="font-headline text-headline-md text-on-surface">Struktur tulisan</h2>
 
   <div class="flex flex-col gap-gutter-md">
@@ -125,7 +125,7 @@
   </div>
 </section>
 
-<section id="gaya" aria-labelledby="gaya-heading" class="scroll-mt-32 px-page-margin flex flex-col gap-gutter-md">
+<section id="gaya" aria-labelledby="gaya-heading" class="scroll-mt-[calc(var(--header-height)+64px)] px-page-margin flex flex-col gap-gutter-md">
   <h2 id="gaya-heading" class="font-headline text-headline-md text-on-surface">Gaya penulisan</h2>
 
   <div class="bg-surface border border-outline rounded-lg divide-y divide-outline overflow-hidden">
@@ -158,7 +158,7 @@
   </div>
 </section>
 
-<section id="gambar" aria-labelledby="gambar-heading" class="scroll-mt-32 px-page-margin flex flex-col gap-gutter-md">
+<section id="gambar" aria-labelledby="gambar-heading" class="scroll-mt-[calc(var(--header-height)+64px)] px-page-margin flex flex-col gap-gutter-md">
   <h2 id="gambar-heading" class="font-headline text-headline-md text-on-surface">Gambar</h2>
 
   <div class="bg-surface border border-outline rounded-lg p-gutter-base grid grid-cols-[136px_1fr] gap-gutter-md items-start">
@@ -191,7 +191,7 @@
   </div>
 </section>
 
-<section id="markdown" aria-labelledby="markdown-heading" class="scroll-mt-32 px-page-margin flex flex-col gap-gutter-md">
+<section id="markdown" aria-labelledby="markdown-heading" class="scroll-mt-[calc(var(--header-height)+64px)] px-page-margin flex flex-col gap-gutter-md">
   <h2 id="markdown-heading" class="font-headline text-headline-md text-on-surface">Markdown singkat</h2>
 
   <div class="bg-surface border border-outline rounded-lg divide-y divide-outline overflow-hidden">
@@ -218,7 +218,7 @@
   </div>
 </section>
 
-<section id="kelola" aria-labelledby="kelola-heading" class="scroll-mt-32 px-page-margin flex flex-col gap-gutter-md">
+<section id="kelola" aria-labelledby="kelola-heading" class="scroll-mt-[calc(var(--header-height)+64px)] px-page-margin flex flex-col gap-gutter-md">
   <h2 id="kelola-heading" class="font-headline text-headline-md text-on-surface">Mengelola tulisan setelah terbit</h2>
 
   <div class="flex flex-col gap-gutter-sm">
@@ -322,7 +322,7 @@
   </div>
 </section>
 
-<section id="checklist" aria-labelledby="checklist-heading" class="scroll-mt-32 px-page-margin flex flex-col gap-gutter-md">
+<section id="checklist" aria-labelledby="checklist-heading" class="scroll-mt-[calc(var(--header-height)+64px)] px-page-margin flex flex-col gap-gutter-md">
   <h2 id="checklist-heading" class="font-headline text-headline-md text-on-surface">Checklist sebelum kirim</h2>
 
   <div id="guide-checklist" class="bg-surface border border-outline rounded-lg divide-y divide-outline overflow-hidden">

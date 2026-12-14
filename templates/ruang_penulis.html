@@ -40,7 +40,7 @@
   </div>
 </section>
 
-<div class="sticky top-16 z-20 bg-surface mt-gutter-md px-page-margin py-gutter-sm">
+<div class="sticky top-[var(--header-height)] z-20 bg-surface mt-gutter-md px-page-margin py-gutter-sm">
   <nav aria-label="Tab ruang penulis" class="w-full h-12 p-1 rounded-full bg-lavender-surface grid grid-cols-3 items-center gap-1">
     <a href="#mulai" data-tab-link="mulai" class="h-10 rounded-full bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change">Mulai</a>
     <a href="#tulisanku" data-tab-link="tulisanku" class="h-10 rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change">Tulisanku</a>
@@ -49,7 +49,7 @@
 </div>
 
 <div class="flex flex-col gap-section pt-gutter-md">
-  <section id="mulai" aria-labelledby="perjalanan-heading" class="scroll-mt-32 px-page-margin flex flex-col gap-gutter-md">
+  <section id="mulai" aria-labelledby="perjalanan-heading" class="scroll-mt-[calc(var(--header-height)+68px)] px-page-margin flex flex-col gap-gutter-md">
     <h2 id="perjalanan-heading" class="font-headline text-headline-md text-on-surface">Perjalanan pertamamu</h2>
 
     <div class="w-full bg-surface border border-outline rounded-xl p-gutter-base flex flex-col gap-gutter-base">
@@ -144,7 +144,7 @@
     </div>
   </section>
 
-  <section id="tulisanku" aria-labelledby="tulisanku-heading" class="scroll-mt-32 px-page-margin flex flex-col gap-gutter-md">
+  <section id="tulisanku" aria-labelledby="tulisanku-heading" class="scroll-mt-[calc(var(--header-height)+68px)] px-page-margin flex flex-col gap-gutter-md">
     <h2 id="tulisanku-heading" class="font-headline text-headline-md text-on-surface">Tulisanku</h2>
 
     <div id="author-nojs-fallback" class="w-full bg-surface border border-outline rounded-xl p-gutter-lg flex flex-col items-center text-center gap-gutter-sm">
@@ -227,7 +227,7 @@
     </div>
   </section>
 
-  <section id="ide" aria-labelledby="ide-heading" class="scroll-mt-32 px-page-margin flex flex-col gap-gutter-md">
+  <section id="ide" aria-labelledby="ide-heading" class="scroll-mt-[calc(var(--header-height)+68px)] px-page-margin flex flex-col gap-gutter-md">
     <div class="flex flex-col gap-gutter-xs">
       <h2 id="ide-heading" class="font-headline text-headline-md text-on-surface">Ide tulisan</h2>
       <p class="font-body text-body-md text-on-surface-muted">Inspirasi topik yang dekat dengan kehidupan mahasiswa Unpatti.</p>
@@ -263,7 +263,7 @@
   </section>
 </div>
 
-<div id="author-picker-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="picker-sheet-title" class="fixed inset-0 z-40 max-w-[390px] mx-auto flex flex-col justify-end bg-on-surface/45">
+<div id="author-picker-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="picker-sheet-title" class="fixed inset-0 z-50 max-w-[390px] mx-auto flex flex-col justify-end bg-on-surface/45">
   <div class="w-full bg-surface rounded-t-xl px-page-margin pt-gutter-md pb-gutter-lg max-h-[80vh] flex flex-col gap-gutter-md shadow-xl">
     <div class="w-10 h-1 rounded-full bg-outline mx-auto" aria-hidden="true"></div>
     <div class="flex items-center justify-between pt-gutter-xs">
@@ -300,11 +300,10 @@
   "issueUrl": {{ issue_url | json_encode() | safe }}
 }
 </script>
-{{ <emit_article_index artikel_pages={artikel_section.pages} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} /> }}
 {% endblock content %}
 
 {% block bottom_nav %}
-<div class="sticky bottom-0 z-30 w-full border-t border-outline bg-surface/95 backdrop-blur-md px-page-margin pt-gutter-md pb-gutter-base">
+<div class="sticky bottom-0 z-30 w-full border-t border-outline bg-surface/95 backdrop-blur-md px-page-margin pt-gutter-md pb-[calc(1rem+var(--safe-area-bottom))]">
   <a href="{{ tulis_url }}" data-editor-link class="w-full h-14 px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-deep-indigo transition-colors duration-state-change">
     {{ <icon name="edit" class="w-5 h-5" /> }}
     <span>Buka editor</span>

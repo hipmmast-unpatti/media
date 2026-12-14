@@ -97,10 +97,6 @@
     </div>
   {%- endif -%}
 </section>
-
-{%- if total_articles > 0 -%}
-  {{ <emit_article_index artikel_pages={all_articles} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} /> }}
-{%- endif -%}
 {% endblock content %}
 
 {% block scripts %}

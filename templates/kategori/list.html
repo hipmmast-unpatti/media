@@ -25,7 +25,7 @@
         {%- endif -%}
       {%- endfor -%}
       {%- if kat.slug in active_terms -%}
-      <a id="kat-{{ kat.slug }}" href="{{ get_taxonomy_url(kind='kategori', name=kat.slug) }}" class="min-h-[64px] w-full bg-surface border border-outline rounded-lg px-gutter-base py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-lavender-surface transition-colors duration-state-change">
+      <a id="kat-{{ kat.slug }}" href="{{ get_taxonomy_url(kind='kategori', name=kat.slug) }}" class="scroll-mt-[calc(var(--header-height)+16px)] min-h-[64px] w-full bg-surface border border-outline rounded-lg px-gutter-base py-gutter-md flex items-center justify-between gap-gutter-md hover:bg-lavender-surface transition-colors duration-state-change">
         <div class="flex items-center gap-gutter-md min-w-0">
           {{ <category_chip slug={kat.slug} kategori_list={config.extra.kategori} /> }}
           <span class="font-body text-body-sm text-on-surface-muted tabular-nums">{{ count }} artikel</span>
@@ -33,7 +33,7 @@
         {{ <icon name="chevron_right" class="w-5 h-5 text-on-surface-muted shrink-0" /> }}
       </a>
       {%- else -%}
-      <div id="kat-{{ kat.slug }}" class="min-h-[64px] w-full bg-surface border border-outline rounded-lg px-gutter-base py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div id="kat-{{ kat.slug }}" class="scroll-mt-[calc(var(--header-height)+16px)] min-h-[64px] w-full bg-surface border border-outline rounded-lg px-gutter-base py-gutter-md flex items-center justify-between gap-gutter-md">
         <div class="flex items-center gap-gutter-md min-w-0">
           {{ <category_chip slug={kat.slug} kategori_list={config.extra.kategori} /> }}
           <span class="font-body text-body-sm text-on-surface-muted tabular-nums">Belum ada tulisan</span>

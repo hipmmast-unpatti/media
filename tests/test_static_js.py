@@ -7,6 +7,7 @@ JS_DIR = ROOT / "static" / "js"
 
 EXPECTED_FILES = [
     "bookmarks.js",
+    "header.js",
     "saved.js",
     "share.js",
     "progress.js",

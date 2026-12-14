@@ -18,8 +18,6 @@
     {{ <empty_state title="Belum ada artikel tersimpan" message="Ketuk ikon simpan pada artikel yang ingin kamu baca nanti." icon_name="bookmark" cta_text="Jelajahi artikel" cta_url={get_url(path="/")} /> }}
   </div>
 </section>
-
-{{ <emit_article_index artikel_pages={artikel_section.pages} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} /> }}
 {% endblock content %}
 
 {% block scripts %}

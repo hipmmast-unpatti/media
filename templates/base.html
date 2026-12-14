@@ -47,7 +47,7 @@
 <html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>{% block title %}{{ page_title }}{% endblock title %}</title>
   <meta name="description" content="{% block description %}{{ page_desc }}{% endblock description %}">
   <link rel="canonical" href="{% block canonical %}{{ page_url }}{% endblock canonical %}">
@@ -75,43 +75,86 @@
   {% block head_extra %}{% endblock head_extra %}
 </head>
 <body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-primary focus:text-on-primary focus:font-label focus:text-label-lg">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-full focus:bg-primary focus:text-on-primary focus:font-label focus:text-label-lg">
     Lewati ke konten utama
   </a>
 
-  <div class="relative w-full max-w-[390px] mx-auto bg-surface min-h-screen flex flex-col">
+  <div class="relative w-full max-w-[390px] mx-auto bg-surface min-h-screen flex flex-col pt-[var(--header-height)]">
     {% block header %}
-    <header class="sticky top-0 z-30 h-16 bg-surface border-b border-outline px-page-margin flex items-center justify-between gap-gutter-sm">
-      <a href="{{ get_url(path='/') }}" class="flex items-center gap-gutter-sm shrink-0">
-        <div class="w-9 h-9 rounded-full bg-deep-indigo border-2 border-deep-indigo text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
-          {{ <brand_logo class="w-5 h-5" /> }}
-        </div>
-        <div class="flex flex-col">
-          <span class="font-title text-title-brand text-deep-indigo leading-none">HIPMMAST</span>
-          <span class="font-body text-body-brand text-on-surface-muted mt-0.5">{{ config.extra.site_tagline }}</span>
-        </div>
-      </a>
+    <header id="site-header" class="fixed top-0 inset-x-0 z-40 bg-surface pt-[var(--safe-area-top)]">
+      <div class="w-full max-w-[390px] mx-auto h-[var(--header-base-height)] bg-surface border-b border-outline px-page-margin flex items-center justify-between gap-gutter-sm">
+        <a href="{{ get_url(path='/') }}" class="flex items-center gap-gutter-sm shrink-0">
+          <div class="w-9 h-9 rounded-full bg-deep-indigo border-2 border-deep-indigo text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            {{ <brand_logo class="w-5 h-5" /> }}
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-brand text-deep-indigo leading-none">HIPMMAST</span>
+            <span class="font-body text-body-brand text-on-surface-muted mt-0.5">{{ config.extra.site_tagline }}</span>
+          </div>
+        </a>
 
-      <nav aria-label="Mode tampilan" class="inline-flex items-center rounded-full bg-lavender-surface border border-outline p-0.5 shrink-0">
-        <a href="{{ get_url(path='/') }}"{% if not is_org_mode %} aria-current="page"{% endif %} class="inline-flex items-center justify-center min-h-[36px] px-2.5 rounded-full font-label text-label-md transition-colors duration-state-change {% if not is_org_mode %}bg-primary text-on-primary font-semibold{% else %}text-on-surface-muted hover:text-on-surface{% endif %}">
-          Umum
-        </a>
-        <a href="{{ get_url(path='organisasi/') }}"{% if is_org_mode %} aria-current="page"{% endif %} class="inline-flex items-center justify-center min-h-[36px] px-2.5 rounded-full font-label text-label-md transition-colors duration-state-change {% if is_org_mode %}bg-[#9A6100] text-on-primary font-semibold{% else %}text-on-surface-muted hover:text-on-surface{% endif %}">
-          Organisasi
-        </a>
-      </nav>
+        <div class="flex-1 flex items-center justify-center min-w-0">
+          <a
+            id="mode-toggle-btn"
+            href="{% if is_org_mode %}{{ get_url(path='/') }}{% else %}{{ get_url(path='organisasi/') }}{% endif %}"
+            data-mode-toggle
+            data-mode="{% if is_org_mode %}organisasi{% else %}umum{% endif %}"
+            aria-label="{% if is_org_mode %}Media, mode organisasi. Beralih ke mode umum{% else %}Media, mode umum. Beralih ke mode organisasi{% endif %}"
+            class="mode-toggle-label inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-gutter-sm rounded-full font-body text-body-lg font-bold hover:opacity-80"
+          >Media</a>
+        </div>
 
-      <div class="flex items-center shrink-0">
-        <a href="{{ get_url(path='tersimpan/') }}" aria-label="Artikel tersimpan" title="Artikel tersimpan" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change">
-          {{ <icon name="person" class="w-5 h-5" /> }}
-        </a>
+        <div class="flex items-center shrink-0">
+          <a id="saved-panel-fallback" href="{{ get_url(path='tersimpan/') }}" aria-label="Artikel tersimpan" title="Artikel tersimpan" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change">
+            {{ <icon name="person" class="w-5 h-5" /> }}
+          </a>
+          <button
+            id="saved-panel-trigger"
+            type="button"
+            hidden
+            aria-label="Artikel tersimpan"
+            title="Artikel tersimpan"
+            aria-expanded="false"
+            aria-controls="saved-articles-panel"
+            class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change"
+          >
+            {{ <icon name="person" class="w-5 h-5" /> }}
+          </button>
+        </div>
       </div>
     </header>
+
+    <div id="saved-panel-overlay" hidden class="saved-panel-overlay fixed inset-0 top-[var(--header-height)] z-30 bg-on-surface/40">
+      <div class="w-full max-w-[390px] mx-auto px-page-margin pt-gutter-sm">
+        <section id="saved-articles-panel" role="dialog" aria-modal="false" aria-labelledby="saved-panel-title" class="saved-panel-card bg-surface border border-outline rounded-lg shadow-lg overflow-hidden">
+          <div class="flex items-center justify-between gap-gutter-sm pl-gutter-base pr-gutter-sm py-gutter-sm border-b border-outline">
+            <h2 id="saved-panel-title" class="font-headline text-headline-md text-on-surface">Artikel tersimpan</h2>
+            <button id="close-saved-panel" type="button" aria-label="Tutup panel artikel tersimpan" class="inline-flex items-center justify-center w-11 h-11 rounded-full text-on-surface-muted hover:bg-lavender-surface hover:text-on-surface transition-colors duration-state-change shrink-0">
+              {{ <icon name="close" class="w-5 h-5" /> }}
+            </button>
+          </div>
+
+          <ul id="saved-panel-list" hidden class="divide-y divide-outline max-h-[55vh] overflow-y-auto"></ul>
+
+          <div id="saved-panel-empty" class="px-gutter-base py-gutter-lg text-center flex flex-col items-center gap-gutter-xs">
+            <p class="font-label text-label-lg text-on-surface">Belum ada artikel tersimpan</p>
+            <p class="font-body text-body-sm text-on-surface-muted text-pretty">Ketuk ikon simpan pada artikel yang ingin kamu baca nanti.</p>
+          </div>
+
+          <div class="border-t border-outline px-gutter-base py-gutter-xs">
+            <a id="saved-panel-all-link" href="{{ get_url(path='tersimpan/') }}" class="inline-flex items-center gap-gutter-xs min-h-[44px] font-label text-label-lg text-primary hover:underline rounded-md">
+              <span>Lihat semua tersimpan</span>
+              {{ <icon name="chevron_right" class="w-5 h-5" /> }}
+            </a>
+          </div>
+        </section>
+      </div>
+    </div>
     {% endblock header %}
 
     {% block top_progress %}{% endblock top_progress %}
 
-    <main id="main-content" tabindex="-1" class="{% block main_class %}flex-1 flex flex-col gap-section py-gutter-lg{% endblock main_class %}">
+    <main id="main-content" tabindex="-1" class="{% block main_class %}flex-1 flex flex-col gap-section py-gutter-lg{% endblock main_class %} scroll-mt-[var(--header-height)]">
       {% block content %}{% endblock content %}
     </main>
 
@@ -126,12 +169,6 @@
           <span class="font-body text-body-brand text-on-surface-muted">{{ config.extra.site_tagline }}</span>
         </div>
       </div>
-
-      <nav aria-label="Tautan penulis" class="flex items-center justify-center gap-gutter-sm">
-        <a href="{{ get_url(path='untuk-penulis/') }}" class="inline-flex items-center min-h-[44px] px-gutter-xs font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change rounded-sm">Untuk penulis</a>
-        <span class="text-on-surface-muted/60 select-none" aria-hidden="true">·</span>
-        <a href="{{ get_url(path='panduan-penulis/') }}" class="inline-flex items-center min-h-[44px] px-gutter-xs font-label text-label-md text-on-surface-muted hover:text-primary transition-colors duration-state-change rounded-sm">Panduan penulis</a>
-      </nav>
 
       <div class="flex items-center justify-center gap-gutter-md">
         {%- set fb_href = get_url(path='organisasi/') -%}
@@ -163,7 +200,7 @@
       {%- elif current_path is starting_with(pat="/organisasi/pengumuman") -%}
         {%- set org_tab = "pengumuman" -%}
       {%- endif -%}
-    <nav aria-label="Navigasi organisasi" class="sticky bottom-0 z-30 w-full h-16 bg-surface border-t border-outline grid grid-cols-3 items-center px-gutter-sm">
+    <nav aria-label="Navigasi organisasi" class="sticky bottom-0 z-30 w-full min-h-16 bg-surface border-t border-outline grid grid-cols-3 items-center px-gutter-sm pb-[var(--safe-area-bottom)]">
       <a href="{{ get_url(path='organisasi/agenda/') }}"{% if org_tab == "agenda" %} aria-current="page"{% endif %} class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md transition-colors duration-state-change {% if org_tab == 'agenda' %}text-primary{% else %}text-on-surface-muted hover:text-on-surface{% endif %}">
         <span class="inline-flex items-center justify-center px-gutter-base py-gutter-xs rounded-full {% if org_tab == 'agenda' %}bg-indigo-tint text-primary{% endif %}">
           {{ <icon name="calendar_month" class="w-5 h-5" fill={org_tab == "agenda"} /> }}
@@ -187,9 +224,18 @@
     {% endblock bottom_nav %}
   </div>
 
-  <div id="hm-snackbar" role="status" aria-live="polite" hidden class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 max-w-[358px] w-max px-gutter-base py-gutter-md rounded-full bg-on-surface text-on-primary font-label text-label-md shadow-lg"></div>
+  {{ <share_bottom_sheet /> }}
+
+  <div id="hm-snackbar" role="status" aria-live="polite" hidden class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] max-w-[358px] w-max px-gutter-base py-gutter-md rounded-full bg-on-surface text-on-primary font-label text-label-md shadow-lg"></div>
+
+  {%- set global_artikel_section = get_section(path="artikel/_index.md") -%}
+  {%- if global_artikel_section.pages | length > 0 -%}
+    {%- set global_penulis_section = get_section(path="penulis/_index.md") -%}
+    {{ <emit_article_index artikel_pages={global_artikel_section.pages} penulis_pages={global_penulis_section.pages} kategori_list={config.extra.kategori} /> }}
+  {%- endif -%}
 
   <script type="module" src="{{ get_url(path='js/bookmarks.js') }}"></script>
+  <script type="module" src="{{ get_url(path='js/header.js') }}"></script>
   <script type="module" src="{{ get_url(path='js/share.js') }}"></script>
   {% block scripts %}{% endblock scripts %}
 </body>

@@ -129,7 +129,7 @@
     {%- set_global active_terms = [...active_terms, item.name] -%}
   {%- endfor -%}
 {%- endif -%}
-<section aria-label="Kategori artikel" class="relative">
+<section id="category-nav-section" aria-label="Kategori artikel" class="category-nav-sticky py-gutter-sm">
   <nav id="category-row" aria-label="Tautan kategori" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pl-page-margin pr-14 py-1 scroll-smooth">
     <a href="{{ get_url(path='/') }}"{% if active_slug == "" %} aria-current="page"{% endif %} class="inline-flex items-center justify-center h-9 px-gutter-base rounded-full font-label text-label-lg whitespace-nowrap shrink-0 transition-colors duration-state-change ease-state-change {% if active_slug == '' %}bg-primary text-on-primary hover:opacity-90{% else %}bg-surface border border-outline text-on-surface hover:bg-lavender-surface{% endif %}">Semua</a>
     {%- for kat in kategori_list -%}
@@ -198,6 +198,75 @@
 </button>
 {%- endif -%}
 {% endcomponent share_button %}
+
+{% component share_bottom_sheet() %}
+<div id="share-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="share-sheet-title" class="bottom-sheet-overlay fixed inset-0 z-50 flex flex-col justify-end bg-on-surface/45">
+  <div id="share-sheet-panel" class="bottom-sheet-panel w-full max-w-[390px] mx-auto bg-surface rounded-t-xl px-page-margin pt-gutter-md pb-[calc(1.5rem+var(--safe-area-bottom))] shadow-xl flex flex-col gap-gutter-md max-h-[85vh]">
+    <div id="share-sheet-handle" class="w-full py-1 flex justify-center touch-none cursor-grab" aria-hidden="true">
+      <div class="w-10 h-1 rounded-full bg-outline"></div>
+    </div>
+
+    <div class="flex items-start justify-between gap-gutter-sm">
+      <div class="flex flex-col gap-gutter-xs min-w-0">
+        <h2 id="share-sheet-title" class="font-headline text-headline-md text-on-surface">Bagikan</h2>
+        <p id="share-sheet-subtitle" class="font-body text-body-sm text-on-surface-muted line-clamp-2 text-pretty"></p>
+      </div>
+      <button id="close-share-sheet-btn" type="button" aria-label="Tutup pilihan berbagi" class="inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-full text-on-surface-muted hover:bg-lavender-surface hover:text-on-surface transition-colors duration-state-change shrink-0">
+        {{ <icon name="close" class="w-5 h-5" /> }}
+      </button>
+    </div>
+
+    <div class="grid grid-cols-3 gap-gutter-sm">
+      <button type="button" data-share-copy class="min-h-[76px] p-gutter-sm rounded-lg bg-lavender-surface/70 border border-outline flex flex-col items-center justify-center gap-gutter-xs text-center hover:bg-indigo-tint transition-colors duration-state-change">
+        <span class="w-10 h-10 rounded-full bg-surface border border-outline text-deep-indigo flex items-center justify-center shrink-0" aria-hidden="true">
+          {{ <icon name="content_copy" class="w-5 h-5" /> }}
+        </span>
+        <span class="font-label text-label-md text-on-surface leading-tight">Salin tautan</span>
+      </button>
+
+      <a data-share-link="whatsapp" data-share-base="https://wa.me/" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="min-h-[76px] p-gutter-sm rounded-lg bg-surface border border-outline flex flex-col items-center justify-center gap-gutter-xs text-center hover:bg-lavender-surface transition-colors duration-state-change">
+        <span class="w-10 h-10 rounded-full bg-cat-beasiswa text-on-cat-beasiswa flex items-center justify-center shrink-0" aria-hidden="true">
+          {{ <social_icon name="whatsapp" class="w-5 h-5" /> }}
+        </span>
+        <span class="font-label text-label-md text-on-surface leading-tight">WhatsApp</span>
+      </a>
+
+      <a data-share-link="facebook" data-share-base="https://www.facebook.com/sharer/sharer.php" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener noreferrer" class="min-h-[76px] p-gutter-sm rounded-lg bg-surface border border-outline flex flex-col items-center justify-center gap-gutter-xs text-center hover:bg-lavender-surface transition-colors duration-state-change">
+        <span class="w-10 h-10 rounded-full bg-indigo-tint text-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          {{ <social_icon name="facebook" class="w-5 h-5" /> }}
+        </span>
+        <span class="font-label text-label-md text-on-surface leading-tight">Facebook</span>
+      </a>
+
+      <a data-share-link="x" data-share-base="https://twitter.com/intent/tweet" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer" class="min-h-[76px] p-gutter-sm rounded-lg bg-surface border border-outline flex flex-col items-center justify-center gap-gutter-xs text-center hover:bg-lavender-surface transition-colors duration-state-change">
+        <span class="w-10 h-10 rounded-full bg-lavender-surface text-on-surface flex items-center justify-center shrink-0" aria-hidden="true">
+          {{ <social_icon name="x" class="w-5 h-5" /> }}
+        </span>
+        <span class="font-label text-label-md text-on-surface leading-tight">X / Twitter</span>
+      </a>
+
+      <a data-share-link="telegram" data-share-base="https://t.me/share/url" href="https://t.me/share/url" target="_blank" rel="noopener noreferrer" class="min-h-[76px] p-gutter-sm rounded-lg bg-surface border border-outline flex flex-col items-center justify-center gap-gutter-xs text-center hover:bg-lavender-surface transition-colors duration-state-change">
+        <span class="w-10 h-10 rounded-full bg-cat-kampus text-on-cat-kampus flex items-center justify-center shrink-0" aria-hidden="true">
+          {{ <social_icon name="telegram" class="w-5 h-5" /> }}
+        </span>
+        <span class="font-label text-label-md text-on-surface leading-tight">Telegram</span>
+      </a>
+
+      <a data-share-link="email" data-share-base="mailto:" href="mailto:" class="min-h-[76px] p-gutter-sm rounded-lg bg-surface border border-outline flex flex-col items-center justify-center gap-gutter-xs text-center hover:bg-lavender-surface transition-colors duration-state-change">
+        <span class="w-10 h-10 rounded-full bg-cat-budaya text-on-cat-budaya flex items-center justify-center shrink-0" aria-hidden="true">
+          {{ <icon name="mail" class="w-5 h-5" /> }}
+        </span>
+        <span class="font-label text-label-md text-on-surface leading-tight">Email</span>
+      </a>
+    </div>
+
+    <button type="button" data-share-native hidden class="w-full h-11 px-gutter-base rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-lavender-surface transition-colors duration-state-change">
+      {{ <icon name="share" class="w-[18px] h-[18px]" /> }}
+      <span>Bagikan lewat...</span>
+    </button>
+  </div>
+</div>
+{% endcomponent share_bottom_sheet %}
 
 {% component hero_card(page, penulis_pages, kategori_list, single=false, show_pick_badge=false, loading="lazy") %}
 {%- set kat_slug = page.taxonomies.kategori | first | default(value="berita") -%}
