@@ -36,7 +36,7 @@ admin_logins = ["hipmmast-unpatti"]
 instagram = "hipmmast_cab_unpatti_ambon" # from design, admin must confirm
 tiktok = "hipmmast_cab_unpatti_ambon" # from design, admin must confirm
 facebook_name = "" # from design, admin must confirm
-facebook_url = "hipmmast_cab_unpatti_ambon" # belum dikonfirmasi; kosongkan agar ikon mengarah ke /organisasi/
+facebook_url = "" # belum dikonfirmasi; kosongkan agar ikon mengarah ke /organisasi/
 sekretariat = "Sekretariat HIPMMAST Cab. Unpatti Ambon" # from design, admin must confirm
 
 [[extra.kategori]]
