@@ -12,7 +12,7 @@
 
 <section aria-label="Kanal komunikasi HIPMMAST" class="flex flex-col gap-gutter-md">
   {%- if config.extra.instagram is defined and config.extra.instagram != "" -%}
-  <a href="https://instagram.com/{{ config.extra.instagram }}" target="_blank" rel="noopener noreferrer" class="min-h-[56px] w-full bg-surface border border-outline rounded-lg px-gutter-base py-gutter-sm flex items-center justify-between gap-gutter-md hover:bg-lavender-surface transition-colors duration-state-change">
+  <a href="https://instagram.com/{{ config.extra.instagram }}" target="_blank" rel="noopener noreferrer" class="min-h-[56px] w-full bg-surface border border-outline rounded-lg px-gutter-base py-gutter-sm flex items-center justify-between gap-gutter-md hover:bg-lavender-surface active:bg-indigo-tint transition-colors duration-state-change cursor-pointer">
     <div class="flex items-center gap-gutter-md min-w-0">
       <div class="w-10 h-10 rounded-full bg-indigo-tint text-primary flex items-center justify-center shrink-0" aria-hidden="true">
         {{ <social_icon name="instagram" class="w-5 h-5" /> }}
@@ -30,7 +30,7 @@
   {%- endif -%}
 
   {%- if config.extra.tiktok is defined and config.extra.tiktok != "" -%}
-  <a href="https://www.tiktok.com/@{{ config.extra.tiktok }}" target="_blank" rel="noopener noreferrer" class="min-h-[56px] w-full bg-surface border border-outline rounded-lg px-gutter-base py-gutter-sm flex items-center justify-between gap-gutter-md hover:bg-lavender-surface transition-colors duration-state-change">
+  <a href="https://www.tiktok.com/@{{ config.extra.tiktok }}" target="_blank" rel="noopener noreferrer" class="min-h-[56px] w-full bg-surface border border-outline rounded-lg px-gutter-base py-gutter-sm flex items-center justify-between gap-gutter-md hover:bg-lavender-surface active:bg-indigo-tint transition-colors duration-state-change cursor-pointer">
     <div class="flex items-center gap-gutter-md min-w-0">
       <div class="w-10 h-10 rounded-full bg-indigo-tint text-primary flex items-center justify-center shrink-0" aria-hidden="true">
         {{ <social_icon name="tiktok" class="w-5 h-5" /> }}
@@ -47,88 +47,52 @@
   </a>
   {%- endif -%}
 
+  {%- set fb_handle = "" -%}
   {%- if config.extra.facebook_name is defined and config.extra.facebook_name != "" -%}
-    {%- if config.extra.facebook_url is defined and config.extra.facebook_url != "" -%}
-    <a href="{{ config.extra.facebook_url }}" target="_blank" rel="noopener noreferrer" class="min-h-[56px] w-full bg-surface border border-outline rounded-lg px-gutter-base py-gutter-sm flex items-center justify-between gap-gutter-md hover:bg-lavender-surface transition-colors duration-state-change">
-      <div class="flex items-center gap-gutter-md min-w-0">
-        <div class="w-10 h-10 rounded-full bg-indigo-tint text-primary flex items-center justify-center shrink-0" aria-hidden="true">
-          {{ <social_icon name="facebook" class="w-5 h-5" /> }}
-        </div>
-        <div class="flex flex-col min-w-0">
-          <span class="font-label text-label-lg text-on-surface">Facebook</span>
-          <span class="font-body text-body-sm text-on-surface-muted truncate">{{ config.extra.facebook_name }}</span>
-        </div>
-      </div>
-      <span class="inline-flex items-center gap-1 font-label text-label-lg text-primary shrink-0">
-        <span>Buka</span>
-        {{ <icon name="north_east" class="w-[18px] h-[18px]" /> }}
-      </span>
-    </a>
-    {%- else -%}
-    <div class="min-h-[56px] w-full bg-surface border border-outline rounded-lg px-gutter-base py-gutter-sm flex items-center gap-gutter-md">
+    {%- set fb_handle = config.extra.facebook_name -%}
+  {%- endif -%}
+  <!-- TODO: ganti URL Facebook -->
+  {%- set fb_href = "@hipmmastcabunpattiambon" -%}
+  {%- if config.extra.facebook_url is defined and config.extra.facebook_url != "" -%}
+    {%- set fb_href = config.extra.facebook_url -%}
+  {%- endif -%}
+  <a href="{{ fb_href }}" target="_blank" rel="noopener noreferrer" class="min-h-[56px] w-full bg-surface border border-outline rounded-lg px-gutter-base py-gutter-sm flex items-center justify-between gap-gutter-md hover:bg-lavender-surface active:bg-indigo-tint transition-colors duration-state-change cursor-pointer">
+    <div class="flex items-center gap-gutter-md min-w-0">
       <div class="w-10 h-10 rounded-full bg-indigo-tint text-primary flex items-center justify-center shrink-0" aria-hidden="true">
         {{ <social_icon name="facebook" class="w-5 h-5" /> }}
       </div>
       <div class="flex flex-col min-w-0">
         <span class="font-label text-label-lg text-on-surface">Facebook</span>
-        <span class="font-body text-body-sm text-on-surface-muted truncate">{{ config.extra.facebook_name }}</span>
+        <span class="font-body text-body-sm text-on-surface-muted truncate">{{ fb_handle }}</span>
       </div>
     </div>
-    {%- endif -%}
-  {%- endif -%}
+    <span class="inline-flex items-center gap-1 font-label text-label-lg text-primary shrink-0">
+      <span>Buka</span>
+      {{ <icon name="north_east" class="w-[18px] h-[18px]" /> }}
+    </span>
+  </a>
 
   {%- if config.extra.sekretariat is defined and config.extra.sekretariat != "" -%}
-  <div class="min-h-[56px] w-full bg-surface border border-outline rounded-lg px-gutter-base py-gutter-sm flex items-center gap-gutter-md">
-    <div class="w-10 h-10 rounded-full bg-indigo-tint text-primary flex items-center justify-center shrink-0" aria-hidden="true">
-      {{ <icon name="location_on" class="w-5 h-5" /> }}
-    </div>
-    <div class="flex flex-col min-w-0">
-      <span class="font-label text-label-lg text-on-surface">Sekretariat</span>
-      <span class="font-body text-body-sm text-on-surface-muted">{{ config.extra.sekretariat }}</span>
-    </div>
-  </div>
+  <!-- TODO: ganti dengan URL Google Maps sekretariat -->
+  {%- set maps_href = "https://maps.app.goo.gl/HNm2esXwtr7xbDbU6" -%}
+  {%- if config.extra.sekretariat_url is defined and config.extra.sekretariat_url != "" -%}
+    {%- set maps_href = config.extra.sekretariat_url -%}
   {%- endif -%}
-</section>
-
-<section aria-labelledby="jelajah-org-heading" class="flex flex-col gap-gutter-md">
-  <h2 id="jelajah-org-heading" class="font-headline text-headline-md text-on-surface">Informasi organisasi</h2>
-  <div class="flex flex-col gap-gutter-sm">
-    <a href="{{ get_url(path='organisasi/tentang/') }}" class="min-h-[56px] w-full bg-surface border border-outline rounded-lg px-gutter-base py-gutter-sm flex items-center justify-between gap-gutter-md hover:bg-lavender-surface transition-colors duration-state-change">
-      <div class="flex items-center gap-gutter-md min-w-0">
-        <div class="w-10 h-10 rounded-full bg-indigo-tint text-primary flex items-center justify-center shrink-0" aria-hidden="true">
-          {{ <icon name="info" class="w-5 h-5" /> }}
-        </div>
-        <div class="flex flex-col min-w-0">
-          <span class="font-label text-label-lg text-on-surface">Tentang HIPMMAST</span>
-          <span class="font-body text-body-sm text-on-surface-muted">Profil organisasi dan kepengurusan</span>
-        </div>
+  <a href="{{ maps_href }}" target="_blank" rel="noopener noreferrer" aria-label="Buka lokasi {{ config.extra.sekretariat }} di Google Maps" class="min-h-[56px] w-full bg-surface border border-outline rounded-lg px-gutter-base py-gutter-sm flex items-center justify-between gap-gutter-md hover:bg-lavender-surface active:bg-indigo-tint transition-colors duration-state-change cursor-pointer">
+    <div class="flex items-center gap-gutter-md min-w-0">
+      <div class="w-10 h-10 rounded-full bg-indigo-tint text-primary flex items-center justify-center shrink-0" aria-hidden="true">
+        {{ <icon name="location_on" class="w-5 h-5" /> }}
       </div>
-      {{ <icon name="chevron_right" class="w-5 h-5 text-on-surface-muted shrink-0" /> }}
-    </a>
-    <a href="{{ get_url(path='organisasi/agenda/') }}" class="min-h-[56px] w-full bg-surface border border-outline rounded-lg px-gutter-base py-gutter-sm flex items-center justify-between gap-gutter-md hover:bg-lavender-surface transition-colors duration-state-change">
-      <div class="flex items-center gap-gutter-md min-w-0">
-        <div class="w-10 h-10 rounded-full bg-indigo-tint text-primary flex items-center justify-center shrink-0" aria-hidden="true">
-          {{ <icon name="calendar_month" class="w-5 h-5" /> }}
-        </div>
-        <div class="flex flex-col min-w-0">
-          <span class="font-label text-label-lg text-on-surface">Agenda kegiatan</span>
-          <span class="font-body text-body-sm text-on-surface-muted">Jadwal kegiatan mendatang dan arsip</span>
-        </div>
+      <div class="flex flex-col min-w-0">
+        <span class="font-label text-label-lg text-on-surface">Sekretariat</span>
+        <span class="font-body text-body-sm text-on-surface-muted">{{ config.extra.sekretariat }}</span>
       </div>
-      {{ <icon name="chevron_right" class="w-5 h-5 text-on-surface-muted shrink-0" /> }}
-    </a>
-    <a href="{{ get_url(path='organisasi/pengumuman/') }}" class="min-h-[56px] w-full bg-surface border border-outline rounded-lg px-gutter-base py-gutter-sm flex items-center justify-between gap-gutter-md hover:bg-lavender-surface transition-colors duration-state-change">
-      <div class="flex items-center gap-gutter-md min-w-0">
-        <div class="w-10 h-10 rounded-full bg-indigo-tint text-primary flex items-center justify-center shrink-0" aria-hidden="true">
-          {{ <icon name="campaign" class="w-5 h-5" /> }}
-        </div>
-        <div class="flex flex-col min-w-0">
-          <span class="font-label text-label-lg text-on-surface">Pengumuman</span>
-          <span class="font-body text-body-sm text-on-surface-muted">Informasi resmi untuk anggota</span>
-        </div>
-      </div>
-      {{ <icon name="chevron_right" class="w-5 h-5 text-on-surface-muted shrink-0" /> }}
-    </a>
-  </div>
+    </div>
+    <span class="inline-flex items-center gap-1 font-label text-label-lg text-primary shrink-0">
+      <span>Buka</span>
+      {{ <icon name="north_east" class="w-[18px] h-[18px]" /> }}
+    </span>
+  </a>
+  {%- endif -%}
 </section>
 {% endblock content %}
