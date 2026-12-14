@@ -300,7 +300,7 @@ collections:
             widget: image
             required: false
             choose_url: false
-            media_folder: "static/img/penulis"
+            media_folder: "/static/img/penulis"
             public_folder: "/img/penulis"
             hint: "Opsional, hanya atas persetujuan penulis. Rasio persegi, JPG/WebP, kecil (disarankan di bawah 300 KB)."
           - label: "Bidang"
