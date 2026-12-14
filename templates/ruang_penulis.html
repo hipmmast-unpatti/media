@@ -1,280 +1,141 @@
 {% extends "base.html" %}
 
-{% block main_class %}flex-1 flex flex-col pb-gutter-xl{% endblock main_class %}
+{% block body_class %} shell-wide{% endblock body_class %}
+
+{% block header_bar %}
+{{ <subpage_header title="Ruang penulis" back_url={get_url(path="/")} back_label="Kembali ke beranda" /> }}
+{% endblock header_bar %}
+
+{% block main_class %}flex-1 flex flex-col pt-gutter-lg pb-gutter-xl{% endblock main_class %}
 
 {% block content %}
-{%- set artikel_section = get_section(path="artikel/_index.md") -%}
 {%- set penulis_section = get_section(path="penulis/_index.md") -%}
-{%- set sorotan_data = load_data(path="data/sorotan.toml", required=false) -%}
-{%- set sorotan_slugs = sorotan_data.slugs | default(value=[]) -%}
 {%- set tulis_url = get_url(path="tulis/") -%}
+{%- set panduan_url = get_url(path="panduan-penulis/") -%}
 {%- set issue_url = "https://github.com/" ~ config.extra.github_owner ~ "/" ~ config.extra.github_repo ~ "/issues/new?template=hapus-permanen.yml" -%}
 
-<section aria-label="Sambutan penulis" class="px-page-margin pt-gutter-base">
-  <div class="relative w-full bg-gradient-to-br from-deep-indigo to-primary rounded-xl overflow-hidden px-gutter-base pt-gutter-lg pb-gutter-lg flex flex-col items-start gap-gutter-base">
-    <div class="absolute -top-10 -right-8 w-40 h-40 rounded-full bg-on-primary/10 pointer-events-none" aria-hidden="true"></div>
-    <div class="absolute -bottom-12 left-16 w-44 h-44 rounded-full bg-on-primary/5 pointer-events-none" aria-hidden="true"></div>
+<div class="px-page-margin h-12 flex items-center justify-between gap-gutter-md">
+  <h1 class="font-headline font-bold text-on-surface" style="font-size: 28px; line-height: 34px; letter-spacing: -0.3px;">
+    Tulisanku
+  </h1>
 
-    <span class="relative z-10 inline-flex items-center px-gutter-md py-gutter-xs rounded-full text-on-primary font-label text-label-md bg-on-primary/15">
-      Ruang penulis
-    </span>
-
-    <div class="relative z-10 flex flex-col gap-gutter-sm">
-      <h1 class="font-headline font-bold text-on-primary text-balance" style="font-size: 30px; line-height: 36px; letter-spacing: -0.3px;">
-        Hai, penulis!
-      </h1>
-      <p class="font-body text-body-lg text-on-primary/90 text-pretty">
-        Ceritamu layak dibaca. Yuk mulai dari satu paragraf.
-      </p>
-    </div>
-
-    <div class="relative z-10 w-full flex flex-col items-center gap-gutter-sm pt-gutter-xs">
-      <a href="{{ tulis_url }}#/collections/artikel/new" data-editor-new class="w-full h-14 px-gutter-lg rounded-full bg-surface text-deep-indigo font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-indigo-tint transition-colors duration-state-change">
-        {{ <icon name="edit" class="w-5 h-5" /> }}
-        <span>Mulai menulis</span>
-      </a>
-      <a href="{{ get_url(path='panduan-penulis/') }}" class="inline-flex items-center min-h-[44px] px-gutter-sm font-body text-body-md underline underline-offset-2 text-on-primary/90 hover:text-on-primary transition-colors duration-state-change rounded-sm">
-        Pertama kali? Lihat panduan singkat
-      </a>
-    </div>
-  </div>
-</section>
-
-<div class="sticky top-[var(--header-height)] z-20 bg-surface mt-gutter-md px-page-margin py-gutter-sm">
-  <nav aria-label="Tab ruang penulis" class="w-full h-12 p-1 rounded-full bg-lavender-surface grid grid-cols-3 items-center gap-1">
-    <a href="#mulai" data-tab-link="mulai" class="h-10 rounded-full bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change">Mulai</a>
-    <a href="#tulisanku" data-tab-link="tulisanku" class="h-10 rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change">Tulisanku</a>
-    <a href="#ide" data-tab-link="ide" class="h-10 rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-lg inline-flex items-center justify-center transition-colors duration-state-change">Ide</a>
-  </nav>
+  {{ <guide_lightbulb_link url={panduan_url} /> }}
 </div>
 
-<div class="flex flex-col gap-section pt-gutter-md">
-  <section id="mulai" aria-labelledby="perjalanan-heading" class="scroll-mt-[calc(var(--header-height)+68px)] px-page-margin flex flex-col gap-gutter-md">
-    <h2 id="perjalanan-heading" class="font-headline text-headline-md text-on-surface">Perjalanan pertamamu</h2>
-
-    <div class="w-full bg-surface border border-outline rounded-xl p-gutter-base flex flex-col gap-gutter-base">
-      <div class="flex items-center gap-gutter-base">
-        <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
-          <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
-            <circle cx="32" cy="32" r="26" fill="none" stroke="#ECE9FB" stroke-width="6"></circle>
-            <circle id="progress-ring-arc" cx="32" cy="32" r="26" fill="none" stroke="#4535C7" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
-          </svg>
-          <span id="progress-ring-label" class="absolute font-headline font-bold text-title-brand text-on-surface tabular-nums">0/5</span>
-        </div>
-
-        <div class="flex flex-col gap-gutter-xs min-w-0">
-          <h3 id="progress-title" class="font-headline font-bold text-on-surface text-balance" style="font-size: 18px; line-height: 24px; letter-spacing: -0.2px;">
-            Mulai dari langkah pertama
-          </h3>
-          <p class="font-body text-body-sm text-on-surface-muted text-pretty">
-            Progresmu tersimpan di perangkat ini.
-          </p>
-        </div>
-      </div>
-
-      <div class="divide-y divide-outline border-t border-outline -mx-gutter-base">
-        {%- set starter_steps = [
-          ["github", "Buat akun GitHub", "Gratis, cuma 2 menit.", "https://github.com/signup", "Buat akun", true],
-          ["login", "Masuk ke editor", "Pakai akun GitHub dan Fine-Grained PAT.", tulis_url, "Buka editor", false],
-          ["idea", "Pilih ide", "Bingung? Cek bagian Ide di bawah.", "#ide", "Lihat ide", false],
-          ["draft", "Tulis draf pertamamu", "Boleh singkat dulu.", "", "", false],
-          ["submit", "Kirim untuk ditinjau", "Tinggal tunggu admin.", "", "", false]
-        ] -%}
-        {%- for step in starter_steps -%}
-        <div class="min-h-[56px] px-gutter-base py-gutter-sm flex items-center justify-between gap-gutter-sm">
-          <div class="flex items-center gap-gutter-sm min-w-0">
-            <input type="checkbox" data-starter-step="{{ step[0] }}" id="starter-{{ step[0] }}" class="starter-check w-5 h-5 rounded-sm border-outline text-primary shrink-0 focus:ring-primary">
-            <label for="starter-{{ step[0] }}" class="flex flex-col min-w-0 cursor-pointer">
-              <span class="journey-title font-label text-label-lg text-on-surface">{{ step[1] }}</span>
-              <span class="font-body text-body-sm text-on-surface-muted">{{ step[2] }}</span>
-            </label>
-          </div>
-          {%- if step[3] != "" -%}
-          <a href="{{ step[3] }}"{% if step[0] == "login" %} data-editor-link{% endif %}{% if step[5] %} target="_blank" rel="noopener noreferrer"{% endif %} class="inline-flex items-center gap-1 min-h-[44px] px-gutter-xs font-label text-label-md text-primary hover:underline shrink-0">
-            <span>{{ step[4] }}</span>
-            {%- if step[5] %}{{ <icon name="open_in_new" class="w-[15px] h-[15px]" /> }}{% endif -%}
-          </a>
-          {%- endif -%}
-        </div>
-        {%- endfor -%}
+<div class="flex flex-col gap-section pt-gutter-base">
+  <div id="author-nojs-fallback" class="px-page-margin">
+    <div class="w-full bg-surface border border-outline rounded-xl p-gutter-lg flex flex-col items-center text-center gap-gutter-sm">
+      <p class="font-body text-body-md text-on-surface-muted text-pretty">
+        Lihat daftar profil penulis, buka panduan menulis, atau masuk ke editor untuk mengelola tulisanmu.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+        <a href="{{ get_url(path='penulis/') }}" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg hover:bg-lavender-surface transition-colors duration-state-change">Daftar penulis</a>
+        <a href="{{ panduan_url }}" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg hover:bg-lavender-surface transition-colors duration-state-change">Panduan &amp; ide</a>
+        <a href="{{ tulis_url }}" data-editor-link class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-deep-indigo transition-colors duration-state-change">Buka editor</a>
       </div>
     </div>
+  </div>
 
-    <div class="flex flex-col gap-gutter-md pt-gutter-sm">
-      <div class="flex flex-col gap-gutter-xs">
-        <h3 class="font-headline text-headline-md text-on-surface">Kerangka tulisan</h3>
-        <p class="font-body text-body-md text-on-surface-muted">Biar nggak mulai dari halaman kosong.</p>
-      </div>
-
-      <div id="template-tabs" hidden class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Pilih jenis kerangka">
-        <button type="button" role="tab" aria-selected="false" data-template-key="berita" class="template-chip inline-flex items-center h-9 px-gutter-base rounded-full bg-surface border border-outline text-on-surface font-label text-label-md hover:bg-lavender-surface transition-colors duration-state-change">Berita</button>
-        <button type="button" role="tab" aria-selected="true" data-template-key="opini" class="template-chip inline-flex items-center h-9 px-gutter-base rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">Opini</button>
-        <button type="button" role="tab" aria-selected="false" data-template-key="cerita" class="template-chip inline-flex items-center h-9 px-gutter-base rounded-full bg-surface border border-outline text-on-surface font-label text-label-md hover:bg-lavender-surface transition-colors duration-state-change">Cerita kampus</button>
-      </div>
-
-      <div id="template-preview" class="w-full bg-lavender-surface rounded-lg p-gutter-base flex flex-col gap-gutter-md">
-        <div class="flex flex-col gap-gutter-xs">
-          <span class="font-label text-label-lg text-deep-indigo">## Pembuka</span>
-          <p class="font-body text-body-sm text-on-surface-muted">Ceritakan intinya dalam 2 kalimat.</p>
+  <section id="author-identity-section" aria-label="Identitas penulis" hidden class="px-page-margin">
+    <div class="w-full bg-lavender-surface rounded-lg p-gutter-base flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <div id="selected-author-avatar" class="shrink-0">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-deep-indigo to-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="font-headline font-bold text-title-brand">HM</span>
+          </div>
         </div>
-        <div class="flex flex-col gap-gutter-xs">
-          <span class="font-label text-label-lg text-deep-indigo">## Latar belakang</span>
-          <p class="font-body text-body-sm text-on-surface-muted">Kenapa ini penting buat mahasiswa?</p>
-        </div>
-        <div class="flex flex-col gap-gutter-xs">
-          <span class="font-label text-label-lg text-deep-indigo">## Pendapatku</span>
-          <p class="font-body text-body-sm text-on-surface-muted">Tulis 2 sampai 3 alasan.</p>
-        </div>
-        <div class="flex flex-col gap-gutter-xs">
-          <span class="font-label text-label-lg text-deep-indigo">## Penutup</span>
-          <p class="font-body text-body-sm text-on-surface-muted">Apa yang kamu harapkan dari pembaca?</p>
+        <div class="flex flex-col min-w-0">
+          <span id="selected-author-name" class="font-label text-label-lg text-on-surface truncate"></span>
+          <span id="selected-author-meta" class="font-body text-body-sm text-on-surface-muted truncate"></span>
         </div>
       </div>
-
-      <div class="flex flex-col gap-gutter-sm">
-        <button id="copy-template-btn" type="button" hidden data-requires-js="copy-template" class="w-full h-12 px-gutter-lg rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-lavender-surface transition-colors duration-state-change">
-          {{ <icon name="content_copy" class="w-[18px] h-[18px]" /> }}
-          <span>Salin kerangka</span>
-        </button>
-        <textarea id="template-copy-fallback" readonly rows="4" hidden class="w-full rounded-md border border-outline bg-surface p-gutter-sm font-mono text-body-sm text-on-surface"></textarea>
-        <p class="font-body text-body-sm text-on-surface-muted text-pretty">
-          Tempel di kolom isi editor. Tanda ## membuat subjudul.
-        </p>
-      </div>
+      <button id="change-author-btn" type="button" class="inline-flex items-center min-h-[44px] px-gutter-sm font-label text-label-lg text-primary hover:underline shrink-0 rounded-sm">
+        Ganti
+      </button>
     </div>
   </section>
 
-  <section id="tulisanku" aria-labelledby="tulisanku-heading" class="scroll-mt-[calc(var(--header-height)+68px)] px-page-margin flex flex-col gap-gutter-md">
-    <h2 id="tulisanku-heading" class="font-headline text-headline-md text-on-surface">Tulisanku</h2>
-
-    <div id="author-nojs-fallback" class="w-full bg-surface border border-outline rounded-xl p-gutter-lg flex flex-col items-center text-center gap-gutter-sm">
-      <p class="font-body text-body-md text-on-surface-muted">
-        Lihat daftar profil penulis atau buka editor untuk mengelola tulisanmu.
-      </p>
-      <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
-        <a href="{{ get_url(path='penulis/') }}" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg hover:bg-lavender-surface">Daftar penulis</a>
-        <a href="{{ tulis_url }}" data-editor-link class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-deep-indigo">Buka editor</a>
-      </div>
-    </div>
-
-    <div id="author-picker-prompt" hidden class="w-full bg-surface border border-outline rounded-xl px-gutter-lg py-gutter-xl flex flex-col items-center text-center gap-gutter-base">
+  <section id="author-picker-prompt" aria-label="Pilih penulis" hidden class="px-page-margin">
+    <div class="w-full bg-surface border border-outline rounded-xl px-gutter-lg py-gutter-xl flex flex-col items-center text-center gap-gutter-base">
       <div class="w-[72px] h-[72px] rounded-full border-2 border-dotted border-primary bg-lavender-surface text-primary flex items-center justify-center" aria-hidden="true">
         {{ <icon name="person_add" class="w-8 h-8" /> }}
       </div>
       <div class="flex flex-col items-center gap-gutter-xs max-w-[260px]">
-        <h3 class="font-headline text-headline-md text-on-surface text-balance">Siapa kamu?</h3>
+        <h2 class="font-headline text-headline-md text-on-surface text-balance">Siapa kamu?</h2>
         <p class="font-body text-body-md text-on-surface-muted text-pretty">Pilih namamu supaya tulisanmu muncul di sini.</p>
       </div>
       <button id="open-author-picker-btn" type="button" class="inline-flex items-center justify-center h-12 px-gutter-xl rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-deep-indigo transition-colors duration-state-change">
         Pilih namamu
       </button>
     </div>
-
-    <div id="author-workspace" hidden class="flex flex-col gap-gutter-lg">
-      <div class="w-full bg-lavender-surface rounded-lg p-gutter-base flex items-center justify-between gap-gutter-md">
-        <div class="flex items-center gap-gutter-md min-w-0">
-          <div id="selected-author-avatar" class="shrink-0">
-            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-deep-indigo to-primary text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
-              <span class="font-headline font-bold text-title-brand">HM</span>
-            </div>
-          </div>
-          <div class="flex flex-col min-w-0">
-            <span id="selected-author-name" class="font-label text-label-lg text-on-surface truncate"></span>
-            <span id="selected-author-meta" class="font-body text-body-sm text-on-surface-muted truncate"></span>
-          </div>
-        </div>
-        <button id="change-author-btn" type="button" class="inline-flex items-center min-h-[44px] px-gutter-sm font-label text-label-lg text-primary hover:underline shrink-0">
-          Ganti
-        </button>
-      </div>
-
-      <div class="flex flex-col gap-gutter-md">
-        <div class="flex flex-col gap-gutter-xs">
-          <h3 class="font-headline text-headline-md text-on-surface">Pencapaian</h3>
-          <p class="font-body text-body-sm text-on-surface-muted">Dihitung dari tulisan terbitmu.</p>
-        </div>
-        <div id="author-achievements" class="flex gap-gutter-md overflow-x-auto snap-x snap-mandatory no-scrollbar pb-1"></div>
-      </div>
-
-      <div class="flex flex-col gap-gutter-md">
-        <div class="flex items-center gap-gutter-sm">
-          <h3 class="font-headline text-headline-md text-on-surface">Tulisanmu</h3>
-          <span id="author-article-count" class="inline-flex items-center justify-center px-gutter-sm py-0.5 rounded-full bg-indigo-tint text-on-indigo-tint font-label text-label-md tabular-nums">0</span>
-        </div>
-
-        <div id="author-articles-empty" hidden>
-          {{ <empty_state title="Belum ada tulisan" message="Tulisan pertama memang bikin deg-degan. Tapi kamu pasti bisa." icon_name="article" cta_text="Mulai menulis" cta_url={tulis_url ~ "#/collections/artikel/new"} /> }}
-        </div>
-
-        <div id="author-articles-list" class="flex flex-col gap-gutter-md"></div>
-
-        <div class="flex flex-col items-center gap-gutter-sm pt-gutter-xs">
-          <div class="w-full bg-lavender-surface rounded-lg px-gutter-base py-gutter-md flex items-center justify-between gap-gutter-sm">
-            <p class="font-body text-body-sm text-on-surface-muted text-pretty">
-              Tulisan yang masih diproses ada di editor.
-            </p>
-            <a href="{{ tulis_url }}" data-editor-link class="inline-flex items-center min-h-[44px] px-gutter-xs font-label text-label-md text-primary hover:underline shrink-0">
-              Buka editor
-            </a>
-          </div>
-
-          <a href="{{ issue_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 min-h-[44px] px-gutter-sm font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors duration-state-change">
-            <span>Perlu hapus permanen? Ajukan di sini</span>
-            {{ <icon name="open_in_new" class="w-4 h-4" /> }}
-          </a>
-        </div>
-      </div>
-    </div>
   </section>
 
-  <section id="ide" aria-labelledby="ide-heading" class="scroll-mt-[calc(var(--header-height)+68px)] px-page-margin flex flex-col gap-gutter-md">
-    <div class="flex flex-col gap-gutter-xs">
-      <h2 id="ide-heading" class="font-headline text-headline-md text-on-surface">Ide tulisan</h2>
-      <p class="font-body text-body-md text-on-surface-muted">Inspirasi topik yang dekat dengan kehidupan mahasiswa Unpatti.</p>
+  <section id="author-articles-empty" aria-label="Belum ada tulisan" hidden class="px-page-margin">
+    {{ <empty_state
+      title="Belum ada tulisan"
+      message="Tulisan pertama memang bikin deg-degan. Tapi kamu pasti bisa."
+      icon_name="article"
+      cta_text="Mulai menulis"
+      cta_url={tulis_url ~ "#/collections/artikel/new"}
+      primary_cta={true}
+      radius="xl"
+      cta_editor_new={true}
+      secondary_text="Pertama kali? Lihat panduan"
+      secondary_url={panduan_url}
+      secondary_guide={true}
+    /> }}
+  </section>
+
+  <section id="author-articles-section" aria-labelledby="tulisanmu-heading" hidden class="px-page-margin flex flex-col gap-gutter-md">
+    <div class="flex items-center gap-gutter-sm">
+      <h2 id="tulisanmu-heading" class="font-headline text-headline-md text-on-surface">Tulisanmu</h2>
+      <span id="author-article-count" class="inline-flex items-center justify-center px-gutter-sm py-0.5 rounded-full bg-indigo-tint text-on-indigo-tint font-label text-label-md tabular-nums">0</span>
     </div>
 
-    <div class="flex flex-col gap-gutter-sm">
-      {%- set idea_items = [
-        ["berita", "Liputan kegiatan himpunan atau komunitas", "Ceritakan tujuan acara, siapa yang terlibat, dan dampaknya bagi mahasiswa."],
-        ["kampus", "Tips kuliah, riset, atau manajemen waktu", "Bagikan pengalaman nyata menghadapi tugas akhir, praktikum, atau organisasi."],
-        ["budaya", "Cerita tradisi, bahasa, atau kuliner Maluku", "Angkat kebiasaan lokal yang menguatkan kebersamaan mahasiswa perantau."],
-        ["beasiswa", "Panduan mendaftar beasiswa atau pertukaran", "Rangkum syarat penting, jadwal, dan kiat menulis esai aplikasi."],
-        ["opini", "Sudut pandang tentang isu mahasiswa", "Sampaikan argumen yang santun, berdasar data atau pengalaman lapangan."]
-      ] -%}
-      {%- for idea in idea_items -%}
-      <article class="bg-surface border border-outline rounded-lg p-gutter-base flex flex-col items-start gap-gutter-xs">
-        {{ <category_chip slug={idea[0]} kategori_list={config.extra.kategori} /> }}
-        <h3 class="font-label text-label-lg text-on-surface">{{ idea[1] }}</h3>
-        <p class="font-body text-body-sm text-on-surface-muted text-pretty">{{ idea[2] }}</p>
-      </article>
-      {%- endfor -%}
-    </div>
+    <div id="author-articles-list" class="flex flex-col gap-gutter-md"></div>
 
-    <div class="w-full bg-lavender-surface rounded-xl p-gutter-base flex flex-col items-start gap-gutter-xs">
-      <h3 class="font-headline text-headline-md text-on-surface">Admin dekat kok</h3>
-      <p class="font-body text-body-md text-on-surface-muted text-pretty">
-        Tanya langsung kapan saja, atau baca panduan lengkap.
-      </p>
-      <a href="{{ get_url(path='panduan-penulis/') }}" class="inline-flex items-center gap-1 min-h-[44px] font-label text-label-lg text-primary hover:underline rounded-sm">
-        <span>Panduan penulis</span>
-        {{ <icon name="chevron_right" class="w-5 h-5" /> }}
+    <div class="flex flex-col items-center gap-gutter-sm pt-gutter-xs">
+      <button id="show-all-articles-btn" type="button" hidden class="inline-flex items-center justify-center min-h-[44px] px-gutter-base rounded-full font-label text-label-lg text-primary hover:bg-lavender-surface transition-colors duration-state-change">
+        Tampilkan semua tulisanmu
+      </button>
+
+      <div class="w-full bg-lavender-surface rounded-lg px-gutter-base py-gutter-md flex items-center justify-between gap-gutter-sm">
+        <p class="font-body text-body-sm text-on-surface-muted text-pretty">
+          Tulisan yang masih diproses ada di editor.
+        </p>
+        <a href="{{ tulis_url }}" data-editor-link class="inline-flex items-center min-h-[44px] px-gutter-xs font-label text-label-md text-primary hover:underline shrink-0 rounded-sm">
+          Buka editor
+        </a>
+      </div>
+
+      <a href="{{ issue_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 min-h-[44px] px-gutter-sm font-body text-body-sm text-on-surface-muted hover:text-primary transition-colors duration-state-change rounded-sm">
+        <span>Perlu hapus permanen? Ajukan di sini</span>
+        {{ <icon name="open_in_new" class="w-4 h-4" /> }}
       </a>
     </div>
   </section>
 </div>
 
-<div id="author-picker-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="picker-sheet-title" class="fixed inset-0 z-50 max-w-[390px] mx-auto flex flex-col justify-end bg-on-surface/45">
-  <div class="w-full bg-surface rounded-t-xl px-page-margin pt-gutter-md pb-gutter-lg max-h-[80vh] flex flex-col gap-gutter-md shadow-xl">
-    <div class="w-10 h-1 rounded-full bg-outline mx-auto" aria-hidden="true"></div>
-    <div class="flex items-center justify-between pt-gutter-xs">
-      <h2 id="picker-sheet-title" class="font-headline text-headline-md text-on-surface">Pilih namamu</h2>
-      <button id="close-author-picker-btn" type="button" aria-label="Tutup pemilih nama" class="inline-flex items-center justify-center w-11 h-11 rounded-full text-on-surface-muted hover:bg-lavender-surface transition-colors duration-state-change">
-        {{ <icon name="close" class="w-5 h-5" /> }}
-      </button>
-    </div>
-    <div id="author-picker-list" role="radiogroup" aria-label="Daftar penulis" class="overflow-y-auto flex flex-col divide-y divide-outline border border-outline rounded-lg"></div>
-  </div>
-</div>
+{% <bottom_sheet
+  id="author-picker-sheet"
+  panel_id="author-picker-panel"
+  handle_id="author-sheet-handle"
+  title_id="picker-sheet-title"
+  title="Pilih namamu"
+  close_id="close-author-picker-btn"
+  close_label="Tutup pemilih nama"
+  panel_class="pb-[max(1.25rem,var(--safe-area-bottom))]"
+> %}
+  <div id="author-picker-list" role="radiogroup" aria-label="Daftar penulis" class="overflow-y-auto flex flex-col divide-y divide-outline border border-outline rounded-lg"></div>
+
+  <p class="font-body text-body-sm text-on-surface-muted text-center text-pretty">
+    Namamu belum ada? Minta admin menambahkannya.
+  </p>
+
+  <button id="confirm-author-picker-btn" type="button" class="w-full h-12 rounded-full bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center hover:bg-deep-indigo transition-colors duration-state-change shrink-0">
+    Pilih
+  </button>
+{% </bottom_sheet> %}
 
 <script type="application/json" id="author-list">
 [
@@ -297,18 +158,14 @@
 <script type="application/json" id="space-config">
 {
   "tulisUrl": {{ tulis_url | json_encode() | safe }},
-  "issueUrl": {{ issue_url | json_encode() | safe }}
+  "issueUrl": {{ issue_url | json_encode() | safe }},
+  "panduanUrl": {{ panduan_url | json_encode() | safe }}
 }
 </script>
 {% endblock content %}
 
 {% block bottom_nav %}
-<div class="sticky bottom-0 z-30 w-full border-t border-outline bg-surface/95 backdrop-blur-md px-page-margin pt-gutter-md pb-[calc(1rem+var(--safe-area-bottom))]">
-  <a href="{{ tulis_url }}" data-editor-link class="w-full h-14 px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-deep-indigo transition-colors duration-state-change">
-    {{ <icon name="edit" class="w-5 h-5" /> }}
-    <span>Buka editor</span>
-  </a>
-</div>
+{{ <sticky_write_bar href={tulis_url ~ "#/collections/artikel/new"} id="sticky-write-bar" hidden={true} /> }}
 {% endblock bottom_nav %}
 
 {% block scripts %}

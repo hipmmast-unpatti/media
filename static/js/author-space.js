@@ -1,10 +1,10 @@
-import { isStorageAvailable, showSnackbar } from './bookmarks.js';
-import { copyText } from './share.js';
+import { isStorageAvailable } from './bookmarks.js';
+import { createBottomSheet } from './share.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const AUTHOR_STORAGE_KEY = 'hm.author.v1';
-const STARTER_STORAGE_KEY = 'hm.starter.v1';
-const RING_CIRCUMFERENCE = 163.36;
+const GUIDE_TIP_SEEN_KEY = 'hm.guide-tip-seen.v1';
+const INITIAL_ARTICLE_LIMIT = 3;
 
 const CATEGORY_TONES = {
   berita: ['bg-cat-berita', 'text-on-cat-berita'],
@@ -14,26 +14,22 @@ const CATEGORY_TONES = {
   opini: ['bg-cat-opini', 'text-on-cat-opini'],
 };
 
-const TEMPLATES = {
-  berita: [
-    ['## Pembuka', 'Ceritakan apa yang terjadi, siapa yang terlibat, kapan, dan di mana.'],
-    ['## Jalannya kegiatan', 'Susun kronologi atau poin utama acara secara ringkas.'],
-    ['## Dampak bagi mahasiswa', 'Jelaskan manfaat atau tindak lanjut kegiatan ini.'],
-    ['## Penutup', 'Tutup dengan informasi penting atau agenda berikutnya.'],
-  ],
-  opini: [
-    ['## Pembuka', 'Ceritakan intinya dalam 2 kalimat.'],
-    ['## Latar belakang', 'Kenapa ini penting buat mahasiswa?'],
-    ['## Pendapatku', 'Tulis 2 sampai 3 alasan.'],
-    ['## Penutup', 'Apa yang kamu harapkan dari pembaca?'],
-  ],
-  cerita: [
-    ['## Awal cerita', 'Gambarkan suasana atau pengalaman yang memulai kisah ini.'],
-    ['## Momen berkesan', 'Ceritakan kejadian atau tantangan utama yang kamu alami.'],
-    ['## Pelajaran', 'Bagikan hal paling berharga yang kamu pelajari.'],
-    ['## Penutup', 'Tutup dengan pesan singkat untuk sesama mahasiswa.'],
-  ],
+const ARTICLE_STATUS_STYLES = {
+  tayang: { label: 'Tayang', classes: 'bg-cat-beasiswa text-on-cat-beasiswa' },
+  draf: { label: 'Draf', classes: 'bg-lavender-surface border border-outline text-on-surface' },
+  ditinjau: { label: 'Menunggu tinjauan', classes: 'bg-indigo-tint text-on-indigo-tint' },
+  revisi: { label: 'Perlu revisi', classes: 'bg-cat-budaya text-on-cat-budaya' },
+  ditarik: { label: 'Ditarik', classes: 'bg-surface border border-outline text-on-surface-muted' },
 };
+
+const AVATAR_GRADIENTS = [
+  'linear-gradient(135deg, #2A1570, #4535C7)',
+  'linear-gradient(135deg, #0B4F47, #178577)',
+  'linear-gradient(135deg, #7A2E0B, #9C3D12)',
+  'linear-gradient(135deg, #1F5A1A, #296B23)',
+  'linear-gradient(135deg, #7A1744, #B8326B)',
+  'linear-gradient(135deg, #17123D, #2A1570)',
+];
 
 function readJsonScript(id, fallback) {
   const el = document.getElementById(id);
@@ -59,7 +55,7 @@ function getInitials(name) {
   return out || 'HM';
 }
 
-function createAuthorAvatar(author, sizeClass, px, textClass = 'text-label-lg') {
+function createAuthorAvatar(author, sizeClass, px, textClass = 'text-label-lg', gradientIdx = 0) {
   if (author.foto) {
     const img = document.createElement('img');
     img.src = author.foto;
@@ -72,7 +68,8 @@ function createAuthorAvatar(author, sizeClass, px, textClass = 'text-label-lg') 
     return img;
   }
   const avatar = document.createElement('div');
-  avatar.className = `${sizeClass} rounded-full bg-gradient-to-br from-deep-indigo to-primary text-on-primary flex items-center justify-center shrink-0`;
+  avatar.className = `${sizeClass} rounded-full text-on-primary flex items-center justify-center shrink-0`;
+  avatar.style.background = AVATAR_GRADIENTS[gradientIdx % AVATAR_GRADIENTS.length];
   avatar.setAttribute('aria-hidden', 'true');
   const text = document.createElement('span');
   text.className = `font-headline font-bold ${textClass}`;
@@ -81,17 +78,20 @@ function createAuthorAvatar(author, sizeClass, px, textClass = 'text-label-lg') 
   return avatar;
 }
 
-function createIconSvg(pathData, className, viewBox = '0 -960 960 960') {
-  const svg = document.createElementNS(SVG_NS, 'svg');
-  svg.setAttribute('viewBox', viewBox);
-  svg.setAttribute('fill', 'currentColor');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.setAttribute('class', className);
-
-  const path = document.createElementNS(SVG_NS, 'path');
-  path.setAttribute('d', pathData);
-  svg.appendChild(path);
-  return svg;
+function formatAuthorMeta(author) {
+  if (author.author_id === 'redaksi') {
+    return author.bidang ? `${author.bidang} · Cab. Unpatti` : 'Tim Redaksi · Cab. Unpatti';
+  }
+  const parts = [];
+  if (author.bidang) {
+    parts.push(author.bidang);
+  } else if (author.jabatan) {
+    parts.push(author.jabatan);
+  }
+  if (author.angkatan) {
+    parts.push(`Angkatan ${author.angkatan}`);
+  }
+  return parts.join(' · ');
 }
 
 function createBrandLogoSvg(className) {
@@ -114,212 +114,59 @@ function createBrandLogoSvg(className) {
   return svg;
 }
 
-function initTabs() {
-  const links = document.querySelectorAll('[data-tab-link]');
-  if (links.length === 0) return;
+function createStrokeIcon(type, className) {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('class', className);
 
-  const activeClasses = ['bg-primary', 'text-on-primary'];
-  const inactiveClasses = ['text-on-surface-muted', 'hover:text-on-surface'];
-
-  const setActive = (hash) => {
-    const clean = (hash || '#mulai').replace(/^#/, '');
-    const valid = clean === 'tulisanku' || clean === 'ide' ? clean : 'mulai';
-    for (const link of links) {
-      const key = link.getAttribute('data-tab-link');
-      if (key === valid) {
-        link.classList.remove(...inactiveClasses);
-        link.classList.add(...activeClasses);
-      } else {
-        link.classList.remove(...activeClasses);
-        link.classList.add(...inactiveClasses);
-      }
-    }
-  };
-
-  setActive(window.location.hash);
-  window.addEventListener('hashchange', () => setActive(window.location.hash));
-  for (const link of links) {
-    link.addEventListener('click', () => {
-      const key = link.getAttribute('data-tab-link');
-      if (key) setActive(`#${key}`);
-    });
+  if (type === 'edit') {
+    const p = document.createElementNS(SVG_NS, 'path');
+    p.setAttribute('d', 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z');
+    svg.appendChild(p);
+  } else if (type === 'visibility_off') {
+    const p = document.createElementNS(SVG_NS, 'path');
+    p.setAttribute(
+      'd',
+      'M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A10.7 10.7 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.4 4.4M6.6 6.6C4 8.4 2 12 2 12s3.5 7 10 7c1.6 0 3-.4 4.2-1'
+    );
+    svg.appendChild(p);
   }
+  return svg;
 }
 
-function readStarterSteps() {
-  try {
-    const raw = window.localStorage.getItem(STARTER_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter((s) => typeof s === 'string') : [];
-  } catch {
-    return [];
+function createRadioSvg(checked) {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute(
+    'class',
+    `radio-icon icon-svg w-[22px] h-[22px] shrink-0 ${checked ? 'text-primary' : 'text-outline'}`
+  );
+
+  const outer = document.createElementNS(SVG_NS, 'circle');
+  outer.setAttribute('cx', '12');
+  outer.setAttribute('cy', '12');
+  outer.setAttribute('r', '9');
+  svg.appendChild(outer);
+
+  if (checked) {
+    const inner = document.createElementNS(SVG_NS, 'circle');
+    inner.setAttribute('cx', '12');
+    inner.setAttribute('cy', '12');
+    inner.setAttribute('r', '4.5');
+    inner.setAttribute('fill', 'currentColor');
+    svg.appendChild(inner);
   }
-}
-
-function writeStarterSteps(steps) {
-  try {
-    window.localStorage.setItem(STARTER_STORAGE_KEY, JSON.stringify(steps));
-  } catch {
-    // Storage unavailable; keep DOM-only state for this visit
-  }
-}
-
-function initStarterChecklist() {
-  const checkboxes = document.querySelectorAll('.starter-check[data-starter-step]');
-  const arc = document.getElementById('progress-ring-arc');
-  const label = document.getElementById('progress-ring-label');
-  const title = document.getElementById('progress-title');
-  if (checkboxes.length === 0) return;
-
-  const canStore = isStorageAvailable();
-  if (canStore) {
-    const saved = readStarterSteps();
-    for (const box of checkboxes) {
-      const step = box.getAttribute('data-starter-step');
-      if (step && saved.includes(step)) {
-        box.checked = true;
-      }
-    }
-  }
-
-  const updateProgress = () => {
-    let completed = 0;
-    for (const box of checkboxes) {
-      const row = box.closest('.min-h-\\[56px\\]');
-      const titleSpan = row ? row.querySelector('.journey-title') : null;
-      if (box.checked) {
-        completed += 1;
-        if (titleSpan) {
-          titleSpan.classList.add('line-through', 'text-on-surface-muted');
-          titleSpan.classList.remove('text-on-surface');
-        }
-      } else if (titleSpan) {
-        titleSpan.classList.remove('line-through', 'text-on-surface-muted');
-        titleSpan.classList.add('text-on-surface');
-      }
-    }
-
-    const total = checkboxes.length;
-    if (arc) {
-      const offset = RING_CIRCUMFERENCE * (1 - completed / total);
-      arc.setAttribute('stroke-dashoffset', offset.toFixed(2));
-    }
-    if (label) {
-      label.textContent = `${completed}/${total}`;
-    }
-    if (title) {
-      if (completed === 0) {
-        title.textContent = 'Mulai dari langkah pertama';
-      } else if (completed === total) {
-        title.textContent = 'Semua langkah siap!';
-      } else {
-        title.textContent = `${completed} dari ${total} langkah selesai`;
-      }
-    }
-  };
-
-  updateProgress();
-
-  for (const box of checkboxes) {
-    box.addEventListener('change', () => {
-      updateProgress();
-      if (!canStore) return;
-      const done = [];
-      for (const item of checkboxes) {
-        if (item.checked) {
-          const step = item.getAttribute('data-starter-step');
-          if (step) done.push(step);
-        }
-      }
-      writeStarterSteps(done);
-    });
-  }
-}
-
-function initTemplates() {
-  const tabsWrap = document.getElementById('template-tabs');
-  const preview = document.getElementById('template-preview');
-  const copyBtn = document.getElementById('copy-template-btn');
-  const fallbackArea = document.getElementById('template-copy-fallback');
-  if (!tabsWrap || !preview) return;
-
-  tabsWrap.hidden = false;
-  if (copyBtn) copyBtn.hidden = false;
-
-  let activeKey = 'opini';
-  const chips = tabsWrap.querySelectorAll('.template-chip[data-template-key]');
-  const activeChipClasses = ['bg-primary', 'text-on-primary'];
-  const inactiveChipClasses = ['bg-surface', 'border', 'border-outline', 'text-on-surface', 'hover:bg-lavender-surface'];
-
-  const renderPreview = (key) => {
-    const sections = TEMPLATES[key] || TEMPLATES.opini;
-    activeKey = key in TEMPLATES ? key : 'opini';
-
-    for (const chip of chips) {
-      const chipKey = chip.getAttribute('data-template-key');
-      const isSelected = chipKey === activeKey;
-      chip.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-      if (isSelected) {
-        chip.classList.remove(...inactiveChipClasses);
-        chip.classList.add(...activeChipClasses);
-      } else {
-        chip.classList.remove(...activeChipClasses);
-        chip.classList.add(...inactiveChipClasses);
-      }
-    }
-
-    preview.replaceChildren();
-    for (const [heading, hint] of sections) {
-      const block = document.createElement('div');
-      block.className = 'flex flex-col gap-gutter-xs';
-
-      const h = document.createElement('span');
-      h.className = 'font-label text-label-lg text-deep-indigo';
-      h.textContent = heading;
-
-      const p = document.createElement('p');
-      p.className = 'font-body text-body-sm text-on-surface-muted';
-      p.textContent = hint;
-
-      block.appendChild(h);
-      block.appendChild(p);
-      preview.appendChild(block);
-    }
-
-    if (fallbackArea && !fallbackArea.hidden) {
-      fallbackArea.value = buildTemplateMarkdown(activeKey);
-    }
-  };
-
-  function buildTemplateMarkdown(key) {
-    const sections = TEMPLATES[key] || TEMPLATES.opini;
-    return sections.map(([heading, hint]) => `${heading}\n\n${hint}`).join('\n\n');
-  }
-
-  for (const chip of chips) {
-    chip.addEventListener('click', () => {
-      const key = chip.getAttribute('data-template-key') || 'opini';
-      renderPreview(key);
-    });
-  }
-
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      const markdown = buildTemplateMarkdown(activeKey);
-      const copied = await copyText(markdown);
-      if (copied) {
-        if (fallbackArea) fallbackArea.hidden = true;
-        showSnackbar('Kerangka disalin');
-      } else if (fallbackArea) {
-        fallbackArea.value = markdown;
-        fallbackArea.hidden = false;
-        fallbackArea.focus();
-        fallbackArea.select();
-        showSnackbar('Salin teks kerangka dari kotak di bawah');
-      }
-    });
-  }
+  return svg;
 }
 
 function readStoredAuthorId() {
@@ -340,66 +187,20 @@ function writeStoredAuthorId(authorId) {
   }
 }
 
-function createAchievementCard(badge) {
-  const card = document.createElement('div');
-  if (badge.unlocked) {
-    card.className =
-      'w-[140px] shrink-0 snap-start bg-surface border border-outline rounded-lg p-gutter-base flex flex-col items-center text-center gap-gutter-sm';
-
-    const circle = document.createElement('div');
-    circle.className = `w-12 h-12 rounded-full ${badge.bgClass} ${badge.textClass} flex items-center justify-center`;
-    circle.appendChild(createIconSvg(badge.iconPath, 'icon-svg w-6 h-6'));
-
-    const title = document.createElement('span');
-    title.className = 'font-label text-label-lg text-on-surface text-balance';
-    title.textContent = badge.title;
-
-    card.appendChild(circle);
-    card.appendChild(title);
-    return card;
+function readGuideTipSeen() {
+  try {
+    return window.localStorage.getItem(GUIDE_TIP_SEEN_KEY) === '1';
+  } catch {
+    return false;
   }
+}
 
-  card.className =
-    'w-[140px] shrink-0 snap-start bg-lavender-surface/60 border border-dashed border-outline rounded-lg p-gutter-base flex flex-col items-center text-center gap-gutter-sm';
-
-  const circle = document.createElement('div');
-  circle.className =
-    'w-12 h-12 rounded-full bg-surface border border-outline text-on-surface-muted flex items-center justify-center';
-  circle.appendChild(
-    createIconSvg(
-      'M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z',
-      'icon-svg w-[22px] h-[22px]'
-    )
-  );
-
-  const info = document.createElement('div');
-  info.className = 'w-full flex flex-col items-center gap-gutter-xs';
-
-  const title = document.createElement('span');
-  title.className = 'font-label text-label-lg text-on-surface-muted';
-  title.textContent = badge.title;
-
-  const track = document.createElement('div');
-  track.className = 'w-full h-1.5 rounded-full bg-outline overflow-hidden';
-  track.setAttribute('aria-hidden', 'true');
-
-  const fill = document.createElement('div');
-  fill.className = 'h-full rounded-full bg-primary/50';
-  const pct = badge.target > 0 ? Math.min(100, Math.round((badge.current / badge.target) * 100)) : 0;
-  fill.style.width = `${pct}%`;
-  track.appendChild(fill);
-
-  const status = document.createElement('span');
-  status.className = 'font-body text-body-sm text-on-surface-muted tabular-nums';
-  status.textContent = `${badge.current} dari ${badge.target}`;
-
-  info.appendChild(title);
-  info.appendChild(track);
-  info.appendChild(status);
-
-  card.appendChild(circle);
-  card.appendChild(info);
-  return card;
+function markGuideTipSeen() {
+  try {
+    window.localStorage.setItem(GUIDE_TIP_SEEN_KEY, '1');
+  } catch {
+    // Storage unavailable; keep session only
+  }
 }
 
 function createAuthorArticleCard(article, editorUrl) {
@@ -412,7 +213,8 @@ function createAuthorArticleCard(article, editorUrl) {
 
   const thumbWrap = document.createElement('a');
   thumbWrap.href = article.url;
-  thumbWrap.className = 'w-[72px] h-[72px] rounded-md overflow-hidden shrink-0 bg-lavender-surface block';
+  thumbWrap.className =
+    'w-[72px] h-[72px] rounded-md overflow-hidden shrink-0 bg-lavender-surface block';
   if (article.cover) {
     const img = document.createElement('img');
     img.src = article.cover;
@@ -425,7 +227,8 @@ function createAuthorArticleCard(article, editorUrl) {
     thumbWrap.appendChild(img);
   } else {
     const fb = document.createElement('div');
-    fb.className = 'cover-fallback w-full h-full flex items-center justify-center text-on-primary/30';
+    fb.className =
+      'cover-fallback w-full h-full flex items-center justify-center text-on-primary/30';
     fb.setAttribute('aria-hidden', 'true');
     fb.appendChild(createBrandLogoSvg('w-7 h-7'));
     thumbWrap.appendChild(fb);
@@ -442,10 +245,13 @@ function createAuthorArticleCard(article, editorUrl) {
   catChip.className = `inline-flex items-center px-gutter-sm py-0.5 rounded-full font-label text-label-md ${tones[0]} ${tones[1]}`;
   catChip.textContent = article.kategori_nama || article.kategori || '';
 
+  const statusKey = typeof article.status === 'string' && article.status in ARTICLE_STATUS_STYLES
+    ? article.status
+    : 'tayang';
+  const statusInfo = ARTICLE_STATUS_STYLES[statusKey];
   const statusChip = document.createElement('span');
-  statusChip.className =
-    'inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-cat-beasiswa text-on-cat-beasiswa font-label text-label-md';
-  statusChip.textContent = 'Terbit';
+  statusChip.className = `inline-flex items-center px-gutter-sm py-0.5 rounded-full font-label text-label-md ${statusInfo.classes}`;
+  statusChip.textContent = statusInfo.label;
 
   chipsRow.appendChild(catChip);
   chipsRow.appendChild(statusChip);
@@ -454,7 +260,7 @@ function createAuthorArticleCard(article, editorUrl) {
   titleLink.href = article.url;
   titleLink.className = 'group';
 
-  const heading = document.createElement('h4');
+  const heading = document.createElement('h3');
   heading.className =
     'font-headline text-title-brand text-on-surface group-hover:text-primary transition-colors duration-state-change line-clamp-2';
   heading.textContent = article.title;
@@ -480,12 +286,7 @@ function createAuthorArticleCard(article, editorUrl) {
   editLink.href = entryDeepLink;
   editLink.className =
     'h-11 px-gutter-md rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs hover:bg-lavender-surface transition-colors duration-state-change';
-  editLink.appendChild(
-    createIconSvg(
-      'M200-200h57l391-391-57-57-391 391v57Zm-80 80v-170l528-527q12-11 26.5-17t30.5-6q16 0 31 6t26 18l55 56q12 11 17.5 26t5.5 30q0 16-5.5 30.5T817-647L290-120H120Zm640-584-56-56 56 56Zm-141 85-28-29 57 57-29-28Z',
-      'icon-svg w-[18px] h-[18px]'
-    )
-  );
+  editLink.appendChild(createStrokeIcon('edit', 'icon-svg w-[18px] h-[18px]'));
   const editText = document.createElement('span');
   editText.textContent = 'Ubah';
   editLink.appendChild(editText);
@@ -494,12 +295,7 @@ function createAuthorArticleCard(article, editorUrl) {
   withdrawLink.href = entryDeepLink;
   withdrawLink.className =
     'h-11 px-gutter-md rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs hover:bg-lavender-surface transition-colors duration-state-change';
-  withdrawLink.appendChild(
-    createIconSvg(
-      'm644-428-58-58q9-47-27-88t-93-32l-58-58q17-8 34.5-12t37.5-4q75 0 127.5 52.5T660-500q0 20-4 37.5T644-428Zm128 126-58-56q38-29 67.5-63.5T832-500q-50-101-143.5-160.5T480-720q-29 0-57 4t-55 12l-62-62q41-17 84-25.5t90-8.5q151 0 269 83.5T920-500q-23 59-60.5 109.5T772-302Zm20 246L624-222q-35 11-70.5 16.5T480-200q-151 0-269-83.5T40-500q21-53 53-98.5t73-81.5L56-792l56-56 736 736-56 56ZM222-624q-29 26-53 57t-41 67q50 101 143.5 160.5T480-280q20 0 39-2.5t39-5.5l-36-38q-11 3-21 4.5t-21 1.5q-75 0-127.5-52.5T300-500q0-11 1.5-21t4.5-21l-84-82Zm319 93Zm-151 75Z',
-      'icon-svg w-[18px] h-[18px]'
-    )
-  );
+  withdrawLink.appendChild(createStrokeIcon('visibility_off', 'icon-svg w-[18px] h-[18px]'));
   const withdrawText = document.createElement('span');
   withdrawText.textContent = 'Tarik dari publik';
   withdrawLink.appendChild(withdrawText);
@@ -511,17 +307,55 @@ function createAuthorArticleCard(article, editorUrl) {
   return card;
 }
 
-function initAuthorWorkspace() {
+function redirectLegacyHashIfNeeded(panduanUrl) {
+  const h = window.location.hash.toLowerCase();
+  if (h === '#mulai' || h === '#ide' || h === '#panduan') {
+    window.location.replace(`${panduanUrl}${h}`);
+    return true;
+  }
+  if (h === '#panduan-penulis') {
+    window.location.replace(`${panduanUrl}#panduan`);
+    return true;
+  }
+  return false;
+}
+
+function initAuthorSpace() {
+  const spaceConfig = readJsonScript('space-config', {
+    tulisUrl: '../tulis/',
+    panduanUrl: '../panduan-penulis/',
+  });
+  const tulisUrl = typeof spaceConfig.tulisUrl === 'string' ? spaceConfig.tulisUrl : '../tulis/';
+  const panduanUrl =
+    typeof spaceConfig.panduanUrl === 'string' ? spaceConfig.panduanUrl : '../panduan-penulis/';
+  const tulisBase = tulisUrl.endsWith('/') ? tulisUrl : `${tulisUrl}/`;
+
+  if (redirectLegacyHashIfNeeded(panduanUrl)) {
+    return;
+  }
+
   const noJsFallback = document.getElementById('author-nojs-fallback');
+  const identitySection = document.getElementById('author-identity-section');
   const pickerPrompt = document.getElementById('author-picker-prompt');
-  const workspace = document.getElementById('author-workspace');
+  const emptySection = document.getElementById('author-articles-empty');
+  const articlesSection = document.getElementById('author-articles-section');
+  const stickyWriteBar = document.getElementById('sticky-write-bar');
+  const siteFooter = document.getElementById('site-footer');
+  const guideTooltip = document.getElementById('guide-tooltip');
+  const guideBulbLink = document.getElementById('guide-lightbulb-link');
+
   const openBtn = document.getElementById('open-author-picker-btn');
   const changeBtn = document.getElementById('change-author-btn');
+  const showAllBtn = document.getElementById('show-all-articles-btn');
+
   const sheet = document.getElementById('author-picker-sheet');
+  const sheetPanel = document.getElementById('author-picker-panel');
+  const sheetHandle = document.getElementById('author-sheet-handle');
   const closeBtn = document.getElementById('close-author-picker-btn');
+  const confirmBtn = document.getElementById('confirm-author-picker-btn');
   const pickerList = document.getElementById('author-picker-list');
 
-  if (!pickerPrompt || !workspace) return;
+  if (!pickerPrompt || !emptySection || !articlesSection) return;
   if (!isStorageAvailable()) return;
 
   const allAuthors = readJsonScript('author-list', []);
@@ -529,11 +363,11 @@ function initAuthorWorkspace() {
     (a) => a && typeof a.author_id === 'string' && a.role === 'author'
   );
   const articles = readJsonScript('article-index', []);
-  const spaceConfig = readJsonScript('space-config', { tulisUrl: '../tulis/' });
-  const tulisUrl = typeof spaceConfig.tulisUrl === 'string' ? spaceConfig.tulisUrl : '../tulis/';
-  const tulisBase = tulisUrl.endsWith('/') ? tulisUrl : `${tulisUrl}/`;
 
   if (noJsFallback) noJsFallback.hidden = true;
+
+  let showAllArticles = false;
+  let pendingAuthorId = '';
 
   const findAuthor = (aid) =>
     authors.find((a) => a && typeof a.author_id === 'string' && a.author_id === aid) || null;
@@ -545,155 +379,161 @@ function initAuthorWorkspace() {
 
   const applyEditorLinks = (author) => {
     const editorUrl = authorEditorUrl(author);
-    const newUrl = author && author.role === 'author' ? `${editorUrl}#/collections/artikel/new` : tulisUrl;
+    const newUrl =
+      author && author.role === 'author' ? `${editorUrl}#/collections/artikel/new` : tulisUrl;
     for (const link of document.querySelectorAll('[data-editor-link]')) {
       link.href = editorUrl;
     }
     for (const link of document.querySelectorAll('[data-editor-new]')) {
       link.href = newUrl;
     }
-    const emptyLink = document.querySelector('#author-articles-empty a');
-    if (emptyLink) emptyLink.href = newUrl;
   };
+
+  const setStickyBarVisible = (visible) => {
+    if (stickyWriteBar) stickyWriteBar.hidden = !visible;
+    if (siteFooter) {
+      if (visible) {
+        siteFooter.classList.remove('py-gutter-xl');
+        siteFooter.classList.add('pt-gutter-xl', 'pb-28');
+      } else {
+        siteFooter.classList.remove('pt-gutter-xl', 'pb-28');
+        siteFooter.classList.add('py-gutter-xl');
+      }
+    }
+  };
+
+  const updateGuideTooltip = (isEmptyAuthor) => {
+    if (!guideTooltip) return;
+    guideTooltip.hidden = !(isEmptyAuthor && !readGuideTipSeen());
+  };
+
+  if (guideBulbLink) {
+    guideBulbLink.addEventListener('click', () => {
+      markGuideTipSeen();
+      if (guideTooltip) guideTooltip.hidden = true;
+    });
+  }
+  for (const link of document.querySelectorAll('[data-guide-link]')) {
+    link.addEventListener('click', () => {
+      markGuideTipSeen();
+      if (guideTooltip) guideTooltip.hidden = true;
+    });
+  }
 
   const renderWorkspace = () => {
     const storedId = readStoredAuthorId();
     const author = findAuthor(storedId);
     applyEditorLinks(author);
+
     if (!author) {
+      if (identitySection) identitySection.hidden = true;
       pickerPrompt.hidden = false;
-      workspace.hidden = true;
+      emptySection.hidden = true;
+      articlesSection.hidden = true;
+      setStickyBarVisible(false);
+      updateGuideTooltip(false);
       return;
     }
 
     pickerPrompt.hidden = true;
-    workspace.hidden = false;
+    if (identitySection) identitySection.hidden = false;
+    setStickyBarVisible(true);
 
     const avatarEl = document.getElementById('selected-author-avatar');
     const nameEl = document.getElementById('selected-author-name');
     const metaEl = document.getElementById('selected-author-meta');
     if (avatarEl) {
-      avatarEl.replaceChildren(createAuthorAvatar(author, 'w-12 h-12', 48, 'text-title-brand'));
+      avatarEl.replaceChildren(createAuthorAvatar(author, 'w-12 h-12', 48, 'text-title-brand', 0));
     }
     if (nameEl) nameEl.textContent = author.title;
-    if (metaEl) {
-      if (author.author_id === 'redaksi') {
-        metaEl.textContent = author.bidang || 'Tim Redaksi';
-      } else {
-        const parts = [author.jabatan, author.bidang].filter(Boolean);
-        if (author.angkatan) parts.push(`Angkatan ${author.angkatan}`);
-        metaEl.textContent = parts.join(' · ');
-      }
-    }
+    if (metaEl) metaEl.textContent = formatAuthorMeta(author);
 
     const mine = articles.filter((art) => art && art.author_id === author.author_id);
-    const uniqueCategories = new Set();
-    let hasPick = false;
-    for (const art of mine) {
-      if (art.kategori) uniqueCategories.add(art.kategori);
-      if (art.highlighted === true) hasPick = true;
-    }
-
-    const badges = [
-      {
-        title: 'Tulisan pertama',
-        unlocked: mine.length >= 1,
-        current: mine.length,
-        target: 1,
-        bgClass: 'bg-primary',
-        textClass: 'text-on-primary',
-        iconPath:
-          'M160-400v-80h280v80H160Zm0-160v-80h440v80H160Zm0-160v-80h440v80H160Zm360 560v-123l221-220q9-9 20-13t22-4q12 0 23 4.5t20 13.5l37 37q8 9 12.5 20t4.5 22q0 11-4 22.5T863-380L643-160H520Zm300-263-37-37 37 37ZM580-220h38l121-122-18-19-19-18-122 121v38Zm141-140-19-18 37 37-18-19Z',
-      },
-      {
-        title: '5 tulisan',
-        unlocked: mine.length >= 5,
-        current: Math.min(mine.length, 5),
-        target: 5,
-        bgClass: 'bg-on-cat-kampus',
-        textClass: 'text-on-primary',
-        iconPath:
-          'M160-160q-33 0-56.5-23.5T80-240v-560q0-33 23.5-56.5T160-880h200q33 0 56.5 23.5T440-800v560q0 33-23.5 56.5T360-160H160Zm360 0q-33 0-56.5-23.5T440-240v-560q0-33 23.5-56.5T520-880h200q33 0 56.5 23.5T800-800v560q0 33-23.5 56.5T720-160H520Z',
-      },
-      {
-        title: 'Pilihan editor',
-        unlocked: hasPick,
-        current: hasPick ? 1 : 0,
-        target: 1,
-        bgClass: 'bg-warm-gold',
-        textClass: 'text-on-surface',
-        iconPath:
-          'm233-120 65-281L80-590l288-25 112-265 112 265 288 25-218 189 65 281-247-149-247 149Z',
-      },
-      {
-        title: '3 kategori',
-        unlocked: uniqueCategories.size >= 3,
-        current: Math.min(uniqueCategories.size, 3),
-        target: 3,
-        bgClass: 'bg-deep-indigo',
-        textClass: 'text-on-primary',
-        iconPath:
-          'm260-520 220-360 220 360H260ZM700-80q-75 0-127.5-52.5T520-260q0-75 52.5-127.5T700-440q75 0 127.5 52.5T880-260q0 75-52.5 127.5T700-80Zm-580-20v-320h320v320H120Z',
-      },
-      {
-        title: '10 tulisan',
-        unlocked: mine.length >= 10,
-        current: Math.min(mine.length, 10),
-        target: 10,
-        bgClass: 'bg-on-cat-budaya',
-        textClass: 'text-on-primary',
-        iconPath:
-          'M300-80q-58 0-99-41t-41-99v-520q0-58 41-99t99-41h500v600q-25 0-42.5 17.5T740-220q0 25 17.5 42.5T800-160v80H300Z',
-      },
-    ];
-
-    const achievementsEl = document.getElementById('author-achievements');
-    if (achievementsEl) {
-      achievementsEl.replaceChildren();
-      for (const badge of badges) {
-        achievementsEl.appendChild(createAchievementCard(badge));
-      }
-    }
-
     const countEl = document.getElementById('author-article-count');
     if (countEl) countEl.textContent = String(mine.length);
 
-    const emptyEl = document.getElementById('author-articles-empty');
+    if (mine.length === 0) {
+      emptySection.hidden = false;
+      articlesSection.hidden = true;
+      updateGuideTooltip(true);
+      return;
+    }
+
+    emptySection.hidden = true;
+    articlesSection.hidden = false;
+    updateGuideTooltip(false);
+
     const listEl = document.getElementById('author-articles-list');
-    if (emptyEl && listEl) {
+    if (listEl) {
       listEl.replaceChildren();
-      if (mine.length === 0) {
-        emptyEl.hidden = false;
-        listEl.hidden = true;
-      } else {
-        emptyEl.hidden = true;
-        listEl.hidden = false;
-        for (const art of mine) {
-          listEl.appendChild(createAuthorArticleCard(art, authorEditorUrl(author)));
-        }
+      const visibleItems = showAllArticles ? mine : mine.slice(0, INITIAL_ARTICLE_LIMIT);
+      for (const art of visibleItems) {
+        listEl.appendChild(createAuthorArticleCard(art, authorEditorUrl(author)));
       }
+    }
+
+    if (showAllBtn) {
+      showAllBtn.hidden = showAllArticles || mine.length <= INITIAL_ARTICLE_LIMIT;
+    }
+  };
+
+  if (showAllBtn) {
+    showAllBtn.addEventListener('click', () => {
+      showAllArticles = true;
+      renderWorkspace();
+    });
+  }
+
+  const updateRadioRowSelection = (selectedId) => {
+    pendingAuthorId = selectedId;
+    if (!pickerList) return;
+    const rows = pickerList.querySelectorAll('[role="radio"]');
+    for (const row of rows) {
+      const aid = row.getAttribute('data-author-id') || '';
+      const isSelected = aid === pendingAuthorId;
+      row.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+      row.setAttribute('tabindex', isSelected ? '0' : '-1');
+      if (isSelected) {
+        row.classList.remove('bg-surface', 'hover:bg-lavender-surface');
+        row.classList.add('bg-indigo-tint');
+      } else {
+        row.classList.remove('bg-indigo-tint');
+        row.classList.add('bg-surface', 'hover:bg-lavender-surface');
+      }
+      const oldIcon = row.querySelector('.radio-icon');
+      if (oldIcon) {
+        oldIcon.replaceWith(createRadioSvg(isSelected));
+      }
+    }
+    if (confirmBtn) {
+      confirmBtn.disabled = !pendingAuthorId;
     }
   };
 
   const renderPickerList = () => {
     if (!pickerList) return;
     pickerList.replaceChildren();
-    const currentId = readStoredAuthorId();
+    const storedId = readStoredAuthorId();
+    const initialId =
+      findAuthor(storedId)?.author_id || (authors.length > 0 ? authors[0].author_id : '');
+    pendingAuthorId = initialId;
 
-    for (const author of authors) {
-      const isSelected = author.author_id === currentId;
+    authors.forEach((author, index) => {
+      const isSelected = author.author_id === pendingAuthorId;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.setAttribute('role', 'radio');
       btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
-      btn.className = `w-full px-gutter-base py-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-lavender-surface transition-colors duration-state-change ${
-        isSelected ? 'bg-indigo-tint/60' : 'bg-surface'
+      btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+      btn.setAttribute('data-author-id', author.author_id);
+      btn.className = `author-radio-row min-h-[64px] w-full px-gutter-base py-gutter-sm flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change ${
+        isSelected ? 'bg-indigo-tint' : 'bg-surface hover:bg-lavender-surface'
       }`;
 
       const left = document.createElement('div');
       left.className = 'flex items-center gap-gutter-md min-w-0';
 
-      const avatar = createAuthorAvatar(author, 'w-10 h-10', 40, 'text-label-md');
+      const avatar = createAuthorAvatar(author, 'w-10 h-10', 40, 'text-label-lg', index);
 
       const textCol = document.createElement('div');
       textCol.className = 'flex flex-col min-w-0';
@@ -704,82 +544,88 @@ function initAuthorWorkspace() {
 
       const metaSpan = document.createElement('span');
       metaSpan.className = 'font-body text-body-sm text-on-surface-muted truncate';
-      if (author.author_id === 'redaksi') {
-        metaSpan.textContent = author.bidang || 'Tim Redaksi';
-      } else {
-        const parts = [author.jabatan, author.bidang].filter(Boolean);
-        if (author.angkatan) parts.push(`Angkatan ${author.angkatan}`);
-        metaSpan.textContent = parts.join(' · ');
-      }
+      metaSpan.textContent = formatAuthorMeta(author);
 
       textCol.appendChild(nameSpan);
       textCol.appendChild(metaSpan);
       left.appendChild(avatar);
       left.appendChild(textCol);
-      btn.appendChild(left);
 
-      if (isSelected) {
-        const badge = document.createElement('span');
-        badge.className =
-          'inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-primary text-on-primary font-label text-label-md shrink-0';
-        badge.textContent = 'Dipilih';
-        btn.appendChild(badge);
-      }
+      btn.appendChild(left);
+      btn.appendChild(createRadioSvg(isSelected));
 
       btn.addEventListener('click', () => {
-        writeStoredAuthorId(author.author_id);
-        if (sheet) sheet.hidden = true;
-        renderWorkspace();
+        updateRadioRowSelection(author.author_id);
+      });
+
+      btn.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+        event.preventDefault();
+        const nextIdx =
+          event.key === 'ArrowDown'
+            ? (index + 1) % authors.length
+            : (index - 1 + authors.length) % authors.length;
+        const nextAuthor = authors[nextIdx];
+        if (!nextAuthor) return;
+        updateRadioRowSelection(nextAuthor.author_id);
+        const nextRow = pickerList.querySelector(`[data-author-id="${nextAuthor.author_id}"]`);
+        if (nextRow instanceof HTMLElement) nextRow.focus();
       });
 
       pickerList.appendChild(btn);
+    });
+
+    if (confirmBtn) {
+      confirmBtn.disabled = !pendingAuthorId;
     }
   };
 
-  const openPicker = () => {
-    if (!sheet) return;
-    renderPickerList();
-    sheet.hidden = false;
-    if (closeBtn) closeBtn.focus();
-  };
-
-  const closePicker = () => {
-    if (!sheet) return;
-    sheet.hidden = true;
-  };
+  const sheetController = createBottomSheet({
+    sheet,
+    panel: sheetPanel,
+    handle: sheetHandle,
+    closeBtn,
+    source: 'author-picker',
+    getInitialFocus: () => {
+      const checkedRow = pickerList ? pickerList.querySelector('[aria-checked="true"]') : null;
+      return checkedRow instanceof HTMLElement ? checkedRow : closeBtn;
+    },
+    onBeforeOpen: () => {
+      renderPickerList();
+    },
+  });
 
   document.addEventListener('click', (event) => {
-    const target = event.target instanceof Element ? event.target.closest('[data-editor-link], [data-editor-new]') : null;
+    const target =
+      event.target instanceof Element
+        ? event.target.closest('[data-editor-link], [data-editor-new]')
+        : null;
     if (!target) return;
     if (findAuthor(readStoredAuthorId())) return;
     event.preventDefault();
-    openPicker();
+    sheetController.open({ trigger: target });
   });
 
-  if (openBtn) openBtn.addEventListener('click', openPicker);
-  if (changeBtn) changeBtn.addEventListener('click', openPicker);
-  if (closeBtn) closeBtn.addEventListener('click', closePicker);
-  if (sheet) {
-    sheet.addEventListener('click', (event) => {
-      if (event.target === sheet) {
-        closePicker();
+  if (openBtn) openBtn.addEventListener('click', () => sheetController.open({ trigger: openBtn }));
+  if (changeBtn) changeBtn.addEventListener('click', () => sheetController.open({ trigger: changeBtn }));
+
+  if (confirmBtn) {
+    confirmBtn.addEventListener('click', () => {
+      if (!pendingAuthorId || !findAuthor(pendingAuthorId)) return;
+      const previousId = readStoredAuthorId();
+      writeStoredAuthorId(pendingAuthorId);
+      if (previousId !== pendingAuthorId) {
+        showAllArticles = false;
       }
-    });
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !sheet.hidden) {
-        closePicker();
+      sheetController.close({ restoreFocus: false });
+      renderWorkspace();
+      if (changeBtn instanceof HTMLElement && !changeBtn.hidden) {
+        changeBtn.focus();
       }
     });
   }
 
   renderWorkspace();
-}
-
-function initAuthorSpace() {
-  initTabs();
-  initStarterChecklist();
-  initTemplates();
-  initAuthorWorkspace();
 }
 
 if (document.readyState === 'loading') {

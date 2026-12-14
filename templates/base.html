@@ -74,15 +74,16 @@
   <link rel="stylesheet" href="{{ get_url(path='css/app.css') }}">
   {% block head_extra %}{% endblock head_extra %}
 </head>
-<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col{% block body_class %}{% endblock body_class %}">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[70] focus:px-4 focus:py-2 focus:rounded-full focus:bg-primary focus:text-on-primary focus:font-label focus:text-label-lg">
     Lewati ke konten utama
   </a>
 
-  <div class="relative w-full max-w-[390px] mx-auto bg-surface min-h-screen flex flex-col pt-[var(--header-height)]">
+  <div class="relative w-full max-w-[var(--shell-max-w)] mx-auto bg-surface min-h-screen flex flex-col pt-[var(--header-height)]">
     {% block header %}
+    {% block header_bar %}
     <header id="site-header" class="fixed top-0 inset-x-0 z-40 bg-surface pt-[var(--safe-area-top)]">
-      <div class="w-full max-w-[390px] mx-auto h-[var(--header-base-height)] bg-surface border-b border-outline px-page-margin flex items-center justify-between gap-gutter-sm">
+      <div class="w-full max-w-[var(--shell-max-w)] mx-auto h-[var(--header-base-height)] bg-surface border-b border-outline px-page-margin flex items-center justify-between gap-gutter-sm">
         <a href="{{ get_url(path='/') }}" class="flex items-center gap-gutter-sm shrink-0">
           <div class="w-9 h-9 rounded-full bg-deep-indigo border-2 border-deep-indigo text-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
             {{ <brand_logo class="w-5 h-5" /> }}
@@ -104,28 +105,13 @@
           >Media</a>
         </div>
 
-        <div class="flex items-center shrink-0">
-          <a id="saved-panel-fallback" href="{{ get_url(path='tersimpan/') }}" aria-label="Artikel tersimpan" title="Artikel tersimpan" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change">
-            {{ <icon name="person" class="w-5 h-5" /> }}
-          </a>
-          <button
-            id="saved-panel-trigger"
-            type="button"
-            hidden
-            aria-label="Artikel tersimpan"
-            title="Artikel tersimpan"
-            aria-expanded="false"
-            aria-controls="saved-articles-panel"
-            class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change"
-          >
-            {{ <icon name="person" class="w-5 h-5" /> }}
-          </button>
-        </div>
+        {{ <profile_button size_class="w-11 h-11" /> }}
       </div>
     </header>
+    {% endblock header_bar %}
 
     <div id="saved-panel-overlay" hidden class="saved-panel-overlay fixed inset-0 top-[var(--header-height)] z-30 bg-on-surface/40">
-      <div class="w-full max-w-[390px] mx-auto px-page-margin pt-gutter-sm">
+      <div class="w-full max-w-[var(--shell-max-w)] mx-auto px-page-margin pt-gutter-sm">
         <section id="saved-articles-panel" role="dialog" aria-modal="false" aria-labelledby="saved-panel-title" class="saved-panel-card bg-surface border border-outline rounded-lg shadow-lg overflow-hidden">
           <div class="flex items-center justify-between gap-gutter-sm pl-gutter-base pr-gutter-sm py-gutter-sm border-b border-outline">
             <h2 id="saved-panel-title" class="font-headline text-headline-md text-on-surface">Artikel tersimpan</h2>
@@ -159,7 +145,7 @@
     </main>
 
     {% block footer %}
-    <footer class="bg-lavender-surface py-gutter-xl px-page-margin flex flex-col items-center justify-center gap-gutter-base text-center">
+    <footer id="site-footer" class="bg-lavender-surface {% block footer_padding %}py-gutter-xl{% endblock footer_padding %} px-page-margin flex flex-col items-center justify-center gap-gutter-base text-center">
       <div class="flex flex-col items-center gap-gutter-sm">
         <div class="w-11 h-11 rounded-full bg-deep-indigo border-2 border-deep-indigo text-on-primary flex items-center justify-center" aria-hidden="true">
           {{ <brand_logo class="w-6 h-6" /> }}

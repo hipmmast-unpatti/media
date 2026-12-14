@@ -199,23 +199,32 @@
 {%- endif -%}
 {% endcomponent share_button %}
 
-{% component share_bottom_sheet() %}
-<div id="share-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="share-sheet-title" class="bottom-sheet-overlay fixed inset-0 z-50 flex flex-col justify-end bg-on-surface/45">
-  <div id="share-sheet-panel" class="bottom-sheet-panel w-full max-w-[390px] mx-auto bg-surface rounded-t-xl px-page-margin pt-gutter-md pb-[calc(1.5rem+var(--safe-area-bottom))] shadow-xl flex flex-col gap-gutter-md max-h-[85vh]">
-    <div id="share-sheet-handle" class="w-full py-1 flex justify-center touch-none cursor-grab" aria-hidden="true">
+{% component bottom_sheet(id, panel_id, handle_id, title_id, title, close_id, close_label, subtitle_id="", panel_class="pb-[calc(1.5rem+var(--safe-area-bottom))]") %}
+<div id="{{ id }}" hidden role="dialog" aria-modal="true" aria-labelledby="{{ title_id }}" class="bottom-sheet-overlay fixed inset-0 z-50 flex flex-col justify-end" style="background-color: var(--scrim-overlay);">
+  <div id="{{ panel_id }}" class="bottom-sheet-panel w-full max-w-[var(--shell-max-w)] mx-auto bg-surface rounded-t-xl px-page-margin pt-gutter-md {{ panel_class }} flex flex-col gap-gutter-md max-h-[85vh]" style="box-shadow: var(--sheet-shadow);">
+    <div id="{{ handle_id }}" class="w-full py-1 flex justify-center touch-none cursor-grab" aria-hidden="true">
       <div class="w-10 h-1 rounded-full bg-outline"></div>
     </div>
 
     <div class="flex items-start justify-between gap-gutter-sm">
       <div class="flex flex-col gap-gutter-xs min-w-0">
-        <h2 id="share-sheet-title" class="font-headline text-headline-md text-on-surface">Bagikan</h2>
-        <p id="share-sheet-subtitle" class="font-body text-body-sm text-on-surface-muted line-clamp-2 text-pretty"></p>
+        <h2 id="{{ title_id }}" class="font-headline text-headline-md text-on-surface">{{ title }}</h2>
+        {%- if subtitle_id != "" -%}
+        <p id="{{ subtitle_id }}" class="font-body text-body-sm text-on-surface-muted line-clamp-2 text-pretty"></p>
+        {%- endif -%}
       </div>
-      <button id="close-share-sheet-btn" type="button" aria-label="Tutup pilihan berbagi" class="inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-full text-on-surface-muted hover:bg-lavender-surface hover:text-on-surface transition-colors duration-state-change shrink-0">
+      <button id="{{ close_id }}" type="button" aria-label="{{ close_label }}" class="inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-full text-on-surface-muted hover:bg-lavender-surface hover:text-on-surface transition-colors duration-state-change shrink-0">
         {{ <icon name="close" class="w-5 h-5" /> }}
       </button>
     </div>
 
+    {{ body | safe }}
+  </div>
+</div>
+{% endcomponent bottom_sheet %}
+
+{% component share_bottom_sheet() %}
+{% <bottom_sheet id="share-sheet" panel_id="share-sheet-panel" handle_id="share-sheet-handle" title_id="share-sheet-title" title="Bagikan" subtitle_id="share-sheet-subtitle" close_id="close-share-sheet-btn" close_label="Tutup pilihan berbagi"> %}
     <div class="grid grid-cols-3 gap-gutter-sm">
       <button type="button" data-share-copy class="min-h-[76px] p-gutter-sm rounded-lg bg-lavender-surface/70 border border-outline flex flex-col items-center justify-center gap-gutter-xs text-center hover:bg-indigo-tint transition-colors duration-state-change">
         <span class="w-10 h-10 rounded-full bg-surface border border-outline text-deep-indigo flex items-center justify-center shrink-0" aria-hidden="true">
@@ -264,8 +273,7 @@
       {{ <icon name="share" class="w-[18px] h-[18px]" /> }}
       <span>Bagikan lewat...</span>
     </button>
-  </div>
-</div>
+{% </bottom_sheet> %}
 {% endcomponent share_bottom_sheet %}
 
 {% component hero_card(page, penulis_pages, kategori_list, single=false, show_pick_badge=false, loading="lazy") %}
@@ -406,20 +414,30 @@
 {%- endif -%}
 {% endcomponent pagination %}
 
-{% component empty_state(title, message, icon_name="article", cta_text="", cta_url="") %}
-<div class="w-full border border-outline rounded-lg bg-surface">
+{% component empty_state(title, message, icon_name="article", cta_text="", cta_url="", primary_cta=false, radius="lg", secondary_text="", secondary_url="", cta_editor_new=false, secondary_guide=false) %}
+<div class="w-full border border-outline rounded-{{ radius }} bg-surface">
   <div class="flex flex-col items-center text-center px-gutter-lg py-gutter-xl gap-gutter-md">
-    <div class="w-14 h-14 rounded-full bg-indigo-tint text-primary flex items-center justify-center">
+    <div class="w-14 h-14 rounded-full bg-indigo-tint text-primary flex items-center justify-center" aria-hidden="true">
       {{ <icon name={icon_name} class="w-7 h-7" /> }}
     </div>
     <div class="flex flex-col gap-gutter-xs">
-      <h2 class="font-headline text-headline-md text-on-surface">{{ title }}</h2>
-      <p class="font-body text-body-md text-on-surface-muted text-balance">{{ message }}</p>
+      <h2 class="font-headline text-headline-md text-on-surface text-balance">{{ title }}</h2>
+      <p class="font-body text-body-md text-on-surface-muted text-pretty">{{ message }}</p>
     </div>
-    {%- if cta_text != "" and cta_url != "" -%}
-    <a href="{{ cta_url }}" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-surface text-on-surface border border-outline font-label text-label-lg hover:bg-lavender-surface transition-colors duration-state-change">
-      {{ cta_text }}
-    </a>
+    {%- if (cta_text != "" and cta_url != "") or (secondary_text != "" and secondary_url != "") -%}
+    <div class="flex flex-col items-center gap-gutter-sm">
+      {%- if cta_text != "" and cta_url != "" -%}
+      <a href="{{ cta_url }}"{% if cta_editor_new %} data-editor-new{% endif %} class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded-full font-label text-label-lg transition-colors duration-state-change {% if primary_cta %}bg-primary text-on-primary hover:bg-deep-indigo{% else %}bg-surface text-on-surface border border-outline hover:bg-lavender-surface{% endif %}">
+        {{ cta_text }}
+      </a>
+      {%- endif -%}
+      {%- if secondary_text != "" and secondary_url != "" -%}
+      <a href="{{ secondary_url }}"{% if secondary_guide %} data-guide-link{% endif %} class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-base rounded-full font-label text-label-lg text-primary hover:bg-lavender-surface transition-colors duration-state-change">
+        {{ <icon name="lightbulb" class="w-[18px] h-[18px]" /> }}
+        <span>{{ secondary_text }}</span>
+      </a>
+      {%- endif -%}
+    </div>
     {%- endif -%}
   </div>
 </div>
@@ -463,3 +481,100 @@
 ]
 </script>
 {% endcomponent emit_article_index %}
+
+{% component profile_button(size_class="w-11 h-11") %}
+<div class="flex items-center shrink-0 justify-self-end">
+  <a id="saved-panel-fallback" href="{{ get_url(path='tersimpan/') }}" aria-label="Artikel tersimpan" title="Artikel tersimpan" class="inline-flex items-center justify-center {{ size_class }} rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change">
+    {{ <icon name="person" class="w-5 h-5" /> }}
+  </a>
+  <button
+    id="saved-panel-trigger"
+    type="button"
+    hidden
+    aria-label="Artikel tersimpan"
+    title="Artikel tersimpan"
+    aria-expanded="false"
+    aria-controls="saved-articles-panel"
+    class="inline-flex items-center justify-center {{ size_class }} rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change"
+  >
+    {{ <icon name="person" class="w-5 h-5" /> }}
+  </button>
+</div>
+{% endcomponent profile_button %}
+
+{% component subpage_header(title, back_url, back_label="Kembali") %}
+<header id="site-header" class="fixed top-0 inset-x-0 z-40 bg-surface pt-[var(--safe-area-top)]">
+  <div class="w-full max-w-[var(--shell-max-w)] mx-auto h-[var(--header-base-height)] bg-surface border-b border-outline px-page-margin grid grid-cols-[44px_1fr_44px] items-center gap-gutter-sm">
+    <a href="{{ back_url }}" aria-label="{{ back_label }}" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change">
+      {{ <icon name="arrow_back" class="w-5 h-5" /> }}
+    </a>
+    <span class="font-headline text-title-brand text-on-surface text-center truncate">{{ title }}</span>
+    {{ <profile_button size_class="w-10 h-10" /> }}
+  </div>
+</header>
+{% endcomponent subpage_header %}
+
+{% component sticky_write_bar(href, id="sticky-write-bar", hidden=false) %}
+<div{% if id != "" %} id="{{ id }}"{% endif %}{% if hidden %} hidden{% endif %} class="sticky bottom-0 z-30 w-full border-t border-outline backdrop-blur-md px-page-margin pt-gutter-md pb-[calc(1rem+var(--safe-area-bottom))]" style="background-color: var(--sticky-bar-bg);">
+  <a href="{{ href }}" data-editor-new class="w-full h-14 px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm hover:bg-deep-indigo transition-colors duration-state-change">
+    {{ <icon name="edit" class="w-5 h-5" /> }}
+    <span>Mulai menulis</span>
+  </a>
+</div>
+{% endcomponent sticky_write_bar %}
+
+{% component guide_lightbulb_link(url) %}
+<div class="relative shrink-0">
+  <div id="guide-tooltip" role="tooltip" hidden class="absolute bottom-full right-0 mb-1 px-2.5 py-0.5 rounded-full bg-on-surface text-on-primary font-label text-label-md whitespace-nowrap pointer-events-none z-20 shadow-sm">
+    Panduan &amp; ide
+  </div>
+  <a id="guide-lightbulb-link" href="{{ url }}" aria-label="Buka panduan dan ide penulis" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-primary hover:bg-lavender-surface transition-colors duration-state-change">
+    {{ <icon name="lightbulb" class="w-5 h-5" /> }}
+  </a>
+</div>
+{% endcomponent guide_lightbulb_link %}
+
+{% component accordion_card(panel_id, title, icon_name, open=false) %}
+{%- set chev_class = "acc-chevron w-5 h-5 text-on-surface-muted shrink-0 transition-transform duration-state-change" -%}
+{%- if open -%}{%- set chev_class = chev_class ~ " rotate-180" -%}{%- endif -%}
+<div class="bg-surface border border-outline rounded-lg overflow-hidden">
+  <button type="button" aria-expanded="{% if open %}true{% else %}false{% endif %}" aria-controls="{{ panel_id }}" class="acc-trigger w-full min-h-[56px] px-gutter-base py-gutter-sm flex items-center justify-between gap-gutter-md text-left hover:bg-lavender-surface/60 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-inset">
+    <div class="flex items-center gap-gutter-md min-w-0">
+      <span class="w-9 h-9 rounded-full bg-indigo-tint text-deep-indigo flex items-center justify-center shrink-0" aria-hidden="true">
+        {{ <icon name={icon_name} class="w-[18px] h-[18px]" /> }}
+      </span>
+      <span class="font-label text-label-lg text-on-surface text-pretty">{{ title }}</span>
+    </div>
+    {{ <icon name="expand_more" class={chev_class} /> }}
+  </button>
+  <div id="{{ panel_id }}"{% if not open %} hidden{% endif %} class="px-gutter-base pb-gutter-base pt-gutter-xs flex flex-col gap-gutter-xs">
+    {{ body | safe }}
+  </div>
+</div>
+{% endcomponent accordion_card %}
+
+{% component tip_card(icon_name, title, description) %}
+<div class="bg-surface border border-outline rounded-lg p-gutter-base flex items-start gap-gutter-md">
+  <div class="w-10 h-10 rounded-full bg-indigo-tint text-deep-indigo flex items-center justify-center shrink-0" aria-hidden="true">
+    {{ <icon name={icon_name} class="w-5 h-5" /> }}
+  </div>
+  <div class="flex flex-col gap-gutter-xs">
+    <h3 class="font-label text-label-lg text-on-surface">{{ title }}</h3>
+    <p class="font-body text-body-sm text-on-surface-muted text-pretty">{{ description }}</p>
+  </div>
+</div>
+{% endcomponent tip_card %}
+
+{% component idea_card(slug, kategori_list, title, description) %}
+{%- set kat_nama = <category_label slug={slug} kategori_list={kategori_list} /> -%}
+<article class="bg-surface border border-outline rounded-lg p-gutter-base flex items-start justify-between gap-gutter-md">
+  <div class="flex flex-col items-start gap-gutter-xs min-w-0">
+    {{ <category_chip slug={slug} kategori_list={kategori_list} /> }}
+    <h3 class="font-label text-label-lg text-on-surface text-pretty">{{ title }}</h3>
+    <p class="font-body text-body-sm text-on-surface-muted text-pretty">{{ description }}</p>
+  </div>
+  <button type="button" hidden data-requires-js="copy" data-idea-copy="{{ title }}" aria-label="Salin ide {{ kat_nama | lower }}" class="copy-idea-btn inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline text-on-surface hover:bg-lavender-surface transition-colors duration-state-change shrink-0">
+    {{ <icon name="content_copy" class="w-[18px] h-[18px]" /> }}
+  </button>
+</article>
+{% endcomponent idea_card %}

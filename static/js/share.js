@@ -62,56 +62,35 @@ function getFocusableElements(container) {
   return result;
 }
 
-function initShare() {
-  const buttons = document.querySelectorAll('.share-btn[data-requires-js="share"]');
-  for (const btn of buttons) {
-    btn.hidden = false;
-  }
-
-  const sheet = document.getElementById('share-sheet');
-  const panel = document.getElementById('share-sheet-panel');
-  const handle = document.getElementById('share-sheet-handle');
-  const subtitle = document.getElementById('share-sheet-subtitle');
-  const closeBtn = document.getElementById('close-share-sheet-btn');
-  const copyBtn = sheet ? sheet.querySelector('[data-share-copy]') : null;
-  const nativeBtn = sheet ? sheet.querySelector('[data-share-native]') : null;
-  const shareLinks = sheet ? sheet.querySelectorAll('[data-share-link]') : [];
-
-  if (!sheet || !panel) return;
-
-  const hasNativeShare = Boolean(navigator && typeof navigator.share === 'function');
-  if (nativeBtn) {
-    nativeBtn.hidden = !hasNativeShare;
-  }
-
-  let currentShare = { title: document.title, url: window.location.href };
+export function createBottomSheet({
+  sheet,
+  panel,
+  handle,
+  closeBtn,
+  source,
+  getInitialFocus,
+  onBeforeOpen,
+}) {
   let lastTrigger = null;
   let closeTimer = null;
 
   const isReducedMotion = () =>
     Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  const isOpen = () => !sheet.hidden;
-
-  const updateLinks = (title, url) => {
-    for (const link of shareLinks) {
-      const platform = link.getAttribute('data-share-link') || '';
-      const base = link.getAttribute('data-share-base') || link.getAttribute('href') || '';
-      link.setAttribute('href', buildShareHref(platform, base, title, url));
-    }
-  };
+  const isOpen = () => Boolean(sheet && !sheet.hidden);
 
   const finishClose = (restoreFocus) => {
+    if (!sheet) return;
     sheet.hidden = true;
-    panel.style.transform = '';
+    if (panel) panel.style.transform = '';
     if (restoreFocus && lastTrigger instanceof HTMLElement && lastTrigger.isConnected) {
       lastTrigger.focus();
     }
     lastTrigger = null;
   };
 
-  const closeSheet = ({ restoreFocus = true, immediate = false } = {}) => {
-    if (sheet.hidden) return;
+  const close = ({ restoreFocus = true, immediate = false } = {}) => {
+    if (!sheet || sheet.hidden) return;
     if (closeTimer !== null) {
       window.clearTimeout(closeTimer);
       closeTimer = null;
@@ -131,25 +110,19 @@ function initShare() {
     }, 220);
   };
 
-  const openSheet = ({ title, url, trigger }) => {
+  const open = ({ trigger, context } = {}) => {
+    if (!sheet || !panel) return;
     if (closeTimer !== null) {
       window.clearTimeout(closeTimer);
       closeTimer = null;
     }
 
-    window.dispatchEvent(new CustomEvent('hm:close-overlays', { detail: { source: 'share-sheet' } }));
-
-    currentShare = {
-      title: title || document.title,
-      url: url || window.location.href,
-    };
+    window.dispatchEvent(new CustomEvent('hm:close-overlays', { detail: { source } }));
     lastTrigger = trigger || document.activeElement;
 
-    if (subtitle) {
-      subtitle.textContent = currentShare.title;
-      subtitle.hidden = !currentShare.title;
+    if (typeof onBeforeOpen === 'function') {
+      onBeforeOpen(context);
     }
-    updateLinks(currentShare.title, currentShare.url);
 
     panel.style.transform = '';
     document.body.style.overflow = 'hidden';
@@ -159,57 +132,23 @@ function initShare() {
       if (!sheet.hidden) {
         sheet.classList.add('is-open');
       }
-      const focusTarget = copyBtn instanceof HTMLElement ? copyBtn : closeBtn;
-      if (focusTarget instanceof HTMLElement) {
-        focusTarget.focus();
+      const target = typeof getInitialFocus === 'function' ? getInitialFocus() : null;
+      if (target instanceof HTMLElement) {
+        target.focus();
+      } else if (closeBtn instanceof HTMLElement) {
+        closeBtn.focus();
       }
     });
   };
 
-  document.addEventListener('click', (event) => {
-    const btn = event.target instanceof Element ? event.target.closest('.share-btn') : null;
-    if (!btn) return;
-    const title = btn.getAttribute('data-share-title') || document.title;
-    const url = btn.getAttribute('data-share-url') || window.location.href;
-    openSheet({ title, url, trigger: btn });
-  });
-
   if (closeBtn) {
-    closeBtn.addEventListener('click', () => closeSheet({ restoreFocus: true }));
+    closeBtn.addEventListener('click', () => close({ restoreFocus: true }));
   }
 
-  sheet.addEventListener('click', (event) => {
-    if (event.target === sheet) {
-      closeSheet({ restoreFocus: true });
-    }
-  });
-
-  for (const link of shareLinks) {
-    link.addEventListener('click', () => {
-      closeSheet({ restoreFocus: false });
-    });
-  }
-
-  if (copyBtn) {
-    copyBtn.addEventListener('click', async () => {
-      const copied = await copyText(currentShare.url);
-      closeSheet({ restoreFocus: true });
-      showSnackbar(copied ? 'Tautan disalin' : 'Salin tautan dari bilah alamat');
-    });
-  }
-
-  if (nativeBtn && hasNativeShare) {
-    nativeBtn.addEventListener('click', async () => {
-      try {
-        await navigator.share({ title: currentShare.title, url: currentShare.url });
-        closeSheet({ restoreFocus: true });
-      } catch (err) {
-        if (err && err.name === 'AbortError') {
-          return;
-        }
-        const copied = await copyText(currentShare.url);
-        closeSheet({ restoreFocus: true });
-        showSnackbar(copied ? 'Tautan disalin' : 'Salin tautan dari bilah alamat');
+  if (sheet) {
+    sheet.addEventListener('click', (event) => {
+      if (event.target === sheet) {
+        close({ restoreFocus: true });
       }
     });
   }
@@ -218,10 +157,10 @@ function initShare() {
     if (!isOpen()) return;
     if (event.key === 'Escape') {
       event.preventDefault();
-      closeSheet({ restoreFocus: true });
+      close({ restoreFocus: true });
       return;
     }
-    if (event.key === 'Tab') {
+    if (event.key === 'Tab' && panel) {
       const focusables = getFocusableElements(panel);
       if (focusables.length === 0) return;
       const first = focusables[0];
@@ -236,7 +175,7 @@ function initShare() {
     }
   });
 
-  if (handle) {
+  if (handle && panel) {
     let startY = null;
     let deltaY = 0;
 
@@ -266,7 +205,7 @@ function initShare() {
       startY = null;
       panel.style.transition = '';
       if (deltaY > 64) {
-        closeSheet({ restoreFocus: true });
+        close({ restoreFocus: true });
       } else {
         panel.style.transform = '';
       }
@@ -278,13 +217,106 @@ function initShare() {
   }
 
   window.addEventListener('hm:close-overlays', (event) => {
-    const source = event && event.detail ? event.detail.source : '';
-    if (source !== 'share-sheet') {
-      closeSheet({ restoreFocus: false, immediate: true });
+    const incoming = event && event.detail ? event.detail.source : '';
+    if (incoming !== source) {
+      close({ restoreFocus: false, immediate: true });
     }
   });
-  window.addEventListener('pagehide', () => closeSheet({ restoreFocus: false, immediate: true }));
-  window.addEventListener('pageshow', () => closeSheet({ restoreFocus: false, immediate: true }));
+  window.addEventListener('pagehide', () => close({ restoreFocus: false, immediate: true }));
+  window.addEventListener('pageshow', () => close({ restoreFocus: false, immediate: true }));
+
+  return { open, close, isOpen };
+}
+
+function initShare() {
+  const buttons = document.querySelectorAll('.share-btn[data-requires-js="share"]');
+  for (const btn of buttons) {
+    btn.hidden = false;
+  }
+
+  const sheet = document.getElementById('share-sheet');
+  const panel = document.getElementById('share-sheet-panel');
+  const handle = document.getElementById('share-sheet-handle');
+  const subtitle = document.getElementById('share-sheet-subtitle');
+  const closeBtn = document.getElementById('close-share-sheet-btn');
+  const copyBtn = sheet ? sheet.querySelector('[data-share-copy]') : null;
+  const nativeBtn = sheet ? sheet.querySelector('[data-share-native]') : null;
+  const shareLinks = sheet ? sheet.querySelectorAll('[data-share-link]') : [];
+
+  if (!sheet || !panel) return;
+
+  const hasNativeShare = Boolean(navigator && typeof navigator.share === 'function');
+  if (nativeBtn) {
+    nativeBtn.hidden = !hasNativeShare;
+  }
+
+  let currentShare = { title: document.title, url: window.location.href };
+
+  const updateLinks = (title, url) => {
+    for (const link of shareLinks) {
+      const platform = link.getAttribute('data-share-link') || '';
+      const base = link.getAttribute('data-share-base') || link.getAttribute('href') || '';
+      link.setAttribute('href', buildShareHref(platform, base, title, url));
+    }
+  };
+
+  const controller = createBottomSheet({
+    sheet,
+    panel,
+    handle,
+    closeBtn,
+    source: 'share-sheet',
+    getInitialFocus: () => (copyBtn instanceof HTMLElement ? copyBtn : closeBtn),
+    onBeforeOpen: (ctx) => {
+      currentShare = {
+        title: (ctx && ctx.title) || document.title,
+        url: (ctx && ctx.url) || window.location.href,
+      };
+      if (subtitle) {
+        subtitle.textContent = currentShare.title;
+        subtitle.hidden = !currentShare.title;
+      }
+      updateLinks(currentShare.title, currentShare.url);
+    },
+  });
+
+  document.addEventListener('click', (event) => {
+    const btn = event.target instanceof Element ? event.target.closest('.share-btn') : null;
+    if (!btn) return;
+    const title = btn.getAttribute('data-share-title') || document.title;
+    const url = btn.getAttribute('data-share-url') || window.location.href;
+    controller.open({ trigger: btn, context: { title, url } });
+  });
+
+  for (const link of shareLinks) {
+    link.addEventListener('click', () => {
+      controller.close({ restoreFocus: false });
+    });
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      const copied = await copyText(currentShare.url);
+      controller.close({ restoreFocus: true });
+      showSnackbar(copied ? 'Tautan disalin' : 'Salin tautan dari bilah alamat');
+    });
+  }
+
+  if (nativeBtn && hasNativeShare) {
+    nativeBtn.addEventListener('click', async () => {
+      try {
+        await navigator.share({ title: currentShare.title, url: currentShare.url });
+        controller.close({ restoreFocus: true });
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          return;
+        }
+        const copied = await copyText(currentShare.url);
+        controller.close({ restoreFocus: true });
+        showSnackbar(copied ? 'Tautan disalin' : 'Salin tautan dari bilah alamat');
+      }
+    });
+  }
 }
 
 if (document.readyState === 'loading') {

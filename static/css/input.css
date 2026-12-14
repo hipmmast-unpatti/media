@@ -45,8 +45,18 @@
   --safe-area-top: env(safe-area-inset-top, 0px);
   --safe-area-bottom: env(safe-area-inset-bottom, 0px);
   --header-height: calc(var(--header-base-height) + var(--safe-area-top));
+  --shell-max-w: 390px;
   --color-media-umum: #4535C7;
   --color-media-organisasi: #9A6100;
+  --scrim-overlay: rgba(23, 18, 61, 0.45);
+  --sticky-bar-bg: rgba(255, 255, 255, 0.92);
+  --sheet-shadow: 0 -8px 32px rgba(23, 18, 61, 0.16);
+  --transition-state: 150ms ease-out;
+  --transition-surface: 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.shell-wide {
+  --shell-max-w: 640px;
 }
 
 @layer base {
@@ -95,6 +105,13 @@
   display: none;
 }
 .bookmark-toggle:not([aria-pressed="true"]) .icon-bookmark-filled {
+  display: none;
+}
+
+.journey-check[aria-checked="true"] .journey-icon-unchecked {
+  display: none;
+}
+.journey-check:not([aria-checked="true"]) .journey-icon-checked {
   display: none;
 }
 
