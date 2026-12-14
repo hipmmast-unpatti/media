@@ -16,7 +16,7 @@
   {%- else -%}
     <div class="flex flex-col gap-gutter-base">
       {%- for p in paginator.pages -%}
-        {{ <feed_card page={p} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} sorotan_slugs={sorotan_slugs} /> }}
+        {{ <feed_card page={p} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} /> }}
       {%- endfor -%}
     </div>
 
