@@ -42,8 +42,8 @@ slugs = ["judul-artikel-satu", "judul-artikel-dua"]
 
 ## 4. Menambah Penulis Baru
 
-1. Buka `/admin/` → koleksi **Penulis** (atau buat PR yang menambah `content/penulis/a-XXXX.md`).
-2. Gunakan format ID `a-0001`, `a-0002`, dst. (`author_id` harus sama dengan nama file `.md`).
+1. Buka `/admin/` → koleksi **Penulis** (atau buat PR yang menambah `content/penulis/<author_id>.md`).
+2. Gunakan format ID 7 digit: tahun (4 digit) + angkatan ke- (1–9) + nomor urut (01–99), mis. `2000101`, atau `redaksi` (`author_id` harus sama dengan nama file `.md`). Isi **Bidang** dan **Jabatan** (wajib untuk anggota; redaksi boleh kosong); **Jabatan** dipilih dari 8 opsi resmi. **Foto** opsional: unggah ke `static/img/penulis/`, rasio persegi, JPG/WebP/PNG, maksimal 300 KB.
 3. Isi **Username GitHub** (`extra.github_login`). Field ini **wajib** untuk peran `author` atau `admin`, harus berformat username GitHub yang valid, dan harus unik tanpa membedakan huruf besar/kecil. Peran `redaksi` tidak wajib mengisinya.
 4. Hanya isi `bio`, `instagram`, atau `tiktok` (username polos tanpa `@`) jika penulis menyetujuinya. Jangan pernah memasukkan email atau nomor telepon.
 5. Undang akun GitHub penulis tersebut ke repositori dengan izin **Write** agar ia dapat membuat branch `cms/...` dan membuka PR.

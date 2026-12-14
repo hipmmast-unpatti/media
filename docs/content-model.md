@@ -19,7 +19,7 @@ draft = false                 # true = ditarik sementara ("Tarik dari publik")
 kategori = ["kampus"]         # Tepat satu kategori dari config.toml
 
 [extra]
-author_id = "a-0001"          # Harus ada di content/penulis/
+author_id = "2000101"         # Harus ada di content/penulis/
 cover = "cover.webp"          # File di folder yang sama
 cover_alt = "Deskripsi foto"  # Wajib diisi
 +++
@@ -29,16 +29,18 @@ Sorotan beranda **tidak** disimpan di front matter artikel. Daftar terurutnya be
 
 ## 2. Penulis (`content/penulis/<author_id>.md`)
 
-ID penulis mengikuti pola `a-0001` (`a-` + 4 digit) atau `redaksi` untuk akun editorial bersama (`content/penulis/redaksi.md`).
+ID penulis mengikuti pola 7 digit: tahun (4 digit) + angkatan ke- (1–9) + nomor urut (01–99), mis. `2000101`, atau `redaksi` untuk akun editorial bersama (`content/penulis/redaksi.md`).
 
 ```toml
 +++
 title = "Nama Tampilan"
-slug = "a-0001"
+slug = "2000101"
 
 [extra]
-author_id = "a-0001"
-divisi = "Nama Divisi"
+author_id = "2000101"
+foto = "/img/penulis/nama.webp" # Opsional, file di static/img/penulis/
+bidang = "Nama Bidang"          # Wajib untuk anggota; boleh kosong untuk redaksi
+jabatan = "Anggota"             # Wajib untuk anggota; salah satu dari 8 jabatan resmi
 angkatan = 2023               # Integer (2000 .. tahun sekarang + 1)
 role = "author"               # author | admin | super_admin | redaksi
 github_login = "username"     # Wajib untuk author/admin; unik tanpa beda huruf besar/kecil
@@ -48,6 +50,8 @@ tiktok = ""                   # Opsional, username polos tanpa @ atau URL
 anggota_id = ""               # Dicadangkan untuk database organisasi mendatang
 +++
 ```
+
+Nilai `jabatan` yang sah: `Ketua Umum`, `Sekretaris Umum`, `Bendahara Umum`, `Wakil Bendahara Umum`, `Ketua Bidang`, `Sekretaris Bidang`, `Anggota Bidang`, `Anggota`. Foto penulis memakai folder global `static/img/penulis/` dan dirujuk sebagai `/img/penulis/<file>`, berbeda dari cover artikel yang berada di folder page bundle masing-masing.
 
 ## 3. Agenda (`content/agenda/<slug>.md`)
 

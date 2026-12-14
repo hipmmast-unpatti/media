@@ -31,7 +31,7 @@ Dokumen ini mendefinisikan kontrak antara lapisan data/build (Zola, skrip Python
 - **`index.html`**: Mengambil `artikel/_index.md` via `get_section`, `penulis/_index.md` via `get_section`, `get_taxonomy(kind="kategori", required=false)`, dan `data/sorotan.toml` via `load_data`. Urutan *Sorotan* mengikuti `slugs` (maks `extra.sorotan_max`) dan menampilkan *Terbaru*. Menyematkan `#article-index` JSON hanya jika ada artikel atau untuk carousel tersimpan.
 - **`artikel.html`**: `page.title`, `page.description`, `page.date`, `page.reading_time`, `page.taxonomies.kategori`, `page.extra.author_id`, `page.extra.cover`, `page.extra.cover_alt`, `page.content`, dan status sorotan dari `data/sorotan.toml`. Mengambil data penulis via `get_section(path="penulis/_index.md")`.
 - **`kategori/list.html` & `kategori/single.html`**: `terms` / `term` + `paginator`. Memakai `config.extra.kategori` sebagai sumber urutan & label kategori.
-- **`penulis.html`**: `page.title`, `page.extra.*` (`author_id`, `divisi`, `angkatan`, `role`, `bio`, `instagram`, `tiktok`). Menghitung artikel milik `author_id` dari `get_section(path="artikel/_index.md")`: jumlah artikel, daftar kategori unik, tanggal terakhir menulis, dan artikel yang ada di `data/sorotan.toml`.
+- **`penulis.html`**: `page.title`, `page.extra.*` (`author_id`, `foto`, `bidang`, `jabatan`, `angkatan`, `role`, `bio`, `instagram`, `tiktok`). Menghitung artikel milik `author_id` dari `get_section(path="artikel/_index.md")`: jumlah artikel, daftar kategori unik, tanggal terakhir menulis, dan artikel yang ada di `data/sorotan.toml`.
 - **`agenda_list.html`**: Mengambil `agenda/_index.md`, membandingkan `extra.event_date` dengan tanggal hari ini (`now() | date(format="%Y-%m-%d")`, konteks WIT via rebuild harian 00:00 WIT) untuk memisah *Akan datang* vs *Sudah lewat*.
 - **`pengumuman_list.html`**: Mengambil `pengumuman/_index.md`, mengurutkan `extra.pinned == true` lebih dahulu.
 - **`tentang.html`**: Memeriksa `page.extra.placeholder == true`; jika benar, merender `"Halaman ini sedang disiapkan oleh admin."`.
@@ -44,7 +44,7 @@ Dokumen ini mendefinisikan kontrak antara lapisan data/build (Zola, skrip Python
 Semua akses `localStorage` wajib dibungkus `try/catch` dan fitur interaktif disembunyikan secara bawaan bila JS/storage tidak tersedia. Modul ES vanilla (`defer`/module) di `static/js/`: `bookmarks.js`, `saved.js`, `share.js`, `progress.js`, `author-space.js`, `checklist.js`.
 
 - **`hm.bookmarks.v1`**: Array JSON berisi slug artikel (`["artikel-satu", "artikel-dua"]`).
-- **`hm.author.v1`**: String `author_id` yang dipilih di `/ruang-penulis/` (mis. `"a-0001"` atau `"redaksi"`).
+- **`hm.author.v1`**: String `author_id` yang dipilih di `/ruang-penulis/` (mis. `"2000101"` atau `"redaksi"`).
 - **`hm.starter.v1`**: Array JSON berisi id langkah checklist yang sudah dicentang di tab *Mulai* (`/ruang-penulis/`).
 - **`hm.guide-checklist.v1`**: Array JSON berisi id langkah checklist yang sudah dicentang di `/panduan-penulis/`.
 
@@ -61,7 +61,7 @@ Array objek dengan field:
     "date_label": "13 Des 2026",
     "kategori": "kampus",
     "kategori_nama": "Kampus",
-    "author_id": "a-0001",
+    "author_id": "2000101",
     "author_name": "Nama Penulis",
     "minutes": 5,
     "highlighted": false,
