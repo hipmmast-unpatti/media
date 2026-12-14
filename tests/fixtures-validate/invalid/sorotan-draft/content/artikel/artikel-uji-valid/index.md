@@ -9,7 +9,7 @@ draft = true
 kategori = ["kampus"]
 
 [extra]
-author_id = "a-0001"
+author_id = "2023101"
 cover = "cover.png"
 cover_alt = "Gambar uji berwarna indigo."
 +++

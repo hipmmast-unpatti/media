@@ -5,7 +5,8 @@ slug = "bukan-id"
 [extra]
 github_login = "uji-bukan-id"
 author_id = "bukan-id"
-divisi = "Divisi Uji"
+bidang = "Bidang Uji"
+jabatan = "Anggota"
 angkatan = 2023
 role = "author"
 bio = "Mahasiswa peserta uji sistem."

@@ -30,7 +30,7 @@ EXPECTED_INVALID_FIELDS = {
     "article-unknown-key": ("extra.kunci_asing", "tidak dikenal"),
     "article-bad-date": ("date", "tanggal valid"),
     "article-stray-file": ("struktur", "page bundle"),
-    "author-bad-id": ("extra.author_id", "a-0001"),
+    "author-bad-id": ("extra.author_id", "7 digit"),
     "author-id-filename-mismatch": ("extra.author_id", "sama dengan nama file"),
     "author-bad-angkatan": ("extra.angkatan", "bilangan bulat"),
     "author-bad-role": ("extra.role", "salah satu dari"),
@@ -120,7 +120,7 @@ class ValidateTestCase(unittest.TestCase):
 
             # Construct synthetic test values dynamically so no PII/secret literals live in test source
             email_val = "uji-kontak" + "@" + "contoh.invalid"
-            author_file = tmp_root / "content" / "penulis" / "a-0001.md"
+            author_file = tmp_root / "content" / "penulis" / "2023101.md"
             orig_author = author_file.read_text(encoding="utf-8")
             author_file.write_text(orig_author + f"\nKontak: {email_val}\n", encoding="utf-8")
             errs = validate.validate_repo(tmp_root, release=False)

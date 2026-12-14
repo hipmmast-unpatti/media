@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 KEBAB_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
-AUTHOR_ID_RE = re.compile(r"^(redaksi|a-[0-9]{4})$")
+AUTHOR_ID_RE = re.compile(r"^(redaksi|20[0-9]{2}[1-9](0[1-9]|[1-9][0-9]))$")
 GITHUB_LOGIN_RE = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$")
 BARE_HANDLE_RE = re.compile(r"^[A-Za-z0-9._]*$")
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
@@ -35,8 +35,20 @@ SECRET_RE = re.compile(
 )
 
 ALLOWED_ROLES = {"author", "admin", "super_admin", "redaksi"}
+JABATAN_OPTIONS = [
+    "Ketua Umum",
+    "Sekretaris Umum",
+    "Bendahara Umum",
+    "Wakil Bendahara Umum",
+    "Ketua Bidang",
+    "Sekretaris Bidang",
+    "Anggota Bidang",
+    "Anggota",
+]
 ALLOWED_IMAGE_EXTS = {".webp", ".jpg", ".jpeg", ".png", ".avif"}
+ALLOWED_AUTHOR_PHOTO_EXTS = {".jpg", ".jpeg", ".webp", ".png"}
 MAX_ARTICLE_IMAGE_BYTES = 500 * 1024
+MAX_AUTHOR_PHOTO_BYTES = 300 * 1024
 MAX_CONTENT_FILE_BYTES = 1024 * 1024
 
 
@@ -255,7 +267,9 @@ def validate_repo(root: Path, release: bool = False) -> list[ValidationError]:
                 ext,
                 {
                     "author_id",
-                    "divisi",
+                    "foto",
+                    "bidang",
+                    "jabatan",
                     "angkatan",
                     "role",
                     "github_login",
@@ -276,7 +290,7 @@ def validate_repo(root: Path, release: bool = False) -> list[ValidationError]:
                     ValidationError(
                         rel,
                         "extra.author_id",
-                        "Format extra.author_id harus 'a-0001' (a- diikuti 4 digit) atau 'redaksi'.",
+                        "Format 7 digit: tahun (4 digit) + angkatan ke- (1-9) + nomor urut (01-99), contoh 2000101. Atau: redaksi.",
                     )
                 )
             else:
@@ -294,8 +308,30 @@ def validate_repo(root: Path, release: bool = False) -> list[ValidationError]:
                     )
                 known_authors.add(aid)
 
-            if not is_nonempty_str(ext.get("divisi")):
-                errors.append(ValidationError(rel, "extra.divisi", "Field extra.divisi wajib diisi."))
+            is_redaksi = aid == "redaksi"
+            bidang = ext.get("bidang")
+            jabatan = ext.get("jabatan")
+            if not is_nonempty_str(bidang):
+                if not is_redaksi:
+                    errors.append(
+                        ValidationError(rel, "extra.bidang", "Field extra.bidang wajib diisi untuk anggota.")
+                    )
+                elif bidang is not None and not isinstance(bidang, str):
+                    errors.append(ValidationError(rel, "extra.bidang", "Field extra.bidang harus berupa teks."))
+            if not is_redaksi and not is_nonempty_str(jabatan):
+                errors.append(
+                    ValidationError(rel, "extra.jabatan", "Field extra.jabatan wajib diisi untuk anggota.")
+                )
+            if isinstance(jabatan, str) and jabatan.strip() != "" and jabatan not in JABATAN_OPTIONS:
+                errors.append(
+                    ValidationError(
+                        rel,
+                        "extra.jabatan",
+                        f"Field extra.jabatan harus salah satu dari: {', '.join(JABATAN_OPTIONS)}.",
+                    )
+                )
+            elif jabatan is not None and not isinstance(jabatan, str):
+                errors.append(ValidationError(rel, "extra.jabatan", "Field extra.jabatan harus berupa teks."))
 
             angkatan = ext.get("angkatan")
             max_year = dt.date.today().year + 1
@@ -385,6 +421,59 @@ def validate_repo(root: Path, release: bool = False) -> list[ValidationError]:
                             f"Field extra.{social_field} harus berupa username polos tanpa '@' atau URL.",
                         )
                     )
+
+            foto = ext.get("foto", "")
+            if foto != "":
+                if not isinstance(foto, str):
+                    errors.append(ValidationError(rel, "extra.foto", "Field extra.foto harus berupa teks."))
+                elif not foto.startswith("/img/penulis/"):
+                    errors.append(
+                        ValidationError(rel, "extra.foto", "Field extra.foto harus diawali dengan /img/penulis/.")
+                    )
+                else:
+                    foto_rel = foto[len("/img/penulis/") :]
+                    if (
+                        not foto_rel
+                        or foto_rel.startswith("/")
+                        or "\\" in foto_rel
+                        or ".." in foto_rel.split("/")
+                        or any(ord(ch) < 32 for ch in foto_rel)
+                    ):
+                        errors.append(
+                            ValidationError(
+                                rel,
+                                "extra.foto",
+                                "Field extra.foto tidak boleh mengandung '..' atau karakter path berbahaya.",
+                            )
+                        )
+                    else:
+                        foto_ext = Path(foto_rel).suffix.lower()
+                        if foto_ext not in ALLOWED_AUTHOR_PHOTO_EXTS:
+                            errors.append(
+                                ValidationError(
+                                    rel,
+                                    "extra.foto",
+                                    "Format foto harus JPG, JPEG, WebP, atau PNG (SVG tidak diperbolehkan).",
+                                )
+                            )
+                        else:
+                            foto_path = root / "static" / "img" / "penulis" / foto_rel
+                            if not foto_path.exists() or not foto_path.is_file():
+                                errors.append(
+                                    ValidationError(
+                                        rel,
+                                        "extra.foto",
+                                        f"File foto '{foto}' tidak ditemukan di static/img/penulis/.",
+                                    )
+                                )
+                            elif foto_path.stat().st_size > MAX_AUTHOR_PHOTO_BYTES:
+                                errors.append(
+                                    ValidationError(
+                                        rel,
+                                        "extra.foto",
+                                        f"Ukuran foto '{foto}' ({foto_path.stat().st_size} byte) melebihi batas 300 KB ({MAX_AUTHOR_PHOTO_BYTES} byte).",
+                                    )
+                                )
 
             if "anggota_id" in ext and not isinstance(ext["anggota_id"], str):
                 errors.append(ValidationError(rel, "extra.anggota_id", "Field extra.anggota_id harus berupa teks."))
