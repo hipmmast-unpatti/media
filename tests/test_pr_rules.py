@@ -15,12 +15,12 @@ import check_pr_rules  # noqa: E402
 
 ARTICLE_PATH = "content/artikel/uji-satu/index.md"
 AUTHOR_LOGINS = {
-    "penulis-satu": {"a-0001"},
-    "penulis-dua": {"a-0002"},
+    "penulis-satu": {"2023101"},
+    "penulis-dua": {"2023102"},
 }
 
 
-def article_toml(slug: str, author_id: str = "a-0001", draft: bool = False) -> str:
+def article_toml(slug: str, author_id: str = "2023101", draft: bool = False) -> str:
     return (
         "+++\n"
         'title = "Artikel Uji"\n'
@@ -88,8 +88,8 @@ class PrRulesTestCase(unittest.TestCase):
         errs = run_check(
             pr_author="penulis-satu",
             changes=[check_pr_rules.ChangedFile(status="M", path=ARTICLE_PATH)],
-            base={ARTICLE_PATH: article_toml("uji-satu", author_id="a-0002")},
-            head={ARTICLE_PATH: article_toml("uji-satu", author_id="a-0002")},
+            base={ARTICLE_PATH: article_toml("uji-satu", author_id="2023102")},
+            head={ARTICLE_PATH: article_toml("uji-satu", author_id="2023102")},
         )
         self.assertTrue(any("bukan milik penulis" in e for e in errs))
 
@@ -97,7 +97,7 @@ class PrRulesTestCase(unittest.TestCase):
         errs = run_check(
             pr_author="penulis-satu",
             changes=[check_pr_rules.ChangedFile(status="A", path=ARTICLE_PATH)],
-            head={ARTICLE_PATH: article_toml("uji-satu", author_id="a-0002")},
+            head={ARTICLE_PATH: article_toml("uji-satu", author_id="2023102")},
         )
         self.assertTrue(any("bukan milik penulis" in e for e in errs))
 
@@ -137,7 +137,7 @@ class PrRulesTestCase(unittest.TestCase):
             changes=[
                 check_pr_rules.ChangedFile(status="D", path=ARTICLE_PATH),
                 check_pr_rules.ChangedFile(status="M", path="config.toml"),
-                check_pr_rules.ChangedFile(status="A", path="content/penulis/a-0009.md"),
+                check_pr_rules.ChangedFile(status="A", path="content/penulis/2023109.md"),
             ],
             base={ARTICLE_PATH: article_toml("uji-satu")},
         )
@@ -153,13 +153,13 @@ class PrRulesTestCase(unittest.TestCase):
 
     def test_author_id_and_slug_cannot_change_on_edit(self) -> None:
         changes = [check_pr_rules.ChangedFile(status="M", path=ARTICLE_PATH)]
-        base = {ARTICLE_PATH: article_toml("uji-satu", author_id="a-0001")}
+        base = {ARTICLE_PATH: article_toml("uji-satu", author_id="2023101")}
 
         errs_slug = run_check(
             pr_author="penulis-satu",
             changes=changes,
             base=base,
-            head={ARTICLE_PATH: article_toml("uji-ganti", author_id="a-0001")},
+            head={ARTICLE_PATH: article_toml("uji-ganti", author_id="2023101")},
         )
         self.assertTrue(any("Slug artikel" in e for e in errs_slug))
 
@@ -167,8 +167,8 @@ class PrRulesTestCase(unittest.TestCase):
             pr_author="penulis-satu",
             changes=changes,
             base=base,
-            head={ARTICLE_PATH: article_toml("uji-satu", author_id="a-0002")},
-            author_logins={"penulis-satu": {"a-0001", "a-0002"}},
+            head={ARTICLE_PATH: article_toml("uji-satu", author_id="2023102")},
+            author_logins={"penulis-satu": {"2023101", "2023102"}},
         )
         self.assertTrue(any("author_id artikel tidak boleh diubah" in e for e in errs_author))
 
@@ -183,11 +183,11 @@ class PrRulesTestCase(unittest.TestCase):
             (repo / "config.toml").write_text(
                 '[extra]\nadmin_logins = ["ketua"]\n', encoding="utf-8"
             )
-            penulis = repo / "content/penulis/a-0001.md"
+            penulis = repo / "content/penulis/2023101.md"
             penulis.parent.mkdir(parents=True)
             penulis.write_text(
-                "+++\ntitle = \"Penulis Uji\"\nslug = \"a-0001\"\n"
-                "[extra]\nauthor_id = \"a-0001\"\ndivisi = \"Uji\"\nangkatan = 2023\n"
+                "+++\ntitle = \"Penulis Uji\"\nslug = \"2023101\"\n"
+                "[extra]\nauthor_id = \"2023101\"\nbidang = \"Bidang Uji\"\njabatan = \"Anggota\"\nangkatan = 2023\n"
                 "role = \"author\"\ngithub_login = \"penulis-satu\"\n+++\n",
                 encoding="utf-8",
             )

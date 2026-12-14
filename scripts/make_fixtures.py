@@ -68,21 +68,25 @@ def write_author(
     *,
     author_id: str,
     title: str,
-    divisi: str,
+    bidang: str,
+    jabatan: str,
     angkatan: int,
     role: str = "author",
     github_login: str = "",
     bio: str = "",
     instagram: str = "",
     tiktok: str = "",
+    foto: str = "",
 ) -> None:
+    foto_line = f'foto = "{foto}"\n' if foto else ""
     text = f"""+++
 title = "{title}"
 slug = "{author_id}"
 
 [extra]
 author_id = "{author_id}"
-divisi = "{divisi}"
+{foto_line}bidang = "{bidang}"
+jabatan = "{jabatan}"
 angkatan = {angkatan}
 role = "{role}"
 github_login = "{github_login}"
@@ -214,9 +218,10 @@ def build_empty(dest_content: Path) -> None:
 def build_one(dest_content: Path) -> None:
     write_author(
         dest_content,
-        author_id="a-0001",
+        author_id="2023101",
         title="Penulis Uji 1",
-        divisi="Divisi Uji Satu",
+        bidang="Bidang Uji Satu",
+        jabatan="Anggota",
         angkatan=2023,
         github_login="uji-satu",
         bio="Profil penulis uji satu untuk verifikasi keadaan satu artikel.",
@@ -230,7 +235,7 @@ def build_one(dest_content: Path) -> None:
         description="Ini ringkasan uji satu kalimat untuk memeriksa kartu artikel tunggal di beranda.",
         date_str="2026-12-10",
         kategori="kampus",
-        author_id="a-0001",
+        author_id="2023101",
         rgb=PALETTE[1],
         long_body=False,
     )
@@ -241,9 +246,10 @@ def build_full(dest_content: Path) -> None:
     # Authors covering every state variant
     write_author(
         dest_content,
-        author_id="a-0001",
+        author_id="2022101",
         title="Penulis Uji 1",
-        divisi="Divisi Uji Satu",
+        bidang="Bidang Uji Satu",
+        jabatan="Anggota",
         angkatan=2022,
         github_login="uji-satu",
         bio="Profil penulis uji lengkap dengan bio dan dua tautan media sosial.",
@@ -252,9 +258,10 @@ def build_full(dest_content: Path) -> None:
     )
     write_author(
         dest_content,
-        author_id="a-0002",
+        author_id="2023101",
         title="Penulis Uji 2",
-        divisi="Divisi Uji Dua",
+        bidang="Bidang Uji Dua",
+        jabatan="Anggota",
         angkatan=2023,
         github_login="uji-dua",
         bio="Profil penulis uji dengan satu kontak sosial dan tepat satu artikel.",
@@ -263,9 +270,10 @@ def build_full(dest_content: Path) -> None:
     )
     write_author(
         dest_content,
-        author_id="a-0003",
+        author_id="2024101",
         title="Penulis Uji 3",
-        divisi="Divisi Uji Tiga",
+        bidang="Bidang Uji Tiga",
+        jabatan="Ketua Bidang",
         angkatan=2024,
         github_login="uji-tiga",
         bio="",
@@ -274,9 +282,10 @@ def build_full(dest_content: Path) -> None:
     )
     write_author(
         dest_content,
-        author_id="a-0004",
+        author_id="2025101",
         title="Penulis Uji 4",
-        divisi="Divisi Uji Empat",
+        bidang="Bidang Uji Empat",
+        jabatan="Anggota Bidang",
         angkatan=2025,
         github_login="uji-empat",
         bio="Profil penulis uji yang belum memiliki artikel terbit.",
@@ -300,19 +309,19 @@ def build_full(dest_content: Path) -> None:
         date_str = (base_date - dt.timedelta(days=idx - 1)).isoformat()
 
         if idx == 1:
-            aid = "a-0001"
+            aid = "2022101"
             long_body = False
         elif idx == 2:
-            aid = "a-0002"
+            aid = "2023101"
             long_body = True
         elif idx in (3, 4):
-            aid = "a-0003"
+            aid = "2024101"
             long_body = True
         elif idx in (5, 6):
             aid = "redaksi"
             long_body = True
         else:
-            aid = "a-0001"
+            aid = "2022101"
             long_body = True
 
         write_article(
