@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import shutil
 import tempfile
 import unittest
@@ -54,11 +55,40 @@ class ValidateTestCase(unittest.TestCase):
         errs = validate.validate_repo(ROOT, release=False)
         self.assertEqual(errs, [], f"Unexpected errors on real repo: {errs}")
 
-        rel_errs = validate.validate_repo(ROOT, release=True)
+        placeholder_dir = FIXTURES_DIR / "release-placeholder"
+        self.assertEqual(
+            validate.validate_repo(placeholder_dir, release=False),
+            [],
+            "Fixture placeholder harus lolos validasi standar.",
+        )
+        rel_errs = validate.validate_repo(placeholder_dir, release=True)
         fields = {e.field for e in rel_errs}
-        self.assertIn("extra.placeholder", fields)
-        self.assertIn("extra.github_owner", fields)
-        self.assertIn("extra.admin_logins", fields)
+        self.assertEqual(
+            fields,
+            {"extra.placeholder", "extra.github_owner", "extra.admin_logins"},
+            f"Mode rilis harus mendeteksi seluruh placeholder. Got: {rel_errs}",
+        )
+
+    def test_real_repo_passes_release_after_about_placeholder_removed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_root = Path(tmp) / "site"
+            tmp_root.mkdir()
+            shutil.copy2(ROOT / "config.toml", tmp_root / "config.toml")
+            shutil.copytree(ROOT / "content", tmp_root / "content")
+            shutil.copytree(ROOT / "data", tmp_root / "data")
+
+            about = tmp_root / "content" / "organisasi" / "tentang.md"
+            self.assertTrue(about.is_file(), f"Halaman about tidak ditemukan: {about}")
+            about.write_text(
+                re.sub(
+                    r"(?m)^placeholder\s*=\s*true\s*$",
+                    "placeholder = false",
+                    about.read_text(encoding="utf-8"),
+                ),
+                encoding="utf-8",
+            )
+
+            self.assertEqual(validate.validate_repo(tmp_root, release=True), [])
 
     def test_valid_fixture_passes_standard_and_release(self) -> None:
         valid_dir = FIXTURES_DIR / "valid"
