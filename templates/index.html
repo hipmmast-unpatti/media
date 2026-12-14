@@ -44,7 +44,7 @@
 {%- elif sorotan | length == 1 -%}
   <section aria-labelledby="sorotan-heading" class="px-page-margin flex flex-col gap-gutter-md">
     <h1 id="sorotan-heading" class="font-headline text-headline-md text-on-surface">Sorotan</h1>
-    {{ <hero_card page={sorotan[0]} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} single={true} show_sorotan_badge={true} loading="eager" sorotan_slugs={sorotan_slugs} /> }}
+    {{ <hero_card page={sorotan[0]} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} single={true} show_pick_badge={true} loading="eager" /> }}
   </section>
 {%- else -%}
   <section aria-labelledby="sorotan-heading" class="flex flex-col gap-gutter-md">
@@ -56,7 +56,7 @@
       {%- for p in sorotan -%}
         {%- set img_load = "lazy" -%}
         {%- if loop.first %}{% set img_load = "eager" %}{% endif -%}
-        {{ <hero_card page={p} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} single={false} show_sorotan_badge={true} loading={img_load} sorotan_slugs={sorotan_slugs} /> }}
+        {{ <hero_card page={p} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} single={false} show_pick_badge={true} loading={img_load} /> }}
       {%- endfor -%}
     </div>
 

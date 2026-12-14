@@ -183,7 +183,7 @@
 
   <div class="flex gap-gutter-md overflow-x-auto snap-x snap-mandatory px-page-margin no-scrollbar" role="region" aria-label="Tulisan unggulan {{ page.title }}">
     {%- for art in featured -%}
-      {{ <hero_card page={art} penulis_pages={[page]} kategori_list={config.extra.kategori} single={featured | length == 1} show_sorotan_badge={true} loading="lazy" sorotan_slugs={sorotan_slugs} /> }}
+      {{ <hero_card page={art} penulis_pages={[page]} kategori_list={config.extra.kategori} single={featured | length == 1} show_pick_badge={true} loading="lazy" /> }}
     {%- endfor -%}
   </div>
 </section>

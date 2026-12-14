@@ -122,7 +122,7 @@
 
   <div class="flex gap-gutter-md overflow-x-auto snap-x snap-mandatory px-page-margin no-scrollbar" role="region" aria-label="Artikel selanjutnya">
     {%- for p in related -%}
-      {{ <hero_card page={p} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} single={false} show_pick_badge={true} loading="lazy" sorotan_slugs={sorotan_slugs} /> }}
+      {{ <hero_card page={p} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} single={false} show_pick_badge={true} loading="lazy" /> }}
     {%- endfor -%}
   </div>
 </section>
