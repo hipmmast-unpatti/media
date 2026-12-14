@@ -294,7 +294,7 @@
   "issueUrl": {{ issue_url | json_encode() | safe }}
 }
 </script>
-{{ <emit_article_index artikel_pages={artikel_section.pages} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} sorotan_slugs={sorotan_slugs} /> }}
+{{ <emit_article_index artikel_pages={artikel_section.pages} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} /> }}
 {% endblock content %}
 
 {% block bottom_nav %}
