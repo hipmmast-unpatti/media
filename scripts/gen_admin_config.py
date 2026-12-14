@@ -125,10 +125,10 @@ def article_fields_block(cat_options: str, *, author_id: str | None, readonly: b
             search_fields:
               - title
               - "extra.author_id"
-              - "extra.divisi"
+              - "extra.bidang"
             display_fields:
               - title
-              - "extra.divisi"
+              - "extra.bidang"
             default: "redaksi"
             required: true
             readonly: true"""
@@ -282,7 +282,7 @@ collections:
         name: slug
         widget: string
         required: true
-        hint: "Isi sama dengan ID penulis (contoh: a-0001 atau redaksi)."
+        hint: "Isi sama dengan ID penulis (contoh: 2000101 atau redaksi)."
       - label: "Data penulis"
         name: extra
         widget: object
@@ -293,12 +293,34 @@ collections:
             widget: string
             required: true
             pattern:
-              - "^(redaksi|a-[0-9]{{4}})$"
-              - "Gunakan format a-0001 (4 digit) atau redaksi."
-          - label: "Divisi"
-            name: divisi
+              - "^(redaksi|20[0-9]{{2}}[1-9](0[1-9]|[1-9][0-9]))$"
+              - "Format 7 digit: tahun (4 digit) + angkatan ke- (1-9) + nomor urut (01-99), contoh 2000101. Atau: redaksi."
+          - label: "Foto"
+            name: foto
+            widget: image
+            required: false
+            choose_url: false
+            media_folder: "static/img/penulis"
+            public_folder: "/img/penulis"
+            hint: "Opsional, hanya atas persetujuan penulis. Rasio persegi, JPG/WebP, kecil (disarankan di bawah 300 KB)."
+          - label: "Bidang"
+            name: bidang
             widget: string
-            required: true
+            required: false
+            hint: "Wajib untuk anggota; tulis persis nama bidang resmi. Boleh kosong untuk redaksi."
+          - label: "Jabatan"
+            name: jabatan
+            widget: select
+            required: false
+            options:
+              - Ketua Umum
+              - Sekretaris Umum
+              - Bendahara Umum
+              - Wakil Bendahara Umum
+              - Ketua Bidang
+              - Sekretaris Bidang
+              - Anggota Bidang
+              - Anggota
           - label: "Angkatan"
             name: angkatan
             widget: number

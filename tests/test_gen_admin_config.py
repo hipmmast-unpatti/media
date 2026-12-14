@@ -29,7 +29,8 @@ def penulis_md(title: str, author_id: str, role: str, login: str) -> str:
         f'slug = "{author_id}"\n'
         "\n[extra]\n"
         f'author_id = "{author_id}"\n'
-        'divisi = "Divisi Uji"\n'
+        'bidang = "Bidang Uji"\n'
+        'jabatan = "Anggota"\n'
         "angkatan = 2023\n"
         f'role = "{role}"\n'
         f'github_login = "{login}"\n'
@@ -70,11 +71,11 @@ def build_root(tmp: Path) -> Path:
     (root / "data/sorotan.toml").write_text("slugs = []\n", encoding="utf-8")
     penulis = root / "content/penulis"
     penulis.mkdir(parents=True)
-    (penulis / "a-0001.md").write_text(
-        penulis_md("Penulis Satu", "a-0001", "author", "penulis-satu"), encoding="utf-8"
+    (penulis / "2023101.md").write_text(
+        penulis_md("Penulis Satu", "2023101", "author", "penulis-satu"), encoding="utf-8"
     )
-    (penulis / "a-0002.md").write_text(
-        penulis_md("Admin Dua", "a-0002", "admin", "admin-dua"), encoding="utf-8"
+    (penulis / "2024101.md").write_text(
+        penulis_md("Admin Dua", "2024101", "admin", "admin-dua"), encoding="utf-8"
     )
     (penulis / "redaksi.md").write_text(
         penulis_md("Redaksi", "redaksi", "redaksi", ""), encoding="utf-8"
@@ -95,7 +96,7 @@ class GenAdminConfigTestCase(unittest.TestCase):
     def tearDown(self) -> None:
         self._tmp.cleanup()
 
-    def _author_config(self, author_id: str = "a-0001") -> str:
+    def _author_config(self, author_id: str = "2023101") -> str:
         return (self.root / "static/tulis" / author_id / "config.yml").read_text(encoding="utf-8")
 
     def test_owner_config_has_simple_and_editorial_workflow(self) -> None:
@@ -122,18 +123,34 @@ class GenAdminConfigTestCase(unittest.TestCase):
         for name in ("penulis", "agenda", "pengumuman", "halaman"):
             self.assertIn(f"name: {name}", self.owner)
 
+    def test_owner_penulis_schema_uses_new_fields_and_photo_folder(self) -> None:
+        self.assertIn('name: author_id', self.owner)
+        self.assertIn('"^(redaksi|20[0-9]{2}[1-9](0[1-9]|[1-9][0-9]))$"', self.owner)
+        self.assertIn("contoh 2000101. Atau: redaksi.", self.owner)
+        self.assertIn("name: foto", self.owner)
+        self.assertIn("widget: image", self.owner)
+        self.assertIn("choose_url: false", self.owner)
+        self.assertIn('media_folder: "static/img/penulis"', self.owner)
+        self.assertIn('public_folder: "/img/penulis"', self.owner)
+        self.assertIn("name: bidang", self.owner)
+        self.assertIn("name: jabatan", self.owner)
+        self.assertIn("Wajib untuk anggota; tulis persis nama bidang resmi.", self.owner)
+        self.assertIn("Wakil Bendahara Umum", self.owner)
+        self.assertNotIn("divisi", self.owner)
+        self.assertIn("extra.bidang", self.owner)
+
     def test_per_author_page_is_generated_only_for_role_author(self) -> None:
-        self.assertTrue((self.root / "static/tulis/a-0001/index.html").is_file())
-        self.assertFalse((self.root / "static/tulis/a-0002").exists())
+        self.assertTrue((self.root / "static/tulis/2023101/index.html").is_file())
+        self.assertFalse((self.root / "static/tulis/2024101").exists())
         self.assertFalse((self.root / "static/tulis/redaksi").exists())
 
     def test_per_author_page_shares_bundle_and_sets_config_link(self) -> None:
-        page = (self.root / "static/tulis/a-0001/index.html").read_text(encoding="utf-8")
+        page = (self.root / "static/tulis/2023101/index.html").read_text(encoding="utf-8")
         self.assertIn('rel="cms-config-url"', page)
         self.assertIn('href="./config.yml"', page)
         self.assertIn("../../admin/sveltia-cms.js", page)
         self.assertIn("Penulis Satu", page)
-        self.assertIn("a-0001", page)
+        self.assertIn("2023101", page)
         self.assertNotIn("__AUTHOR_", page)
         self.assertIn('name="robots" content="noindex, nofollow"', page)
 
@@ -141,10 +158,10 @@ class GenAdminConfigTestCase(unittest.TestCase):
         cfg = self._author_config()
         self.assertIn("create: true", cfg)
         self.assertIn("delete: false", cfg)
-        self.assertIn("filter:\n      field: \"extra.author_id\"\n      value: \"a-0001\"", cfg)
+        self.assertIn("filter:\n      field: \"extra.author_id\"\n      value: \"2023101\"", cfg)
         self.assertIn("type: editorial_workflow", cfg)
         self.assertIn("allow_incomplete_drafts: false", cfg)
-        self.assertIn("default: \"a-0001\"", cfg)
+        self.assertIn("default: \"2023101\"", cfg)
         self.assertIn("readonly: true", cfg)
         self.assertNotIn("editor_pick", cfg)
 
