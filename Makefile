@@ -3,7 +3,7 @@
 PYTHON := python3
 ZOLA := .tools/zola
 TAILWIND := .tools/tailwindcss
-SITE_BASE_URL ?= http://127.0.0.1:1111/
+SITE_BASE_URL ?= http://0.0.0.0:1111/
 
 setup:
 	$(PYTHON) scripts/fetch_tools.py --with-actionlint

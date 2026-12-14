@@ -329,7 +329,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dir", default="public", help="Direktori output Zola (default: public)")
     parser.add_argument(
         "--base-url",
-        default="http://127.0.0.1:1111/",
+        default="http://0.0.0.0:1111/",
         help="Base URL yang digunakan saat zola build",
     )
     args = parser.parse_args(argv)

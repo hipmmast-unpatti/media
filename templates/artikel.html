@@ -41,7 +41,7 @@
   <div class="flex items-center gap-gutter-sm flex-wrap justify-end">
     {{ <category_chip slug={kat_slug} kategori_list={config.extra.kategori} as_link={true} /> }}
     {%- if page.slug in sorotan_slugs -%}
-      {{ <sorotan_badge /> }}
+      {{ <editor_pick_badge /> }}
     {%- endif -%}
   </div>
 </div>
@@ -122,7 +122,7 @@
 
   <div class="flex gap-gutter-md overflow-x-auto snap-x snap-mandatory px-page-margin no-scrollbar" role="region" aria-label="Artikel selanjutnya">
     {%- for p in related -%}
-      {{ <hero_card page={p} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} single={false} show_sorotan_badge={true} loading="lazy" sorotan_slugs={sorotan_slugs} /> }}
+      {{ <hero_card page={p} penulis_pages={penulis_section.pages} kategori_list={config.extra.kategori} single={false} show_pick_badge={true} loading="lazy" sorotan_slugs={sorotan_slugs} /> }}
     {%- endfor -%}
   </div>
 </section>
@@ -132,3 +132,4 @@
 {% block scripts %}
 <script type="module" src="{{ get_url(path='js/progress.js') }}"></script>
 {% endblock scripts %}
+z
