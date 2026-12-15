@@ -2,7 +2,7 @@
 title = "pengaruh ai terhadap kinerja akademik mahasiswa"
 description = "ai merupakan kecerdasan buatan yang sering digunakan oleh mahasiswa untuk mengerjakan semua tugas hal ini membuat mahasiswa semakin mudah dalam mengerjakan dan memahami sebuah materi"
 date = 2026-12-16
-slug = "002"
+slug = "pengaruh-ai-terhadap-kinerja-akademik-mahasiswa"
 draft = false
 
 [taxonomies]
