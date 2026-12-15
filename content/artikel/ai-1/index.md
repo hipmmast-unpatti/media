@@ -1,5 +1,5 @@
 +++
-title = "ai"
+title = "ai-1"
 description = "artifial intelegence"
 date = 2026-12-16
 slug = "ai"
